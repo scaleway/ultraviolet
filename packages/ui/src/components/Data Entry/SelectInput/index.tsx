@@ -77,6 +77,7 @@ type SelectInputProps<IsMulti extends undefined | boolean = false> = BaseFormCom
   addOption?: { text: string; onClick: (searchText: string) => void }
   /**
 <<<<<<< HEAD
+<<<<<<< HEAD
    * When provided, the search bar does not filter the options locally anymore:
    * it is called with the search value, debounced by 300 milliseconds,
    * and the consumer is responsible for updating `options` accordingly (e.g. from an async query).
@@ -87,6 +88,12 @@ type SelectInputProps<IsMulti extends undefined | boolean = false> = BaseFormCom
    * the consumer is responsible for updating `options` accordingly (e.g. from an async query).
    * Please wrap that definition in useCallback and debounce it if it triggers a request.
 >>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
+=======
+   * When provided, the search bar does not filter the options locally anymore:
+   * it is called with the search value, debounced by 300 milliseconds,
+   * and the consumer is responsible for updating `options` accordingly (e.g. from an async query).
+   * Please wrap that definition in useCallback.
+>>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
    */
   onSearch?: (search: string) => void
   /**
