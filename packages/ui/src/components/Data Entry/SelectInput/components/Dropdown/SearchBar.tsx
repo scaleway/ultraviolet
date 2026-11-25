@@ -3,7 +3,11 @@
 import { isFuzzyMatch, normalizeString } from '@scaleway/fuzzy-search'
 import { SearchIcon } from '@ultraviolet/icons/SearchIcon'
 import { cn, useDebouncedCallback } from '@ultraviolet/utils'
+<<<<<<< HEAD
 import type { ChangeEventHandler, Dispatch, KeyboardEvent, RefObject, SetStateAction } from 'react'
+=======
+import type { Dispatch, KeyboardEvent, RefObject, SetStateAction } from 'react'
+>>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
 import { searchInputStyle } from '../../../../styles'
 import { TextInput } from '../../../TextInput'
 import { OPTION_SELECTOR } from '../../constants'
@@ -77,6 +81,10 @@ const escapeRegExp = (string: string) => string.replaceAll(/[.*+?^{}()|[\]\\]/gu
 
 const noop = () => {}
 
+<<<<<<< HEAD
+=======
+// Debounce of the onSearch callback, in milliseconds
+>>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
 const SEARCH_DEBOUNCE = 300
 
 export const SearchBar = ({
@@ -106,14 +114,19 @@ export const SearchBar = ({
   } = useSelectInput()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   const debouncedOnSearch = useDebouncedCallback(onSearch ?? noop, SEARCH_DEBOUNCE)
 
   const internalSearch = (search: string) => {
     if (search.length > 0) {
 =======
+=======
+  const debouncedOnSearch = useDebouncedCallback(onSearch ?? noop, SEARCH_DEBOUNCE)
+
+>>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
   const handleChange = (search: string) => {
     if (onSearch) {
-      onSearch(search)
+      debouncedOnSearch(search)
     } else if (search.length > 0) {
 >>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
       const query = escapeRegExp(search)
