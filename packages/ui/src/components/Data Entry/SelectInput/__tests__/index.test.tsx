@@ -1888,15 +1888,7 @@ describe('selectInput', () => {
     })
   })
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   it('should debounce the onSearch callback, not filter the list and be called with the final value', async () => {
-=======
-  it('should call onSearch on each keystroke and not filter the list when onSearch is provided', async () => {
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
-=======
-  it('should debounce the onSearch callback, not filter the list and be called with the final value', async () => {
->>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
     const onSearch = vi.fn()
 
     renderWithTheme(
@@ -1917,8 +1909,6 @@ describe('selectInput', () => {
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
     await userEvent.keyboard('e')
 
-<<<<<<< HEAD
-<<<<<<< HEAD
     // The callback is debounced, it is not called synchronously
     expect(onSearch).not.toHaveBeenCalled()
     // The list is not filtered locally: all options are still displayed
@@ -1932,83 +1922,19 @@ describe('selectInput', () => {
       expect(onSearch).toHaveBeenCalledTimes(1)
     })
     expect(onSearch).toHaveBeenCalledWith('ea')
-=======
-    expect(onSearch).toHaveBeenCalledWith('e')
-=======
-    // The callback is debounced, it is not called synchronously
-    expect(onSearch).not.toHaveBeenCalled()
->>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
-    // The list is not filtered locally: all options are still displayed
-    expect(screen.getByTestId('option-venus')).toBeVisible()
-    expect(screen.getByTestId('option-earth')).toBeVisible()
-
-    await userEvent.keyboard('a')
-<<<<<<< HEAD
-    expect(onSearch).toHaveBeenLastCalledWith('ea')
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
-=======
-
-    // Only one call, with the final search value
-    await waitFor(() => {
-      expect(onSearch).toHaveBeenCalledTimes(1)
-    })
-    expect(onSearch).toHaveBeenCalledWith('ea')
->>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
 
     // Clearing the search calls the callback with an empty string
     await userEvent.keyboard('[Backspace]')
     await userEvent.keyboard('[Backspace]')
-<<<<<<< HEAD
-<<<<<<< HEAD
     await waitFor(() => {
       expect(onSearch).toHaveBeenLastCalledWith('')
     })
-=======
-    expect(onSearch).toHaveBeenLastCalledWith('')
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
-=======
-    await waitFor(() => {
-      expect(onSearch).toHaveBeenLastCalledWith('')
-    })
-  })
-
-  it('should debounce the onSearch callback by 300ms', async () => {
-    const onSearch = vi.fn()
-
-    renderWithTheme(
-      <SelectInput
-        name="test"
-        onSearch={onSearch}
-        options={dataUnGrouped}
-        placeholder="placeholder"
-        placeholderSearch="placeholdersearch"
-      />,
-    )
-    await userEvent.click(screen.getByText('placeholder'))
-    await waitFor(() => {
-      expect(screen.getByRole('dialog')).toBeVisible()
-    })
-
-    await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
-    await userEvent.keyboard('j')
-
-    // Not called before the 300ms debounce has elapsed
-    await new Promise(resolve => {
-      setTimeout(resolve, 150)
-    })
-    expect(onSearch).not.toHaveBeenCalled()
-
-    await waitFor(() => {
-      expect(onSearch).toHaveBeenCalledWith('j')
-    })
->>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
   })
 
   it('should display options from an async search when onSearch updates the options', async () => {
     const AsyncSelect = () => {
       const [options, setOptions] = useState(dataUnGrouped)
 
-<<<<<<< HEAD
       // avoid use of timeout to simulate async as we have an internal debounce
       const onSearch = (search: string) => {
         setOptions(
@@ -2018,26 +1944,11 @@ describe('selectInput', () => {
         )
       }
 
-=======
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
       return (
         <SelectInput
           isLoading={options.length === 0}
           name="test"
-<<<<<<< HEAD
           onSearch={onSearch}
-=======
-          onSearch={search => {
-            if (search.length === 0) {
-              setOptions(dataUnGrouped)
-            } else {
-              // Simulates an async query returning filtered options
-              setTimeout(() => {
-                setOptions(dataUnGrouped.filter(option => option.value.startsWith(search.toLowerCase())))
-              }, 100)
-            }
-          }}
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
           options={options}
           placeholder="placeholder"
           placeholderSearch="placeholdersearch"
@@ -2056,8 +1967,6 @@ describe('selectInput', () => {
     await userEvent.keyboard('Mer')
 
     // Async results replace the displayed options
-<<<<<<< HEAD
-<<<<<<< HEAD
     await waitFor(
       () => {
         expect(screen.getByRole('option', { name: 'Mercury' })).toBeVisible()
@@ -2065,21 +1974,6 @@ describe('selectInput', () => {
       },
       { timeout: 2000 },
     )
-=======
-    await waitFor(() => {
-      expect(screen.getByTestId('option-mercury')).toBeVisible()
-      expect(screen.queryByTestId('option-venus')).not.toBeInTheDocument()
-    })
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
-=======
-    await waitFor(
-      () => {
-        expect(screen.getByTestId('option-mercury')).toBeVisible()
-        expect(screen.queryByTestId('option-venus')).not.toBeInTheDocument()
-      },
-      { timeout: 2000 },
-    )
->>>>>>> fb59b022299 (feat(SelectInput): debounce onSearch callback with configurable delay)
     // The search bar is still visible and keeps its value while options update
     expect(screen.getByRole('textbox', { name: 'search-bar' })).toHaveValue('Mer')
   })
