@@ -31,6 +31,10 @@ type SelectInputProviderProps<IsMulti extends true | false> = {
 type ContextProps = {
   options: DataType
   setDisplayedOptions: Dispatch<SetStateAction<DataType>>
+<<<<<<< HEAD
+=======
+  onSearch?: (search: string) => void
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
   isDropdownVisible: boolean
   setIsDropdownVisible: (bool: boolean) => void
   searchInput: string
@@ -62,8 +66,12 @@ const SelectInputContext = createContext<ContextProps>({
   numberOfOptions: 0,
   numberOfDisabledOptions: 0,
   onChange: () => {},
+<<<<<<< HEAD
   setSearchInput: () => {},
   onSearch: () => {},
+=======
+  onSearch: undefined,
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
   options: [],
   searchInput: '',
   selectAll: { label: '' },
@@ -77,7 +85,27 @@ const SelectInputContext = createContext<ContextProps>({
 
 export const useSelectInput = () => useContext(SelectInputContext)
 
+<<<<<<< HEAD
 export const SelectInputProvider = <T extends true | false>({
+=======
+type SelectInputProviderProps<IsMulti extends boolean> = {
+  options: DataType
+  selectAll?: { label: ReactNode; description?: string }
+  children: ReactNode
+  value?: string | string[]
+  size: 'small' | 'medium' | 'large'
+  selectAllGroup: boolean
+  numberOfOptions: number
+  numberOfDisabledOptions: number
+  multiselect: IsMulti
+  refSelect?: RefObject<HTMLDivElement | null>
+  onChange?: IsMulti extends true ? (value: string[]) => void : (value: string) => void
+  onOpen?: () => void
+  onSearch?: (search: string) => void
+}
+
+export const SelectInputProvider = <T extends boolean>({
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
   options,
   multiselect,
   selectAll,
@@ -191,9 +219,34 @@ export const SelectInputProvider = <T extends true | false>({
     })
   }, [currentValue, selectedGroups])
 
+<<<<<<< HEAD
   const providerValue = useMemo(() => {
     const commonContextProps = {
       displayedOptions,
+=======
+  const providerValue = useMemo(
+    () =>
+      ({
+        displayedOptions,
+        isDropdownVisible,
+        multiselect,
+        numberOfOptions,
+        numberOfDisabledOptions,
+        onChange,
+        onSearch,
+        options,
+        searchInput,
+        selectAll,
+        selectAllGroup,
+        selectedData,
+        setIsDropdownVisible: handleDropDownVisible,
+        setSearchInput,
+        setSelectedData,
+        setDisplayedOptions,
+        size,
+      }) as ContextProps,
+    [
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
       isDropdownVisible,
       numberOfOptions,
       numberOfDisabledOptions,
@@ -208,6 +261,7 @@ export const SelectInputProvider = <T extends true | false>({
       setSelectedData,
       setDisplayedOptions,
       size,
+<<<<<<< HEAD
     }
 
     // to avoid  casting on the full context object
@@ -239,6 +293,13 @@ export const SelectInputProvider = <T extends true | false>({
     setSearchInput,
     numberOfDisabledOptions,
   ])
+=======
+      onChange,
+      onSearch,
+      numberOfDisabledOptions,
+    ],
+  )
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
 
   return <SelectInputContext.Provider value={providerValue}>{children}</SelectInputContext.Provider>
 }
