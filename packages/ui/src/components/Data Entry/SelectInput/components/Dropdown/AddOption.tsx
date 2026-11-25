@@ -19,7 +19,6 @@ export const AddOption = ({
   searchable?: boolean
   isEmpty?: boolean
 }) => {
-<<<<<<< HEAD
   const { setIsDropdownVisible, multiselect, setDisplayedOptions, searchInput, setSearchInput, onSearch } =
     useSelectInput()
 
@@ -27,9 +26,6 @@ export const AddOption = ({
     setSearchInput(search)
     onSearch?.(search)
   }
-=======
-  const { setIsDropdownVisible, multiselect, setDisplayedOptions, searchInput, setSearchInput } = useSelectInput()
->>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
 
   if (!addOption || !searchable || !(isEmpty || searchInput)) {
     return null
