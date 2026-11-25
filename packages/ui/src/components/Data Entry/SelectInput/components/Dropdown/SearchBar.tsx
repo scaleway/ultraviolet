@@ -91,8 +91,13 @@ export const SearchBar = ({
     onChange,
     onSearch,
     setDisplayedOptions,
+<<<<<<< HEAD
     searchInput,
     setSearchInput,
+=======
+    setSearchInput,
+    searchInput,
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
     options,
     multiselect,
     setSelectedData,
@@ -100,10 +105,17 @@ export const SearchBar = ({
     size,
   } = useSelectInput()
 
+<<<<<<< HEAD
   const debouncedOnSearch = useDebouncedCallback(onSearch ?? noop, SEARCH_DEBOUNCE)
 
   const internalSearch = (search: string) => {
     if (search.length > 0) {
+=======
+  const handleChange = (search: string) => {
+    if (onSearch) {
+      onSearch(search)
+    } else if (search.length > 0) {
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
       const query = escapeRegExp(search)
       const filteredOptions = Array.isArray(options)
         ? searchRegex([...options], query)
@@ -114,6 +126,7 @@ export const SearchBar = ({
       setDisplayedOptions(filteredOptions)
     } else {
       setDisplayedOptions(options)
+<<<<<<< HEAD
     }
   }
 
@@ -123,6 +136,8 @@ export const SearchBar = ({
       debouncedOnSearch(search)
     } else {
       internalSearch(search)
+=======
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
     }
     setSearchInput(search)
   }

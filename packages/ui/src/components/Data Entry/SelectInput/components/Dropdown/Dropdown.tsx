@@ -113,7 +113,11 @@ export const Dropdown = ({
     if (!searchInput || onSearch) {
       setDisplayedOptions(options)
     }
+<<<<<<< HEAD
   }, [searchInput, setDisplayedOptions, options, onSearch])
+=======
+  }, [setDisplayedOptions, options, searchInput, onSearch])
+>>>>>>> 55c6b2d32c0 (feat(SelectInput): let the consumer handle the search with onSearch)
 
   useEffect(() => {
     const eventKeydown = (event: globalThis.KeyboardEvent) =>
