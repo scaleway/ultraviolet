@@ -355,8 +355,8 @@ importers:
         specifier: 10.6.7
         version: 10.6.7(@types/react@19.3.3)(react@19.3.1)
       storybook-addon-tag-badges:
-        specifier: 3.1.0
-        version: 3.1.0(storybook@10.6.7(@types/react@19.3.3)(react@19.3.1))
+        specifier: 4.0.1
+        version: 4.0.1(storybook@10.6.7(@types/react@19.3.3)(react@19.3.1))
       svgo:
         specifier: 4.1.0
         version: 4.1.0
@@ -7744,11 +7744,11 @@ packages:
     resolution: {integrity: sha512-eCPu1qRxPVkl5605OTWF8Wz40b4Mf45NY5LQmVPQ599knfs5QhASUm9GbJ5BDMDOXgrnh0wyEdvzmL//YMlw0A==}
     engines: {node: '>=18'}
 
-  storybook-addon-tag-badges@3.1.0:
-    resolution: {integrity: sha512-sVWVyUT8woEmSKDsePJtSFCP9RFojrmsibD11dL0/+pkn7HrkhaJC96uz3mnqt78OuO7qflFMLF1Bqg3JwnrJA==}
-    engines: {node: '>=20'}
+  storybook-addon-tag-badges@4.0.1:
+    resolution: {integrity: sha512-TSb9KRcaXaohJdopvlZvRFJtHdRCmHkJDnNDYeHgK3WaJRqs4ERHW6AgJbALjLPmxQwZ8jqE0ZscGb/kpJs7WQ==}
+    engines: {node: '>=22.19.1'}
     peerDependencies:
-      storybook: ^10.0.0
+      storybook: ^11.0.0-beta.3
 
   storybook@10.6.7:
     resolution: {integrity: sha512-/1h87XqC+8tZ5PQ/GVWOg78tCQuEAshYWwok5niBcnHEKzZy6Ls06uuT5/rhQ3iUB0y8iexEVHmUe3jaaxNguw==}
@@ -15529,7 +15529,7 @@ snapshots:
 
   stdin-discarder@0.3.2: {}
 
-  storybook-addon-tag-badges@3.1.0(storybook@10.6.7(@types/react@19.3.3)(react@19.3.1)):
+  storybook-addon-tag-badges@4.0.1(storybook@10.6.7(@types/react@19.3.3)(react@19.3.1)):
     dependencies:
       memoizerific: 1.11.3
       storybook: 10.6.7(@types/react@19.3.3)(react@19.3.1)
