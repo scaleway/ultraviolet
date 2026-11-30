@@ -19,6 +19,7 @@ export const toast = {
 
   success: (children: ReactNode, options?: ToastOptions, containerId?: string): number | string =>
     baseToast.success(<Content icon={<CheckCircleOutlineIcon size="medium" />}>{children}</Content>, {
+      role: 'status',
       ...options,
       closeButton: <CloseButton sentiment="success" />,
       containerId: containerId ?? 'toaster',

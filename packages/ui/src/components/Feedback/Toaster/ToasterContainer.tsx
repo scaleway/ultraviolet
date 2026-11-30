@@ -24,7 +24,8 @@ type ToastContainerProps = {
   'data-testid'?: string
   className?: string
   /**
-   * Delay before the toast is automatically closed, if not set the default value is 6000ms
+   * Delay in milliseconds before the toast is automatically closed
+   * @default 6000
    */
   autoClose?: number
 
@@ -63,8 +64,6 @@ export const ToastContainer = ({
     icon={false}
     limit={limit}
     newestOnTop={newestOnTop}
-    pauseOnFocusLoss={false}
-    pauseOnHover={false}
     position={position}
     stacked
     style={style}
