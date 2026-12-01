@@ -80,9 +80,12 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
   const floatingRef = useRef<UseFloatingReturn | null>(null)
   const handleOpenChange = useCallback(
     (shouldOpen: boolean, event?: Event, reason?: OpenChangeReason) => {
+      const floatingElement = floatingRef.current?.refs.floating.current
+      const referenceElement = floatingRef.current?.refs.domReference.current
+
       if (!shouldOpen && reason === 'focus-out') {
         const newlyFocusedElement = (event as FocusEvent | undefined)?.relatedTarget
-        if (isInDialog(newlyFocusedElement, floatingRef.current?.refs.floating.current)) {
+        if (isInDialog(newlyFocusedElement, floatingElement)) {
           // a dialog opened from a button in the floating element (i.e. Menu.Item) should not close the Menu
           return
         }
@@ -90,11 +93,20 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
 
       if (!shouldOpen && reason === 'escape-key') {
         // let an open Modal inside the popup close on Escape without closing the popup
-        if (isInDialog(document.activeElement, floatingRef.current?.refs.floating.current)) {
+        if (isInDialog(document.activeElement, floatingElement)) {
           return
         }
-        // Escape must not close an enclosing Modal, which closes on the Escape keyup.
+        // Escape on an open Popup IN a Modal should not close the Modal
         document.addEventListener('keyup', stopEscapePropagation, { capture: true, once: true })
+
+        // Floating UI skips its own `returnFocus` once focus left the popup (e.g. into a Modal it opened)
+        // and never restores it afterwards. We restore focus ourselves.
+        if (
+          referenceElement instanceof HTMLElement &&
+          (document.activeElement === document.body || floatingElement?.contains(document.activeElement))
+        ) {
+          referenceElement.focus()
+        }
       }
 
       setOpen(shouldOpen)

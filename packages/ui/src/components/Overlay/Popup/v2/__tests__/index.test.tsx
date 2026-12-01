@@ -128,6 +128,34 @@ describe('popup v2', () => {
       expect(inModalButton).toBeVisible()
     })
 
+    it('should return focus to the trigger when dismissed by Escape after a Modal inside it closed', async () => {
+      renderWithTheme(
+        <Popup.Root>
+          <Popup.Trigger>
+            <button type="button">Open</button>
+          </Popup.Trigger>
+          <Popup.Panel>
+            <Modal disclosure={<button type="button">Open modal</button>}>
+              <button type="button">In Modal</button>
+            </Modal>
+          </Popup.Panel>
+        </Popup.Root>,
+      )
+
+      const trigger = screen.getByRole('button', { name: 'Open' })
+      await userEvent.click(trigger)
+
+      await userEvent.click(await screen.findByRole('button', { name: 'Open modal' }))
+      const inModalButton = await screen.findByRole('button', { name: 'In Modal' })
+      inModalButton.focus()
+
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Open modal' })).toHaveFocus())
+
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(trigger).toHaveFocus())
+    })
+
     it('should call onOpenChange when dismissed by an outside click', async () => {
       const onOpenChange = vi.fn()
       renderPopup({ rootProps: { defaultVisible: true, onOpenChange } })
