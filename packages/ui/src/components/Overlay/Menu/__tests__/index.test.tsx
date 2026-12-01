@@ -661,6 +661,29 @@ describe('menu', () => {
 
       expect(nestedItem.closest('[role="dialog"]')).toHaveAttribute('data-placement', 'bottom')
     })
+
+    it('does not consider a menu inside a modal as nested', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Modal disclosure={<Menu.Item>Open modal</Menu.Item>}>
+            <Menu disclosure={<button type="button">Inner menu</button>}>
+              <Menu.Item>Inner item</Menu.Item>
+            </Menu>
+          </Modal>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open modal' }))
+
+      const innerTrigger = screen.getByRole('button', { name: 'Inner menu' })
+      await userEvent.hover(innerTrigger)
+      expect(screen.queryByRole('menuitem', { name: 'Inner item' })).not.toBeInTheDocument()
+
+      await userEvent.click(innerTrigger)
+      const innerItem = await screen.findByRole('menuitem', { name: 'Inner item' })
+      expect(innerItem).toBeVisible()
+    })
   })
 
   describe('placement', () => {

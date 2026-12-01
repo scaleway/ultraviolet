@@ -1,8 +1,9 @@
 'use client'
 
-import { createContext, useCallback, useContext, useMemo, useRef } from 'react'
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { HTMLProps, ReactNode, RefObject } from 'react'
 import { usePopupContext } from '../Popup/v2/context'
+import { menuStyle } from './styles.css'
 
 type MenuContextProps = {
   hideOnClickItem: boolean
@@ -34,7 +35,11 @@ export const MenuProvider = ({ hideOnClickItem = false, children }: MenuProvider
   const disclosureRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const parentMenu = useContext(MenuContext)
-  const isNested = !!parentMenu // If there is no parent Menu, then parentMenu is undefined (we do not use useMenu which will return an error)
+
+  const [isNested, setIsNested] = useState(false)
+  useLayoutEffect(() => {
+    setIsNested(!!disclosureRef.current?.closest(`.${menuStyle.list}`))
+  }, [])
 
   const closeMenu = useCallback(() => {
     setOpen(false)
