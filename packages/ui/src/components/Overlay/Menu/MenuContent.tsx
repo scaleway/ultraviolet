@@ -99,7 +99,6 @@ export const Menu = forwardRef(
         disclosureRef.current?.focus()
       }
     }
-    // oxlint-disable-next-line react/refs -- handleArrowLeft reads disclosureRef only when a key is pressed
     const floatingProps = getFloatingProps({ onKeyDown: handleArrowLeft })
 
     return (

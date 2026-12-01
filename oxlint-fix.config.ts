@@ -30,7 +30,9 @@ export const warnRules = defineConfig({
     'react/memo-dependencies': 'warn', // react errors (4)
     'react/no-array-index-key': 'warn', // react errors (6)
     'react/no-deriving-state-in-effects': 'warn', // react errors (7)
+    'react/purity': 'warn', // react errors (3)
     'react/refs': 'warn', // react errors (44)
+    'react/set-state-in-effect': 'warn', // react errors (4)
 
     'typescript/consistent-return': 'warn', // typescript errors (8)
     'typescript/dot-notation': 'warn', // typescript errors (4)
@@ -48,6 +50,7 @@ export const warnRules = defineConfig({
     'unicorn/import-style': 'warn', // unicorn errors (7)
 
     'unicorn/no-await-expression-member': 'warn', // unicorn errors (6)
+    'unicorn/no-unreadable-array-destructuring': 'warn', // unicorn errors (2)
     'unicorn/no-zero-fractions': 'warn', // unicorn errors (60)
     'unicorn/numeric-separators-style': 'warn', // unicorn errors (10)
     'unicorn/prefer-export-from': ['warn', { checkUsedVariables: false }], // unicorn errors (79)
