@@ -15,6 +15,14 @@ const appleSiliconM4Content = `${BASE_URL}/products/appleSilicon/apple-silicon-m
 const appleSiliconM4Keyvisual = `${BASE_URL}/products/appleSilicon/apple-silicon-m4-keyvisual.webp`
 const appleSiliconM4Original = `${BASE_URL}/products/appleSilicon/apple-silicon-m4-original.webp`
 const appleSiliconM4Wire = `${BASE_URL}/products/appleSilicon/apple-silicon-m4-wire.svg`
+const appleSiliconM5Content = `${BASE_URL}/products/appleSilicon/apple-silicon-m5-content.webp`
+const appleSiliconM5Keyvisual = `${BASE_URL}/products/appleSilicon/apple-silicon-m5-keyvisual.webp`
+const appleSiliconM5Original = `${BASE_URL}/products/appleSilicon/apple-silicon-m5-original.webp`
+const appleSiliconM5Wire = `${BASE_URL}/products/appleSilicon/apple-silicon-m5-wire.svg`
+const appleSiliconM6Content = `${BASE_URL}/products/appleSilicon/apple-silicon-m6-content.webp`
+const appleSiliconM6Keyvisual = `${BASE_URL}/products/appleSilicon/apple-silicon-m6-keyvisual.webp`
+const appleSiliconM6Original = `${BASE_URL}/products/appleSilicon/apple-silicon-m6-original.webp`
+const appleSiliconM6Wire = `${BASE_URL}/products/appleSilicon/apple-silicon-m6-wire.svg`
 const appleSiliconOriginal = `${BASE_URL}/products/appleSilicon/apple-silicon-original.webp`
 const appleSiliconWire = `${BASE_URL}/products/appleSilicon/apple-silicon-wire.svg`
 
@@ -29,6 +37,14 @@ export {
   appleSiliconM4Keyvisual,
   appleSiliconM4Original,
   appleSiliconM4Wire,
+  appleSiliconM5Content,
+  appleSiliconM5Keyvisual,
+  appleSiliconM5Original,
+  appleSiliconM5Wire,
+  appleSiliconM6Content,
+  appleSiliconM6Keyvisual,
+  appleSiliconM6Original,
+  appleSiliconM6Wire,
   appleSiliconOriginal,
   appleSiliconWire,
 }

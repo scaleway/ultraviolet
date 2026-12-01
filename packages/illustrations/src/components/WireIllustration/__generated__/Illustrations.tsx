@@ -11,6 +11,8 @@ export const ILLUSTRATIONS = {
   apiGateway: 'https://assets.scaleway.com/illustrations/products/apiGateway/api-gateway-wire.svg',
   appleSiliconM2: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-m2-wire.svg',
   appleSiliconM4: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-m4-wire.svg',
+  appleSiliconM5: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-m5-wire.svg',
+  appleSiliconM6: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-m6-wire.svg',
   appleSilicon: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-wire.svg',
   artifactRegistry: 'https://assets.scaleway.com/illustrations/products/artifactRegistry/artifact-registry-wire.svg',
   auditTrail: 'https://assets.scaleway.com/illustrations/products/auditTrail/audit-trail-wire.svg',
