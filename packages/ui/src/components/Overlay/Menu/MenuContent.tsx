@@ -44,7 +44,10 @@ export const Menu = forwardRef(
     const isTriggerMethodHover = finalTriggerMethod === 'hover'
     const mergedRef = useMergeRefs([ref, disclosureRef])
     const target = typeof disclosure === 'function' ? disclosure({ visible: open }) : disclosure
-    const finalDisclosure = cloneElement(target, { ref: mergedRef })
+    const finalDisclosure = cloneElement(target, {
+      className: cn(target.props.className, menuStyle.disclosure),
+      ref: mergedRef,
+    })
 
     // Keep listRef in sync so that Floating UI's list navigation follows the rendered items.
     useLayoutEffect(() => {

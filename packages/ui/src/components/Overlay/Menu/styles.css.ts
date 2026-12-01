@@ -162,6 +162,8 @@ const item = recipe({
   },
 })
 
+const disclosure = style({})
+
 export const menuStyle = {
   menu,
   content,
@@ -171,4 +173,5 @@ export const menuStyle = {
   group,
   itemContainer,
   item,
+  disclosure,
 }
