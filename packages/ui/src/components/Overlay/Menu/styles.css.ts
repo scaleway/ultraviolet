@@ -35,7 +35,6 @@ const menu = recipe({
     boxShadow: `${theme.shadows.raised[0]}, ${theme.shadows.raised[1]}`,
     maxWidth: SIZES.large,
     minWidth: SIZES.small,
-    padding: `${theme.space['0.5']} 0`,
   },
   defaultVariants: {
     arrow: false,
@@ -62,18 +61,21 @@ const menu = recipe({
 const content = style({
   gap: theme.space['0.25'],
   overflow: 'auto',
+  padding: `${theme.space['0.5']} 0`,
   position: 'relative', // mitigate a scroll issue on Safari caused by the Tooltip of the CopyButton
 })
 
 const footer = style({ padding: theme.space[1] })
 
 const list = style({
-  backgroundColor: theme.colors.other.elevation.background.raised,
   color: theme.colors.neutral.text,
   maxHeight: `calc(${heightMenu} - ${theme.space['0.5']})`,
 })
 
-const searchInput = style({ padding: theme.space[1] })
+const searchInput = style({
+  paddingInline: theme.space[1],
+  paddingBlock: theme.space[0.5],
+})
 
 const group = style({
   padding: `${theme.space['0.5']} ${theme.space['1.5']}`,

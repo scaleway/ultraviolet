@@ -22,7 +22,7 @@ import { PopupContext } from './context'
 import type { PopupRole } from './context'
 import { ANIMATION_DURATION } from './styles.css'
 
-const DEFAULT_MIDDLEWARE = [offset(8), flip(), shift()]
+const DEFAULT_MIDDLEWARE = [offset(4), flip(), shift()]
 
 const isInDialog = (element: EventTarget | null | undefined, floatingElement: HTMLElement | null | undefined) => {
   const dialog = element instanceof Element ? element.closest('dialog') : null
