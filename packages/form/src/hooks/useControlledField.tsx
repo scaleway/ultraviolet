@@ -47,11 +47,11 @@ export const useControlledField = <
   })
 
   const fieldProps: FieldProps<TFieldValues, TFieldName> = {
-    onBlur: async (event: FocusEvent) => {
+    onBlur: (event: FocusEvent) => {
       field.onBlur()
       onBlur?.(event)
     },
-    onChange: async (payload: unknown) => {
+    onChange: (payload: unknown) => {
       // some components (SelectInput) send an event, others (TextInput) send a value
       const isEvent = isChangeEvent(payload)
       const value = (isEvent ? payload.target.value : payload) as PathValue<TFieldValues, Path<TFieldValues>>

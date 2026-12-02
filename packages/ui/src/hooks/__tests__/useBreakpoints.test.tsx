@@ -15,27 +15,27 @@ const renderWithWidth = (width: number, breakpoints: Record<string, number>) => 
 }
 
 describe(useBreakpoints, () => {
-  it('should activate the first range when the width is within it', async () => {
+  it('should activate the first range when the width is within it', () => {
     const result = renderWithWidth(300, { small: 0, medium: 320 })
     expect(result.current).toStrictEqual({ small: true, medium: false })
   })
 
-  it('should activate the next range when the width reaches its start', async () => {
+  it('should activate the next range when the width reaches its start', () => {
     const result = renderWithWidth(500, { small: 0, medium: 320 })
     expect(result.current).toStrictEqual({ small: false, medium: true })
   })
 
-  it('should keep the last breakpoint active when wider than the previous ones', async () => {
+  it('should keep the last breakpoint active when wider than the previous ones', () => {
     const result = renderWithWidth(900, { small: 0, medium: 320 })
     expect(result.current).toStrictEqual({ small: false, medium: true })
   })
 
-  it('should work with a single breakpoint', async () => {
+  it('should work with a single breakpoint', () => {
     const result = renderWithWidth(500, { small: 320 })
     expect(result.current).toStrictEqual({ small: true })
   })
 
-  it('should handle undefined ref', async () => {
+  it('should handle undefined ref', () => {
     const { result } = renderHook(() => {
       const ref = useRef<HTMLElement | null>(null)
       return useBreakpoints(ref, { small: 320 })

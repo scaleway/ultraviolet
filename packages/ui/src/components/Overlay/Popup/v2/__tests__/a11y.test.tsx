@@ -190,7 +190,7 @@ describe('popup v2 - A11y', { tags: ['a11y'] }, () => {
 
       await userEvent.click(trigger)
       await waitFor(
-        async () => {
+        () => {
           const dialog = screen.getByRole('dialog')
           expect(dialog).toBeVisible()
         },

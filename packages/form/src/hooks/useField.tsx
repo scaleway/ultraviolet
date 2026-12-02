@@ -14,8 +14,8 @@ export type FieldProps<
   TFieldValues extends FieldValues,
   TFieldName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > = {
-  onBlur: (event: FocusEvent) => Promise<void>
-  onChange: (payload: unknown) => Promise<void>
+  onBlur: (event: FocusEvent) => void | Promise<void>
+  onChange: (payload: unknown) => void | Promise<void>
   value?: FieldPathValue<TFieldValues, TFieldName>
   ref: RefCallBack
   error: string | undefined
