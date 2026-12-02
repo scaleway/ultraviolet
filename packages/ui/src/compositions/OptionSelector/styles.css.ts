@@ -39,11 +39,11 @@ const revealOnHover = style({
       display: 'flex',
     },
     [`${selectInputStyle.dropdownItemBase}:hover &[data-visibility="hover"],
-  ${selectInputStyle.dropdownItemBase}:focus &[data-visibility="hover"]`]: {
+  ${selectInputStyle.dropdownItemBase}:focus-visible &[data-visibility="hover"]`]: {
       display: 'flex',
     },
     [`${selectInputStyle.dropdownItemBase}:hover &[data-visibility="unhover"],
-  ${selectInputStyle.dropdownItemBase}:focus &[data-visibility="unhover"]`]: {
+  ${selectInputStyle.dropdownItemBase}:focus-visible &[data-visibility="unhover"]`]: {
       display: 'none',
     },
   },

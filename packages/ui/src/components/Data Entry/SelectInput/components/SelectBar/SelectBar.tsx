@@ -175,7 +175,7 @@ const SelectBar = ({
   const textVariant = useMemo(() => (size === 'large' ? 'body' : 'bodySmall'), [size])
 
   return (
-    <Tooltip text={tooltip}>
+    <Tooltip text={tooltip} containerFullWidth>
       <div
         aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
         aria-haspopup="listbox"

@@ -16,6 +16,7 @@ export const Selector = ({
   value,
   direction = 'horizontal',
   firstSelector: selector,
+  'aria-labelledby': ariaLabelledBy,
   helperId,
 }: Pick<
   OptionSelectorProps,
@@ -27,6 +28,7 @@ export const Selector = ({
   options: DataType
   value?: string
   helperId?: string
+  'aria-labelledby': string
 }) => (
   <SelectInput
     aria-describedby={isHorizontal ? helperId : undefined}
@@ -42,6 +44,7 @@ export const Selector = ({
     helper={isHorizontal ? undefined : selector.helper}
     isLoading={selector.isLoading}
     label={isHorizontal ? undefined : selector.label}
+    aria-labelledby={isHorizontal ? ariaLabelledBy : undefined}
     labelDescription={selector.labelDescription}
     loadMore={selector.loadMore}
     onChange={onChange}
@@ -50,7 +53,6 @@ export const Selector = ({
     placeholder={selector.placeholder}
     readOnly={readOnly}
     required={required}
-    searchable={selector.searchable}
     size={size}
     tooltip={selector.tooltip}
     value={value}

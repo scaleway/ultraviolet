@@ -65,6 +65,7 @@ describe('optionSelector', () => {
     const secondSelector = screen.getByRole('combobox', { name: 'Zone' })
     expect(secondSelector).toBeInTheDocument()
     expect(secondSelector).toHaveAttribute('aria-disabled', 'true')
+    expect(secondSelector).toHaveAccessibleName('Zone')
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -106,7 +107,7 @@ describe('optionSelector', () => {
       />,
     )
 
-    const secondSelector = screen.getAllByRole('combobox')[1]
+    const secondSelector = screen.getByRole('combobox', { name: 'Zone' })
     expect(secondSelector).toBeInTheDocument()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -127,7 +128,7 @@ describe('optionSelector', () => {
       />,
     )
 
-    const secondSelector = screen.getAllByRole('combobox')[1]
+    const secondSelector = screen.getByRole('combobox', { name: 'Zone' })
     expect(secondSelector).toHaveAttribute('aria-disabled', 'true')
     expect(asFragment()).toMatchSnapshot()
   })
