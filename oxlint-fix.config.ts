@@ -57,6 +57,5 @@ export const warnRules = defineConfig({
     'unicorn/prefer-global-this': 'warn', // unicorn errors (7)
     'unicorn/prefer-number-coercion': 'warn', // unicorn errors (21)
     'unicorn/prefer-object-from-entries': 'warn', // unicorn errors (14)
-    'unicorn/prefer-query-selector': 'warn', // unicorn errors (8)
   },
 })

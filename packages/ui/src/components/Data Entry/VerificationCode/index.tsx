@@ -149,9 +149,9 @@ export const VerificationCode = ({
       return
     }
 
-    const boxes = Array.from({ length: fields }, (_, index) => document.getElementById(`${id}-box-${index}`)).filter(
-      (box): box is HTMLElement => box !== null,
-    )
+    const boxes = Array.from({ length: fields }, (_, index) =>
+      document.querySelector(`[id="${id}-box-${index}"]`),
+    ).filter((box): box is HTMLElement => box !== null)
 
     const clickedIndex = boxes.findIndex(box => {
       const rect = box.getBoundingClientRect()
