@@ -322,7 +322,7 @@ describe('orderSummary', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('display titles that are defined and falsy', async () => {
+  it('display titles that are defined and falsy', () => {
     const { asFragment } = renderWithTheme(
       <OrderSummary
         currency="EUR"

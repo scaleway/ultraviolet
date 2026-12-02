@@ -67,7 +67,7 @@ describe('visuallyHidden', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('should work to label and describe elements', async () => {
+  it('should work to label and describe elements', () => {
     const { asFragment } = renderWithTheme(
       <>
         <button type="button">

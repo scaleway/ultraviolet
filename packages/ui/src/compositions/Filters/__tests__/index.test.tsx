@@ -638,7 +638,7 @@ describe('filters', () => {
       expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
     })
 
-    it('should be possible to hide the "clear all" button (main row only)', async () => {
+    it('should be possible to hide the "clear all" button (main row only)', () => {
       renderWithTheme(
         <Filters
           config={[

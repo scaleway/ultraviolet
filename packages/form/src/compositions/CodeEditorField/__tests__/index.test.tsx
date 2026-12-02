@@ -14,7 +14,7 @@ describe('codeEditorField', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('should render correctly disabled', async () => {
+  it('should render correctly disabled', () => {
     renderWithForm(<CodeEditorField disabled extensions="js" name="test" />)
 
     const textbox = screen.getByRole('textbox')
