@@ -1,5 +1,13 @@
+import type { Placement } from '@floating-ui/react'
 import { Children, cloneElement, isValidElement } from 'react'
 import type { ReactNode } from 'react'
+
+/**
+ * Default menu alignment: `bottom-end` keeps the menu on screen when the
+ * trigger is on the right half, `bottom-start` when it is on the left half.
+ */
+export const getAutoPlacement = (triggerRect: Pick<DOMRect, 'left' | 'width'>, viewportWidth: number): Placement =>
+  triggerRect.left + triggerRect.width / 2 > viewportWidth / 2 ? 'bottom-end' : 'bottom-start'
 
 type ChildType = {
   children: ReactNode

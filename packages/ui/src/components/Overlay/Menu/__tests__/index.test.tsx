@@ -4,6 +4,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Menu } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
 import { Modal } from '../../Modal'
+import { getAutoPlacement } from '../helpers'
 
 const disclosure = <button type="button">Menu</button>
 
@@ -812,6 +813,16 @@ describe('menu', () => {
       await waitFor(() => {
         expect(menu).not.toBeVisible()
       })
+    })
+  })
+
+  describe('auto placement', () => {
+    it('uses bottom-start on the left half of the screen', () => {
+      expect(getAutoPlacement({ left: 10, width: 50 }, 1000)).toBe('bottom-start')
+    })
+
+    it('uses bottom-end on the right half of the screen', () => {
+      expect(getAutoPlacement({ left: 600, width: 50 }, 1000)).toBe('bottom-end')
     })
   })
 })

@@ -1,6 +1,7 @@
 'use client'
 
 import { useInteractions, useListNavigation, useMergeRefs } from '@floating-ui/react'
+import type { Placement } from '@floating-ui/react'
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { cloneElement, forwardRef, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -9,7 +10,7 @@ import { SearchInput } from '../../Data Entry/SearchInput'
 import { Stack } from '../../Layout/Stack'
 import { Popup } from '../Popup/v2'
 import { usePopupContext } from '../Popup/v2/context'
-import { getListItem, searchChildren } from './helpers'
+import { getAutoPlacement, getListItem, searchChildren } from './helpers'
 import { DisclosureContext, ListNavigationContext, useMenu } from './MenuProvider'
 import type { MenuProps } from './types'
 import { heightMenu, menuStyle } from './styles.css'
@@ -38,6 +39,7 @@ export const Menu = forwardRef(
     const [wasOpen, setWasOpen] = useState(open)
     const [localChild, setLocalChild] = useState<ReactNode[] | null>(null)
     const [activeIndex, setActiveIndex] = useState<number | null>(null)
+    const [autoPlacement, setAutoPlacement] = useState<Placement>('bottom-start')
     const contentRef = useRef<HTMLDivElement>(null)
     const listRef = useRef<(HTMLElement | null)[]>([])
     const finalTriggerMethod = triggerMethod ?? (isNested ? 'hover' : 'click')
@@ -53,6 +55,18 @@ export const Menu = forwardRef(
     useLayoutEffect(() => {
       listRef.current = contentRef.current ? getListItem([...contentRef.current.children]) : []
     })
+
+    // Anchor the default placement to the trigger side so the menu stays on screen.
+    useLayoutEffect(() => {
+      if (!open || isNested) {
+        return
+      }
+      const trigger = disclosureRef.current
+      if (!trigger) {
+        return
+      }
+      setAutoPlacement(getAutoPlacement(trigger.getBoundingClientRect(), window.innerWidth))
+    }, [disclosureRef, isNested, open])
 
     const listNavigation = useListNavigation(context, {
       listRef,
@@ -111,7 +125,7 @@ export const Menu = forwardRef(
           aria-label={ariaLabel}
           className={cn(className, menuStyle.menu({ arrow: hasArrow, searchable }))}
           arrow={hasArrow}
-          placement={placement ?? (isNested ? 'right-start' : 'bottom-end')}
+          placement={placement ?? (isNested ? 'right-start' : autoPlacement)}
           portalTarget={portalTarget}
           ref={menuRef}
           style={style}
