@@ -14,6 +14,7 @@ import { Label } from '../../Typography/Label'
 import { Text } from '../../Typography/Text'
 import { CodeContent } from './CodeContent'
 import type { Prefixes } from './CodeContent'
+import type { SnippetLanguage } from './highlight'
 import { snippetStyle } from './styles.css'
 
 const LINES_BREAK_REGEX = /\r\n|\r|\n/v
@@ -38,6 +39,11 @@ type SnippetProps = {
   helper?: ReactNode
   label?: string
   labelDescription?: ReactNode
+  /**
+   * Language name or alias (e.g. `typescript`, `tsx`, `bash`).
+   * When omitted, no highlighter is loaded.
+   */
+  language?: SnippetLanguage
   'aria-describedby'?: string
 } & Pick<ComponentProps<typeof CopyButton>, 'copyText' | 'copiedText'>
 
@@ -62,6 +68,7 @@ export const Snippet = ({
   helper,
   label,
   labelDescription,
+  language,
   'aria-describedby': ariaDescribedBy,
 }: SnippetProps) => {
   const helperId = useId()
@@ -74,6 +81,19 @@ export const Snippet = ({
   const hasShowMoreButton = numberOfLines > rows && multiline && !noExpandable
   // Height of the expandable (when needed) = number of rows * height of a line + padding
   const minHeight = `calc(${rows} * ${theme.typography.code.lineHeight} + ${theme.space[4]})`
+
+  const codeContent = (
+    <CodeContent
+      language={language}
+      lines={lines}
+      multiline={multiline}
+      noExpandable={noExpandable}
+      prefix={prefix}
+      rows={rows}
+    >
+      {children}
+    </CodeContent>
+  )
 
   return (
     <Stack direction="column" gap={1} width="100%">
@@ -89,16 +109,12 @@ export const Snippet = ({
         >
           {hasShowMoreButton ? (
             <Expandable minHeight={minHeight} opened={showMore}>
-              <CodeContent lines={lines} multiline={multiline} noExpandable={noExpandable} prefix={prefix} rows={rows}>
-                {children}
-              </CodeContent>
+              {codeContent}
             </Expandable>
           ) : (
-            <CodeContent lines={lines} multiline={multiline} noExpandable={noExpandable} prefix={prefix} rows={rows}>
-              {children}
-            </CodeContent>
+            codeContent
           )}
-          <div className={snippetStyle.buttonContainer[multiline && numberOfLines > 1 ? 'multiline' : 'oneLine']}>
+          <div className={snippetStyle.buttonContainer[multiline ? 'multiline' : 'oneLine']}>
             <CopyButton
               copiedText={copiedText}
               copyText={copyText}

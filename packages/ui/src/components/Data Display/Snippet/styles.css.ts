@@ -165,10 +165,25 @@ const animatedArrowIcon = styleVariants({
   },
 })
 
+const token = styleVariants({
+  identifier: {},
+  keyword: { color: theme.colors.danger.text },
+  string: { color: theme.colors.success.text },
+  class: {},
+  property: { color: theme.colors.warning.text },
+  entity: { color: theme.colors.primary.text },
+  jsxliterals: {},
+  sign: { color: theme.colors.neutral.textWeak },
+  comment: { color: theme.colors.neutral.textWeak },
+  break: {},
+  space: {},
+})
+
 export const snippetStyle = {
   pretext,
   line,
   prefix,
+  token,
   container,
   stackStyle,
   buttonContainer,
