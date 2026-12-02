@@ -77,7 +77,7 @@ export const Dialog = ({
   // Portal to put the modal in
   useEffect(() => {
     const element = containerRef.current
-    document.body.appendChild(element)
+    document.body.append(element)
 
     return () => {
       if (document.body.contains(element)) {
