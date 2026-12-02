@@ -63,7 +63,7 @@ export const TooltipChildren = ({
     return children({
       ...eventHandlers,
       [ariaAttributeName]: ariaAttributeValue,
-      ref: node => {
+      ref: (node: Element | null) => {
         tooltip.refs.setReference(node)
       },
     })

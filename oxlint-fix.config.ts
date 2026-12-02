@@ -41,7 +41,6 @@ export const warnRules = defineConfig({
     'typescript/no-unnecessary-type-arguments': 'warn', // typescript errors (5)
     'typescript/no-unnecessary-type-assertion': 'warn', // typescript errors (39)
     'typescript/no-unnecessary-type-conversion': 'warn', // typescript errors (15)
-    'typescript/no-unsafe-argument': 'warn', // typescript errors (2)
     'typescript/no-unsafe-type-assertion': 'warn', // typescript errors (207)
     'typescript/promise-function-async': 'warn', // typescript errors (7)
     'typescript/require-await': 'warn', // typescript errors (10)

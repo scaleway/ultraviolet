@@ -5,7 +5,7 @@ import { useForm } from '../../..'
 import { mockErrors } from '../../../mocks'
 
 // Needed to correcty display an element of type File in the snippet
-const serializeValues = (values: Record<string, File>) =>
+const serializeValues = (values: Record<string, File | File[]>) =>
   Object.entries(values).reduce<Record<string, unknown>>((acc, [key, value]) => {
     acc[key] = Array.isArray(value)
       ? [...value].map(file => ({

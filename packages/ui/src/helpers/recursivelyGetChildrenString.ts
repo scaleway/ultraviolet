@@ -11,7 +11,7 @@ const recursivelyGetChildrenString = (children: ReactNode): string => {
   }
 
   if (Array.isArray(children)) {
-    return children
+    return (children as ReactNode[])
       .map(child => recursivelyGetChildrenString(child))
       .filter(Boolean)
       .join(' ')
