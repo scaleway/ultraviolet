@@ -11,12 +11,15 @@ type TabMenuProps = {
   children: ReactNode
   disclosure: ReactNode
   visible?: ComponentProps<typeof Menu>['visible']
+  /**
+   * @deprecated the panel id is auto-generated.
+   */
   id?: ComponentProps<typeof Menu>['id']
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-disabled'>
 
 export const TabMenu = forwardRef(
   (
-    { children, disclosure, visible, id, disabled, className, 'aria-selected': ariaSelected, ...props }: TabMenuProps,
+    { children, disclosure, visible, disabled, className, 'aria-selected': ariaSelected, ...props }: TabMenuProps,
     ref: Ref<HTMLButtonElement>,
   ) => (
     <div className={tabsStyle.menuWrapper}>
@@ -36,9 +39,6 @@ export const TabMenu = forwardRef(
             <ArrowDownIcon className={tabsStyle.arrowIcon} />
           </button>
         }
-        id={id}
-        placement="bottom"
-        portalTarget={document.body} // We need to attach it to the body to avoid overflow issues
         ref={ref}
         visible={visible}
       >

@@ -1,5 +1,6 @@
 import { theme } from '@ultraviolet/themes'
 import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css'
+import { menuStyle } from '../../Menu/styles.css'
 
 export const ANIMATION_DURATION = 200
 
@@ -64,6 +65,11 @@ const animation = styleVariants({
 
 const trigger = style({
   display: 'inherit',
+  selectors: {
+    [`&:has(${menuStyle.disclosure})`]: {
+      width: 'fit-content',
+    },
+  },
 })
 
 export const popupV2Style = {

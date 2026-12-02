@@ -50,7 +50,7 @@ describe('tabs', () => {
         <Tabs.Tab>Very long tab name</Tabs.Tab>
         <Tabs.Tab>Very long tab name</Tabs.Tab>
         <Tabs.Tab>Very long tab name</Tabs.Tab>
-        <Tabs.Menu disclosure="Blabla" id="test" visible>
+        <Tabs.Menu disclosure="Blabla" visible>
           <Tabs.MenuItem value={3}>Test</Tabs.MenuItem>
           <Tabs.MenuItem value={4}>Test 2</Tabs.MenuItem>
         </Tabs.Menu>
@@ -76,7 +76,7 @@ describe('tabs', () => {
         <Tabs.Tab value={0}>First</Tabs.Tab>
         <Tabs.Tab value={1}>Second</Tabs.Tab>
         <Tabs.Tab value={2}>Very long tab name</Tabs.Tab>
-        <Tabs.Menu disclosure="More" id="test" visible>
+        <Tabs.Menu disclosure="More" visible>
           <Tabs.MenuItem>Test</Tabs.MenuItem>
           <Tabs.MenuItem disabled>Test</Tabs.MenuItem>
           <Tabs.MenuItem value={undefined}>Test</Tabs.MenuItem>
