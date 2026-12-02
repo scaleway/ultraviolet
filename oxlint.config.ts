@@ -101,7 +101,6 @@ export default defineConfig({
 
         'vitest/no-conditional-in-test': 'warn', // vitest errors (36)
         'vitest/no-importing-vitest-globals': 'off',
-        'vitest/padding-around-test-blocks': 'warn', // vitest errors (129)
         'vitest/prefer-called-times': 'off',
         'vitest/prefer-import-in-mock': 'off',
         'vitest/prefer-lowercase-title': 'error',

@@ -19,11 +19,13 @@ describe('copyButton', () => {
   })
 
   it('renders correctly', () => shouldMatchSnapshot(<CopyButton value="Test" />))
+
   it.each(['xsmall', 'small', 'medium', 'large'] as const)(`renders correctly sentiment %s`, size => {
     const { asFragment } = renderWithTheme(<CopyButton size={size} value="Test" />)
 
     expect(asFragment()).toMatchSnapshot()
   })
+
   it.each(SENTIMENTS)(`renders correctly sentiment %s`, sentiment => {
     const { asFragment } = renderWithTheme(<CopyButton sentiment={sentiment} value="Test" />)
 
