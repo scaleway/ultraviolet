@@ -943,6 +943,9 @@ importers:
       react-toastify:
         specifier: 11.2.0
         version: 11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      sugar-high:
+        specifier: 2.7.0
+        version: 2.7.0
     devDependencies:
       '@repo/config':
         specifier: workspace:*
@@ -7850,6 +7853,9 @@ packages:
         optional: true
       babel-plugin-macros:
         optional: true
+
+  sugar-high@2.7.0:
+    resolution: {integrity: sha512-N9Ed+lQ3lvmWVKf+TBXgp5p2Lfwqx8VIInD8K1BvWvkyLuEZ7mjPB2KFa5vuAs71T4P16hAcI4343Y3pD0zddw==}
 
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
@@ -15638,6 +15644,8 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       '@babel/core': 7.29.13(supports-color@8.1.1)
+
+  sugar-high@2.7.0: {}
 
   supports-color@5.5.0:
     dependencies:
