@@ -205,7 +205,7 @@ const SelectBar = ({
           if (key === 'ArrowDown' && openable) {
             event.preventDefault()
             if (isDropdownVisible) {
-              document.getElementById(listboxId)?.querySelector<HTMLElement>(OPTION_SELECTOR)?.focus()
+              document.querySelector(`[id="${listboxId}"]`)?.querySelector<HTMLElement>(OPTION_SELECTOR)?.focus()
             } else {
               setIsDropdownVisible(true)
             }

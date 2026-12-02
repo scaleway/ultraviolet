@@ -49,8 +49,8 @@ export const ThemeProvider = ({ children, theme = consoleLightTheme }: ThemeProv
     const styleId = 'uv-theme'
     const iconsStyleId = 'uv-icons'
 
-    const existingIconsStyle = document.getElementById(iconsStyleId)
-    const existingStyle = document.getElementById(styleId)
+    const existingIconsStyle = document.querySelector(`#${iconsStyleId}`)
+    const existingStyle = document.querySelector(`#${styleId}`)
     const cssVars = assignInlineVars(themeContract, theme)
     const cssString = `:root { ${Object.entries(cssVars)
       .map(([key, value]) => `${key}: ${value};`)
@@ -76,8 +76,8 @@ export const ThemeProvider = ({ children, theme = consoleLightTheme }: ThemeProv
     }
 
     return () => {
-      const style = document.getElementById(styleId)
-      const iconsStyle = document.getElementById(iconsStyleId)
+      const style = document.querySelector(`#${styleId}`)
+      const iconsStyle = document.querySelector(`#${iconsStyleId}`)
 
       if (style) {
         style.remove()

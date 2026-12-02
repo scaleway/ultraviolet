@@ -145,7 +145,9 @@ export const SearchBar = ({
       }
     } else if (key === 'Tab' || key === 'ArrowDown') {
       event?.preventDefault()
-      const optionsDropdown = document.getElementById(listboxId)?.querySelectorAll<HTMLElement>(OPTION_SELECTOR)
+      const optionsDropdown = document
+        .querySelector(`[id="${listboxId}"]`)
+        ?.querySelectorAll<HTMLElement>(OPTION_SELECTOR)
       if (optionsDropdown?.length) {
         optionsDropdown[0].focus()
       }
