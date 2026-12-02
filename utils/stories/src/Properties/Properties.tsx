@@ -135,7 +135,7 @@ const Properties = () => {
                     const lowerCaseLocalProperty = localProperty.toLowerCase()
 
                     for (let i = 4; i < lowerCaseLocalProperty.length; i += 1) {
-                      const localPropertySubstring = lowerCaseLocalProperty.substring(0, i).toLocaleLowerCase()
+                      const localPropertySubstring = lowerCaseLocalProperty.slice(0, i).toLocaleLowerCase()
 
                       if (
                         lowerCaseProperty.includes(localPropertySubstring) &&
@@ -149,7 +149,7 @@ const Properties = () => {
                     const reversedLowerCaseProperty = reverseString(lowerCaseProperty)
 
                     for (let i = 4; i < reversedLocalProperty.length; i += 1) {
-                      const reverseLocalPropertySubstring = reversedLocalProperty.substring(0, i)
+                      const reverseLocalPropertySubstring = reversedLocalProperty.slice(0, i)
 
                       if (
                         reversedLowerCaseProperty.includes(reverseLocalPropertySubstring) &&

@@ -81,7 +81,7 @@ export const VerificationCode = ({
   const id = inputId ?? uniqueId
   const helperId = useId()
 
-  const [value, setValue] = useState(initialValue.substring(0, fields))
+  const [value, setValue] = useState(initialValue.slice(0, fields))
   const [caretIndex, setCaretIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -125,7 +125,7 @@ export const VerificationCode = ({
       }
       nextValue = chars.join('')
     } else {
-      nextValue = nextValue.substring(0, fields)
+      nextValue = nextValue.slice(0, fields)
     }
 
     const nextCaretIndex = removeChar || nextValue === value ? caretIndex : caretIndex + addedChars

@@ -15,7 +15,7 @@ export const Group = ({ group, index, labelId }: { group: string; index: number;
         let newSelectedValues: string[] = selectedData.selectedValues
         if (selectedData.selectedGroups.includes(group)) {
           newSelectedValues = [...selectedData.selectedValues].filter(
-            selectedValue => !options[group].find(option => option.value === selectedValue),
+            selectedValue => !options[group].some(option => option.value === selectedValue),
           )
         } else {
           newSelectedValues = [...selectedData.selectedValues]

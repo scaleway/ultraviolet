@@ -81,7 +81,7 @@ export const Dialog = ({
 
     return () => {
       if (document.body.contains(element)) {
-        document.body.removeChild(element)
+        element.remove()
       }
     }
   }, [])

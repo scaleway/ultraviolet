@@ -24,14 +24,14 @@ export const selectGroupAction = (state: ReducerState, selectedGroupAction: stri
       return {
         selectedGroups: state.selectedGroups.filter(selectedGroup => selectedGroup !== selectedGroupAction),
         selectedValues: [...state.selectedValues].filter(
-          selectedValue => !options[selectedGroupAction].find(option => option.value === selectedValue),
+          selectedValue => !options[selectedGroupAction].some(option => option.value === selectedValue),
         ),
       }
     }
 
     const newSelectedValues = [...state.selectedValues]
     options[selectedGroupAction].map(option =>
-      newSelectedValues.find(aValue => aValue === option.value) || option.disabled
+      newSelectedValues.some(aValue => aValue === option.value) || option.disabled
         ? null
         : newSelectedValues.push(option.value),
     )

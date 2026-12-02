@@ -3,7 +3,7 @@ import { useEstimateCost } from '../EstimateCostProvider'
 import { calculatePrice } from '../helper'
 import type { ItemPriceProps, Units } from '../types'
 
-const TIME_RELATED_UNIT: Units[] = ['seconds', 'minutes', 'hours', 'days', 'months']
+const TIME_RELATED_UNIT = new Set<Units>(['seconds', 'minutes', 'hours', 'days', 'months'])
 
 export const ItemPrice = ({
   computedItemPrice,
@@ -66,7 +66,7 @@ export const ItemPrice = ({
               maximumFractionDigits: longFractionDigits ? maximumFractionDigitsLong.hours : maximumFractionDigits.hours,
             },
           )}
-          {TIME_RELATED_UNIT.includes(unit) ? locales[`estimate.cost.units.${unit}.label`].toLowerCase() : `/${unit}`}
+          {TIME_RELATED_UNIT.has(unit) ? locales[`estimate.cost.units.${unit}.label`].toLowerCase() : `/${unit}`}
           {noIteration ? null : `/${locales['estimate.cost.units.hours.label'].toLowerCase()}`}
         </Text>
       ) : null}
