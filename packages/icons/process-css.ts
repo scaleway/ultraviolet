@@ -1,8 +1,7 @@
 // TODO: maybe look how to process this with a vite-plugin instead of a post-build.
 
 import { readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import pkg from './package.json' with { type: 'json' }
 
 const { log: logger } = console
@@ -11,7 +10,7 @@ if (!pkg.exports['./iconStyles'].default) {
   throw new Error('Missing css module export')
 }
 
-const localDirname = dirname(fileURLToPath(import.meta.url))
+const localDirname = import.meta.dirname
 
 // read the generated CSS file
 const cssPath = join(localDirname, './dist/icons.css')

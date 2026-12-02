@@ -6,10 +6,9 @@
 
 import { createHash } from 'node:crypto'
 import fs, { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join, relative, resolve } from 'node:path'
 
-const currentDirname = dirname(fileURLToPath(import.meta.url))
+const currentDirname = import.meta.dirname
 
 type FileInfo = {
   path: string

@@ -67,7 +67,7 @@ export const EstimateCostContent = ({
     const isMaxAmountInProducts = products.find(product => product.maxAmount)
 
     return {
-      isLongFractionDigits: !!products.find(product => product.longFractionDigits),
+      isLongFractionDigits: products.some(product => product.longFractionDigits),
       totalPrice: {
         hourly: products.reduce(
           (acc, product) =>
@@ -167,7 +167,7 @@ export const EstimateCostContent = ({
     () => ({
       add: (newProduct: EstimateProduct) => {
         setProducts(total => {
-          if (total.find(product => product.id === newProduct.id)) {
+          if (total.some(product => product.id === newProduct.id)) {
             return total.map(product => (product.id === newProduct.id ? newProduct : product))
           }
 

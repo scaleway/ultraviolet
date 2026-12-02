@@ -37,7 +37,7 @@ describe(onKeyOnlyNumbers, () => {
       const preventDefault = vi.fn()
 
       onKeyOnlyNumbers({
-        key: String.fromCharCode(keyCode),
+        key: String.fromCodePoint(keyCode),
         preventDefault,
       } as unknown as KeyboardEvent)
 

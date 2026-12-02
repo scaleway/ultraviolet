@@ -7,18 +7,16 @@ import { mockErrors } from '../../../mocks'
 // Needed to correcty display an element of type File in the snippet
 const serializeValues = (values: Record<string, File>) =>
   Object.entries(values).reduce<Record<string, unknown>>((acc, [key, value]) => {
-    if (Array.isArray(value)) {
-      acc[key] = [...value].map(file => ({
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        lastModified: file.lastModified,
-        webkitRelativePath: file.webkitRelativePath,
-        file: URL.createObjectURL(file),
-      }))
-    } else {
-      acc[key] = value
-    }
+    acc[key] = Array.isArray(value)
+      ? [...value].map(file => ({
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          lastModified: file.lastModified,
+          webkitRelativePath: file.webkitRelativePath,
+          file: URL.createObjectURL(file),
+        }))
+      : value
     return acc
   }, {})
 
