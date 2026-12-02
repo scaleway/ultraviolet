@@ -50,6 +50,7 @@ describe('tagLink', () => {
 
     expect(asFragment()).toMatchSnapshot()
   })
+
   it('should work closable', async () => {
     const onClose = vi.fn()
     const { asFragment } = renderWithTheme(

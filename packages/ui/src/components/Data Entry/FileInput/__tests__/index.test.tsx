@@ -16,6 +16,7 @@ describe('fileInput', () => {
     const { asFragment } = renderWithTheme(<FileInput helper="helper" label="label" title="title" />)
     expect(asFragment()).toMatchSnapshot()
   })
+
   it('renders correctly as an overlay', () => {
     const { asFragment } = renderWithTheme(
       <FileInput label="label" title="title" variant="overlay">
@@ -24,6 +25,7 @@ describe('fileInput', () => {
     )
     expect(asFragment()).toMatchSnapshot()
   })
+
   it('renders correctly small', () => {
     const { asFragment } = renderWithTheme(<FileInput label="label" size="small" title="title" />)
     expect(asFragment()).toMatchSnapshot()
