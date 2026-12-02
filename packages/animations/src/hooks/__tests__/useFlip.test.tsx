@@ -39,7 +39,7 @@ describe(useFlip, () => {
   it('should animate elements that have moved', async () => {
     const container = createContainer()
     const element = createElement('item1')
-    container.appendChild(element)
+    container.append(element)
 
     const mockAnimate = vi.fn(() => ({ finished: vi.fn() }))
     Object.assign(element, { animate: mockAnimate })
@@ -68,7 +68,7 @@ describe(useFlip, () => {
   it('should not animate elements that have not moved', async () => {
     const container = createContainer()
     const element = createElement('item1')
-    container.appendChild(element)
+    container.append(element)
 
     const mockAnimate = vi.fn(() => ({
       finished: vi.fn(),
@@ -96,7 +96,7 @@ describe(useFlip, () => {
   it('should cancel existing animation when starting new one', async () => {
     const container = createContainer()
     const element = createElement('item1')
-    container.appendChild(element)
+    container.append(element)
 
     const mockAnimation = {
       finished: Promise.resolve(),
@@ -156,7 +156,7 @@ describe(useFlip, () => {
   it('should return resolved promise when element does not support animate', async () => {
     const container = createContainer()
     const element = createElement('item1')
-    container.appendChild(element)
+    container.append(element)
 
     Object.assign(container, { animate: undefined })
 

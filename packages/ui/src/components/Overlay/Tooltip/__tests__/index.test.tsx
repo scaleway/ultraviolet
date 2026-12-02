@@ -100,7 +100,7 @@ describe('tooltip', () => {
   describe('relation="label" placement', () => {
     it('should render the tooltip inline when closed and move it to the portal target when opened', async () => {
       const portalTarget = document.createElement('div')
-      document.body.appendChild(portalTarget)
+      document.body.append(portalTarget)
 
       renderWithTheme(
         <Tooltip portalTarget={portalTarget} relation="label" text="the label">

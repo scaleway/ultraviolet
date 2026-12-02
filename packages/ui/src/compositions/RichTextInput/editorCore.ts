@@ -94,7 +94,7 @@ export const editorDocToHtml = (doc: Node, schema: Schema = editorSchema): strin
 
   const serializer = DOMSerializer.fromSchema(schema)
   const wrap = document.createElement('div')
-  wrap.appendChild(serializer.serializeFragment(doc.content))
+  wrap.append(serializer.serializeFragment(doc.content))
 
   return wrap.innerHTML
 }

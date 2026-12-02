@@ -52,7 +52,6 @@ export const warnRules = defineConfig({
     'unicorn/no-await-expression-member': 'warn', // unicorn errors (6)
     'unicorn/no-zero-fractions': 'warn', // unicorn errors (60)
     'unicorn/numeric-separators-style': 'warn', // unicorn errors (10)
-    'unicorn/prefer-dom-node-append': 'warn', // unicorn errors (7)
     'unicorn/prefer-export-from': ['warn', { checkUsedVariables: false }], // unicorn errors (79)
     'unicorn/prefer-global-this': 'warn', // unicorn errors (7)
     'unicorn/prefer-number-coercion': 'warn', // unicorn errors (21)

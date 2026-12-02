@@ -63,7 +63,7 @@ export const ThemeProvider = ({ children, theme = consoleLightTheme }: ThemeProv
       const style = document.createElement('style')
       style.id = styleId
       style.textContent = cssString
-      document.head.appendChild(style)
+      document.head.append(style)
     }
 
     if (existingIconsStyle) {
@@ -72,7 +72,7 @@ export const ThemeProvider = ({ children, theme = consoleLightTheme }: ThemeProv
       const iconsStyle = document.createElement('style')
       iconsStyle.id = iconsStyleId
       iconsStyle.textContent = iconStyles
-      document.head.appendChild(iconsStyle)
+      document.head.append(iconsStyle)
     }
 
     return () => {
