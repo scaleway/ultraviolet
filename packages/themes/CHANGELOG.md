@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.3.3
+
+### Patch Changes
+
+- [#7194](https://github.com/scaleway/ultraviolet/pull/7194) [`3b7f83d`](https://github.com/scaleway/ultraviolet/commit/3b7f83dad690abe553631fd56f8217f151468ac3) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@scaleway/types` to `1.2.1`.
+
 ## 3.3.2
 
 ### Patch Changes

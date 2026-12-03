@@ -1,5 +1,49 @@
 # Change Log
 
+## 3.32.0
+
+### Minor Changes
+
+- [#7120](https://github.com/scaleway/ultraviolet/pull/7120) [`03806d8`](https://github.com/scaleway/ultraviolet/commit/03806d83017137c0b94a56a12a3d7859ca71a32a) Thanks [@lisalupi](https://github.com/lisalupi)! - `Menu`: use popup v2. Some props have been deprecated: `id`, `shrink`, `dynamicDomRendering`, and `align`
+
+- [#7187](https://github.com/scaleway/ultraviolet/pull/7187) [`947611b`](https://github.com/scaleway/ultraviolet/commit/947611bae0c2ca42634f55d6239299c4f29a9bab) Thanks [@philibea](https://github.com/philibea)! - feat(SelectInput): add `onSearch` prop to let the consumer handle the search instead of the built-in local filtering. When provided, the search bar calls `onSearch` with the search value, debounced by 300 milliseconds, and does not filter the options locally: the consumer is responsible for updating `options` (e.g. from an async query). The search bar also stays visible while `isLoading` is true in that case.
+
+- [#7205](https://github.com/scaleway/ultraviolet/pull/7205) [`075cdf1`](https://github.com/scaleway/ultraviolet/commit/075cdf1c7aafc77556b50db7ac025e34964d3313) Thanks [@jsulpis](https://github.com/jsulpis)! - `Snippet`: add a `language` prop to enable syntax highlighting. Grammars are lazy loaded per language.
+
+### Patch Changes
+
+- [#7212](https://github.com/scaleway/ultraviolet/pull/7212) [`7d42a03`](https://github.com/scaleway/ultraviolet/commit/7d42a030b1391b8a5e9a9ff980c03e294f2be0c9) Thanks [@lisalupi](https://github.com/lisalupi)! - `OptionSelector`: show label of read-only selectors, fix some small lint errors, show hover content when `focus-visible` (instead of `focus`), link selectors with their respective label
+
+- [#7202](https://github.com/scaleway/ultraviolet/pull/7202) [`fbffdec`](https://github.com/scaleway/ultraviolet/commit/fbffdec4143fcde064385f069aae1b4717582f5c) Thanks [@jsulpis](https://github.com/jsulpis)! - `Menu`: fix spacings and truncated focus outline
+
+- [`652d035`](https://github.com/scaleway/ultraviolet/commit/652d035797f53d9d814ef010507d78fc61cf5638) Thanks [@jsulpis](https://github.com/jsulpis)! - `List`: row hover, selected and expanded borders now follow the row `sentiment`, and on selectable rows the error state is forwarded to the checkbox.
+
+- [#7202](https://github.com/scaleway/ultraviolet/pull/7202) [`fbffdec`](https://github.com/scaleway/ultraviolet/commit/fbffdec4143fcde064385f069aae1b4717582f5c) Thanks [@jsulpis](https://github.com/jsulpis)! - `Popup`: reduce spacing between the trigger and the panel
+
+- [`652d035`](https://github.com/scaleway/ultraviolet/commit/652d035797f53d9d814ef010507d78fc61cf5638) Thanks [@jsulpis](https://github.com/jsulpis)! - `SelectableCard`: correctly apply the disabled state on a string description
+
+- [#7191](https://github.com/scaleway/ultraviolet/pull/7191) [`2acd033`](https://github.com/scaleway/ultraviolet/commit/2acd0334dbd7afe1763380a9b5c915736df9bded) Thanks [@jsulpis](https://github.com/jsulpis)! - `SelectInput` fix bugs:
+  - don't open when readonly
+  - fix stacking issue with the checkboxes in multiselect
+  - don't scroll when pressing ArrowDown or Space
+  - make keyboard focus states consistent with other components
+
+- [#7212](https://github.com/scaleway/ultraviolet/pull/7212) [`7d42a03`](https://github.com/scaleway/ultraviolet/commit/7d42a030b1391b8a5e9a9ff980c03e294f2be0c9) Thanks [@lisalupi](https://github.com/lisalupi)! - `SelectInput`: tooltip wrapper on select bar should be full-width (same behavior as a select bar without tooltip)
+
+- [#7192](https://github.com/scaleway/ultraviolet/pull/7192) [`bb06bda`](https://github.com/scaleway/ultraviolet/commit/bb06bda8697f99042b8a983e761498aa1fee9830) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@uiw/codemirror-theme-material` to `4.25.13`.
+  Updated dependency `@uiw/react-codemirror` to `4.25.13`.
+
+- [#7194](https://github.com/scaleway/ultraviolet/pull/7194) [`3b7f83d`](https://github.com/scaleway/ultraviolet/commit/3b7f83dad690abe553631fd56f8217f151468ac3) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@scaleway/types` to `1.2.1`.
+
+- [#7193](https://github.com/scaleway/ultraviolet/pull/7193) [`9717cf1`](https://github.com/scaleway/ultraviolet/commit/9717cf118131207c1bb70e0b975118f55e506f84) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@scaleway/phonenumber` to `1.0.2`.
+
+- [#7195](https://github.com/scaleway/ultraviolet/pull/7195) [`344c131`](https://github.com/scaleway/ultraviolet/commit/344c1314fc35d1a64447fa96c39b78e1109738b6) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `prosemirror-schema-list` to `1.6.1`.
+
+- [`652d035`](https://github.com/scaleway/ultraviolet/commit/652d035797f53d9d814ef010507d78fc61cf5638) Thanks [@jsulpis](https://github.com/jsulpis)! - `Slider`: remove the min-width on the double slider track that broke the component when space is limited
+- Updated dependencies [[`3b7f83d`](https://github.com/scaleway/ultraviolet/commit/3b7f83dad690abe553631fd56f8217f151468ac3)]:
+  - @ultraviolet/themes@3.3.3
+  - @ultraviolet/icons@5.6.5
+
 ## 3.31.0
 
 ### Minor Changes
