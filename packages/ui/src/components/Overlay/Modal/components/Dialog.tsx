@@ -257,7 +257,7 @@ export const Dialog = ({
           }),
           ...style,
         }}
-        tabIndex={0}
+        tabIndex={-1}
       >
         {computedAccessibleLabel ? (
           <VisuallyHidden id={accessibleLabelId}>{computedAccessibleLabel}</VisuallyHidden>
