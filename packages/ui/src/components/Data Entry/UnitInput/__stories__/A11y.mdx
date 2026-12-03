@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Data Entry/UnitInput/A11y" />
+
+# UnitInput - Accessibility
+
+## Description
+
+A form control that combines a numeric input (`type="number"`) with a unit selector (`SelectInput`, a select-only combobox). Users enter a quantity and pick its unit of measurement from a dropdown. Supports labels, helper/error/success messages, required, disabled/readOnly states, min/max/step, and multiple sizes.
+
+## Summary
+
+1. ❌ **Perceivable**: the number input is labeled, but the unit selector has no accessible name and the label/`aria-labelledby` wiring is partial
+2. ✅ **Operable**: both controls are keyboard accessible with a visible focus indicator and a logical tab order
+3. ❌ **Understandable**: the unit selector has no label or accessible name; the number input is unlabeled whenever `label` is omitted
+4. ❌ **Robust**: the unit combobox has no name, several hardcoded duplicate `id`s break associations, and the `aria-labelledby` prop is silently ignored
+
+## ARIA Pattern
+
+There is no dedicated WAI-ARIA APG pattern for a "unit input". The component is a native number input plus a select-only combobox, so it inherits the requirements of the [ARIA Combobox Pattern (select-only variant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) for its `SelectInput` part.
+
+## Rules
+
+Enforced by the component:
+
+- ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html): the error/success icons are `aria-hidden` by default and always paired with a text message (`Description` has `role="status"`).
+- ❌ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html): the `Label htmlFor` only targets the number input; the unit selector gets no label/name so the "quantity → unit" relationship is not programmatically exposed.
+- ✅ [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html): error/success are always conveyed with text, not color alone.
+- ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html): the number input is a native `<input>`, the unit selector is a combobox with a single tab stop (see SelectInput audit).
+- ✅ [WCAG 2.1.2 - No Keyboard Trap (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html): no focus trap; the dropdown auto-closes on Tab-out.
+- ✅ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html): logical order (number input, then unit selector).
+- ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html): the number input removes its own `outline` but the wrapper shows a `:focus-within` border + shadow; the unit selector has its own focus indicator.
+- ✅ [WCAG 3.3.1 - Error Identification (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html): `error` and `unitError` are rendered as text, linked via `aria-describedby`, with `aria-invalid` on both controls.
+- ❌ [WCAG 3.3.2 - Labels or Instructions (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html): the unit selector has no label or accessible name, and the number input has none when `label` is not passed.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html): the unit combobox has no accessible name; `id="unit"` and `id="input-field"` are hardcoded and collide across instances; the `aria-labelledby` prop is ignored.
+- ✅ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html): helper/error/success text is announced via `role="status"` on `Description`.
+
+To apply when using the component:
+
+- [WCAG 3.3.2 - Labels or Instructions (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html): always pass a `label`; do not rely on `placeholder` (`"0"`) or `placeholderUnit` (`"Select item"`) as a substitute for a label.
+- [WCAG 3.3.3 - Error Suggestion (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html): provide helpful suggested input in `error` / `unitError`.
+
+## Accessibility issues
+
+**High:**
+
+- **The unit selector has no accessible name (4.1.2 / 3.3.2 / 1.3.1)**: `UnitInput` never passes `label`, `accessibleLabel`, or `aria-label` to the embedded `SelectInput`, and the outer `Label htmlFor` only targets the number input. Inside `SelectInput`, `aria-labelledby` points at an internal `labelId` for which no `<label>`/`VisuallyHidden` element is rendered (both are conditional on a `label`/`accessibleLabel` prop). Screen reader users land on an unnamed combobox and cannot tell what it is for. Fix: expose an `accessibleLabel`/`aria-label` prop on `UnitInput` (per RFC #6585) and forward it to `SelectInput`, or associate the shared label with both controls.
+- **Hardcoded duplicate `id`s (4.1.1 / 4.1.2)**: the `SelectInput` is rendered with a fixed `id="unit"` and the number wrapper div with `id="input-field"`. Rendering two `UnitInput`s on the same page produces duplicate ids and breaks id-based associations.
+
+**Medium:**
+
+- **Number input is unlabeled without a `label` prop (3.3.2 / 4.1.2)**: the `<Label>` renders only when `label || labelInformation`. If only `labelInformation` is given, a `<label htmlFor>` with empty content is rendered (no name); if neither is given, the number input has no accessible name at all. The component should require `label` or fall back to an `accessibleLabel`-style name.
+- **`aria-labelledby` is accepted but ignored (4.1.2 / 1.3.1)**: `BaseFormComponentProps` includes `aria-labelledby`, but `UnitInput` never destructures or forwards it, so consumers cannot name the input this way and the prop silently disappears.
+- **`onFocus`/`onBlur`/`onKeyDown` are attached to the wrapper, not the inputs (behavior/robustness)**: the props land on the outer `Stack`, so handlers fire for any focus/keystroke in the component (including the icons and the unit selector), not specifically the number input. Consumers expecting input-level keyboard handlers get surprising behavior.
+
+**Low:**
+
+- **Inconsistent `aria-describedby` for `success` (1.3.1 / 4.1.2)**: the number input associates the helper message when `success` is set (`hasHelperText(helper, error, success)`), but the unit selector's `aria-describedby` excludes `success` (`hasHelperText(helper, error)`), so a success-only message is not associated with the unit selector.
+- **Silent min/max clamping (3.3.1 / 3.3.3)**: values typed above `max` or below `min` are silently rewritten to the boundary with no message describing the change to the user.
+- **Wrapper `id="input-field"` is a plain `<div>`**: it is not referenced by any `for`/`aria-*`, so its hardcoded id serves no purpose while adding duplicate-id risk.
+
+## Dependencies
+
+- **SelectInput**: the unit selector is a `SelectInput` combobox; its keyboard model, popup, `aria-invalid`/`aria-required` and accessible-name handling are audited separately. The "no accessible name" issue here is caused by `UnitInput` not providing it (see High issue).
+- **Description**: provides `role="status"` announcements for helper/error/success.
+- **Label**: `htmlFor` targets the number input id only.
