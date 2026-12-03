@@ -60,6 +60,9 @@ export const OptionSelector = ({
   const firstSelectorHelperId = useId()
   const secondSelectorHelperId = useId()
 
+  const firstSelectorLabelId = useId()
+  const secondSelectorLabelId = useId()
+
   const firstValue = useMemo(() => {
     if (value?.first) {
       return value.first
@@ -90,7 +93,7 @@ export const OptionSelector = ({
         changingValue: 'second',
       })
 
-      return secondSelector?.options[0].value
+      return secondSelector.options[0].value
     }
 
     return undefined
@@ -125,13 +128,13 @@ export const OptionSelector = ({
       style={style}
     >
       {isHorizontal ? (
-        <Label className={optionSelectorStyle.firstLabel} required={required} size={size}>
+        <Label className={optionSelectorStyle.firstLabel} required={required} size={size} id={firstSelectorLabelId}>
           {firstSelector.label}
         </Label>
       ) : null}
-      {firstValue && secondSelector && secondSelectorOptions && isHorizontal ? (
-        <Label className={optionSelectorStyle.secondLabel} required={required}>
-          {secondSelector?.label}
+      {secondSelector && (!hideWhenEmpty || firstValue) && secondSelectorOptions && isHorizontal ? (
+        <Label className={optionSelectorStyle.secondLabel} required={required} id={secondSelectorLabelId}>
+          {secondSelector.label}
         </Label>
       ) : null}
       <Selector
@@ -139,6 +142,7 @@ export const OptionSelector = ({
         disabled={disabled}
         error={error}
         firstSelector={firstSelector}
+        aria-labelledby={firstSelectorLabelId}
         isFirst
         isHorizontal={isHorizontal}
         onChange={onChangeFirstSelector}
@@ -158,6 +162,7 @@ export const OptionSelector = ({
             disabled={disabled || !firstValue || !!firstSelector.error}
             error={error}
             firstSelector={secondSelector}
+            aria-labelledby={secondSelectorLabelId}
             isHorizontal={isHorizontal}
             onChange={onChangeSecondSelector}
             options={secondSelectorOptions}
