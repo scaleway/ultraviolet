@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { HTMLProps, ReactNode, RefObject } from 'react'
-import { usePopupContext } from '../Popup/v2/context'
+import { usePopupContext } from '../Popup/context'
 import { menuStyle } from './styles.css'
 
 type MenuContextProps = {

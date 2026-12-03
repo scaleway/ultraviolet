@@ -1,8 +1,8 @@
 import type { StoryFn } from '@storybook/react-vite'
 import { theme } from '@ultraviolet/themes'
-import { Button } from '../../../../Action/Button'
-import { Stack } from '../../../../Layout/Stack'
-import { Text } from '../../../../Typography/Text'
+import { Button } from '../../../Action/Button'
+import { Stack } from '../../../Layout/Stack'
+import { Text } from '../../../Typography/Text'
 import { Popup } from '../index'
 
 const Content = () => (

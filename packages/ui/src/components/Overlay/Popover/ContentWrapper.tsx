@@ -4,7 +4,7 @@ import { CloseIcon } from '@ultraviolet/icons/CloseIcon'
 import { Button } from '../../Action/Button'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
-import { usePopupContext } from '../Popup/v2/context'
+import { usePopupContext } from '../Popup/context'
 import type { ContentWrapperProps } from './types'
 
 export const ContentWrapper = ({ titleId, title, children, sentiment }: ContentWrapperProps) => {
