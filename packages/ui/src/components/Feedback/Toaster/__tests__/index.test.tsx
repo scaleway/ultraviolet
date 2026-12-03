@@ -39,6 +39,7 @@ describe('toaster', () => {
       })
     })
     await expect(screen.findByText('This is a success')).resolves.toMatchSnapshot()
+    expect(screen.getByRole('status')).toHaveTextContent('This is a success')
 
     act(() => {
       toast.error('This is an error', {
@@ -47,6 +48,7 @@ describe('toaster', () => {
     })
 
     await expect(screen.findByText('This is an error')).resolves.toMatchSnapshot()
+    expect(screen.getByRole('alert')).toHaveTextContent('This is an error')
 
     act(() => {
       toast.warning('This is a warning', {
@@ -55,6 +57,7 @@ describe('toaster', () => {
     })
 
     await expect(screen.findByText('This is a warning')).resolves.toMatchSnapshot()
+    expect(screen.getAllByRole('alert')).toHaveLength(2)
 
     expect(asFragment()).toMatchSnapshot()
   })

@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Feedback/Toaster/A11y" />
+
+# Toaster - Accessibility
+
+## Description
+
+A feedback component that displays short, transient status messages (success, error, warning) in a floating container. It is split in two parts: the `ToastContainer` renders the toasts and the `toast` API triggers them. Each toast shows an icon, text or complex children (Buttons, Links) and a close button, and auto-closes after 6 seconds, pausing on hover or when a toast is focused with `Alt+T`. It is built on **react-toastify**.
+
+## Summary
+
+1. ✅ **Perceivable**: text contrast meets AA (error toast is borderline at ~4.5:1) and the sentiment is conveyed by icon and message text, not color alone.
+2. ⚠️ **Operable**: close and action buttons are keyboard accessible, but the focusable toast wrapper only shows the browser's weak default outline, focus is lost when a toast closes, the auto-dismiss timer only pauses on hover or via the `Alt+T` shortcut (not plain focus), and it cannot be disabled for reduced motion.
+3. ✅ **Understandable**: content is readable and delivered through a predictable, non-blocking pattern.
+4. ✅ **Robust**: toasts are programmatically announced as live regions, with `role="status"` (polite) for success and `role="alert"` (assertive) for error and warning.
+
+## ARIA Pattern
+
+There is no dedicated "toast" pattern in the WAI-ARIA APG. The closest references are:
+
+- [ARIA Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
+- [WCAG 2.2 Understanding 4.1.3 - Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+react-toastify renders a container `<section aria-live="polite" aria-atomic="false" aria-relevant="additions text">` and each toast as a `<div role="alert">` by default. The `toast.success` API overrides that default with `role="status"`, so inserted toasts are announced by assistive technology without taking focus.
+
+## Rules
+
+Enforced by the component:
+
+- ✅ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - Toasts are inserted into a live region, so they are announced by screen readers when dynamically added.
+- ✅ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - Success toasts use `role="status"` (polite); `error` and `warning` use `role="alert"` (assertive), so non-critical messages do not interrupt the user's current task.
+- ✅ [WCAG 1.4.3 - Contrast (Minimum) (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) - Success and warning toast text pass AA with a wide margin; error toast is borderline (~4.5:1 across console themes).
+- ⚠️ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - Close and action buttons have focus rings, but the toast wrapper (`tabindex="0"`) only shows the browser's default outline, which is weak and low-contrast against the dark toast backgrounds.
+- ⚠️ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) - When a focused toast closes (auto-dismiss or close button), focus is not managed and falls back to the document body.
+- ⚠️ [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - The auto-dismiss timer pauses on hover and when `Alt+T` focuses a toast (`Escape` resumes), but plain keyboard focus (tab) does not pause it, and the shortcut is not announced.
+- ⚠️ [WCAG 2.3.3 - Animation from Interactions (Level AAA)](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) - The slide entrance/exit animation always plays; there is no `prefers-reduced-motion` handling.
+
+To apply when using the component:
+
+- [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - The sentiment is visually conveyed by background color and icon; message text must carry the meaning so it is not color/icon dependent.
+- [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - Keep messages short: 5 to 7 seconds is enough for a short message, and the duration should grow with the text length. Toasts auto-close after 6 seconds but only pause on hover or via `Alt+T`, so for toasts with actions or long content, pass a longer `autoClose`.
+
+## Accessibility issues
+
+**High:**
+
+- Focus lost when a toast closes - When a keyboard user's focus is inside a toast (close button or an action `Toast.Button` / `Toast.Link`) and the toast auto-dismisses or is dismissed, focus is not redirected and falls back to `<body>`. Keyboard users lose their place, which undermines keyboard operability. Consider tracking the previously focused element and restoring focus, or not auto-dismissing toasts still holding focus.
+
+**Medium:**
+
+- Focusable toast wrapper without semantics - react-toastify gives the toast wrapper `tabindex="0"`, making it a tab stop, but it is not interactive. It only displays the browser's default outline, which is weak and low-contrast against the dark toast backgrounds (2.4.7). It should either be excluded from the tab order or given a visible focus treatment.
+- Timer does not pause on focus - Hovering pauses the timer, and `Alt+T` focuses the first toast while pausing all toasts (`Escape` resumes), but simply tabbing into a toast does not pause it. The shortcut is also not announced or exposed via `aria-keyshortcuts`, so keyboard users may not find it before the toast disappears. Pausing on focus would remove the need to know the shortcut.
+- No reduced-motion support - The `Slide` transition always runs. Respect `prefers-reduced-motion` by disabling or shortening the entrance/exit animation for users who ask for less motion.
+- Close button label merges with the message - The close button's accessible name is just `"close"`, so a screen reader can announce the message and the button as one sentence ("This is success close"). Use a distinct label such as "Close notification" (or separate content and label with punctuation/structure).
+
+**Low:**
+
+- Warning close button blends with the toast background - Both use `warning.backgroundStrong`, so the close button boundary is only visible through its icon. Consider a different close-button style on warning toasts (non-text contrast).
+- Container `aria-label` - `ToastContainer` does not override react-toastify's default `aria-label="Notifications Alt+T"` on the live region, which can surface a confusing label to assistive technology.
+- Hardcoded "close" accessible label - The `CloseButton` uses `accessibleLabel="close"` (good practice, via RFC #6585), but the string is hardcoded English and not localizable.
+
+<details>
+<summary>Past accessibility issues</summary>
+
+- ✅ `role="alert"` on every sentiment:
+  - `toast.success`, `toast.error` and `toast.warning` all relied on react-toastify's default `role="alert"` (assertive live region). Success and informational messages were therefore announced assertively and interrupted screen reader users.
+  - **Resolved** by passing `role: 'status'` (polite) to `toast.success`; `error` and `warning` keep the assertive `role="alert"` (`Toaster.tsx`).
+
+</details>

@@ -11,10 +11,10 @@ export default {
   parameters: {
     a11y: false,
     a11yStatus: {
-      perceivable: undefined,
-      operable: undefined,
-      understandable: undefined,
-      robust: undefined,
+      perceivable: true,
+      operable: false,
+      understandable: true,
+      robust: true,
     },
   },
 }
