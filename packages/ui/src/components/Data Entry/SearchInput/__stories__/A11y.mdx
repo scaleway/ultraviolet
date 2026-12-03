@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Data Entry/SearchInput/A11y" />
+
+# SearchInput - Accessibility
+
+## Description
+
+A search field built on `TextInput` that calls `onSearch` on every keystroke and shows a results popup once the value reaches `threshold`. The popup content is developer-provided (`children`, optionally a render function receiving `searchTerms`/`isOpen`/`toggleIsOpen`), and an optional keyboard shortcut focuses the field from anywhere on the page.
+
+## Summary
+
+1. ❌ **Perceivable**: labels, error text and the clear action are correctly exposed, and the search icon is decorative, but the results panel enforces a `610px` minimum width and cannot reflow on narrow viewports or at zoom.
+2. ❌ **Operable**: Escape closes the popup and focus returns to the field, but a document-level `keyup` handler steals ArrowUp/ArrowDown from any focused control while results are open, and custom shortcut arrays are active globally (including single-character shortcuts).
+3. ⚠️ **Understandable**: labels and error guidance come from `TextInput`, but the field is named through the deprecated `aria-label` prop and has no `accessibleLabel` (RFC #6585, team standard, not a WCAG failure).
+4. ❌ **Robust**: the results panel is an unnamed `dialog`, result/loading changes are never announced, the control is a plain textbox that opens a dialog rather than a combobox, and `aria-expanded`/`aria-controls` can dangle when no panel is rendered.
+
+## ARIA Pattern
+
+- [ARIA Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) — the closest fit for an editable text field that reveals suggestions/results as the user types.
+- [ARIA Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) — what the popup actually claims to be (`role="dialog"`), which requires an accessible name and focus moved inside.
+- [ARIA Landmark Regions — search](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html) — for placing a global search field.
+
+The component currently mixes the two patterns: the input stays a `textbox` while the panel is a `dialog`, and focus is intentionally kept on the input (`initialFocus={-1}`). It should pick one: either a proper combobox (`role="combobox"` on the input, a named `listbox` panel, roving focus or `aria-activedescendant`) or a named dialog with focus moved into it.
+
+## Rules
+
+Enforced by the component:
+
+- ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - the `SearchIcon` is decorative (`aria-hidden` by default) and the clear button is labelled (`accessibleLabel="clear value"` from `TextInput`).
+- ✅ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - a `label` is associated through `Label`'s `htmlFor` and the input `id`; error/help text is linked with `aria-describedby` (`TextInput`).
+- ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - `Ctrl/Cmd+K` focuses the field, Escape closes the popup, and focus returns to the field on close.
+- ✅ [WCAG 2.1.2 - No Keyboard Trap (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) - the popup (`initialFocus={-1}`, no `focusTrap`) never traps focus.
+- ✅ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) - closing the popup restores focus to the input (`Popup.Panel` `returnFocus` default).
+- ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - the input wrapper shows `:focus-within`, result links keep the browser outline.
+- ✅ [WCAG 2.5.1 - Pointer Gestures (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html) - only simple clicks are required (search icon and shortcut keys just focus the field).
+- ✅ [WCAG 3.3.1 - Error Identification (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) - `error` sets `aria-invalid` and links the message via `aria-describedby` (`TextInput`).
+- ✅ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - `Popup.Trigger` puts `aria-expanded`, `aria-controls` and `aria-haspopup` on the input.
+- ❌ [WCAG 1.4.10 - Reflow (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) - `searchInputStyle.popup` hardcodes `minWidth: 38.125rem` (610px), so the results panel overflows a 320px viewport and zoomed layouts instead of reflowing.
+- ❌ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - `handleNavigation` is bound to `document` `keyup` and moves focus to result links on ArrowUp/ArrowDown regardless of where focus is, stealing those keys from other controls while the popup is open.
+- ❌ [WCAG 2.1.4 - Character Key Shortcuts (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) - custom `shortcut` arrays are listened for on `document.body` and are active when the field is not focused; a single-character shortcut (e.g. `['/']`) is global and cannot be turned off from the UI.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - the `role="dialog"` results panel has no accessible name (`SearchInput` passes neither `accessibleLabel` nor `aria-labelledby` to `Popup.Panel`).
+- ❌ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - result list changes and the `loading` state produce no live-region announcement; the inherited `aria-live` prop lands on the `TextInput` wrapper, not on the portaled results.
+
+To apply when using the component:
+
+- [WCAG 3.3.2 - Labels or Instructions (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) - always provide `label` (or `accessibleLabel`/`aria-labelledby`); `placeholder` is not a substitute.
+- [WCAG 2.5.3 - Label in Name (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html) - do not pass both a visible `label` and an `aria-label`: the `aria-label` overrides the visible name.
+- [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - render results as a list (`ul`/`li` or an appropriate role) so their grouping is exposed; give each result link a name that makes sense out of context.
+- [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - for a global search, wrap the field in a `search` landmark (`<form role="search">` or `role="search"`).
+- [WCAG 1.4.13 - Content on Hover or Focus (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) - when using `tooltip`, make sure its content is dismissible, hoverable and persistent.
+- [WCAG 3.3.3 - Error Suggestion (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) - provide `error` text that explains how to fix the search.
+- [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - announce result counts / empty states from the children render function, since the component does not.
+
+## Accessibility issues
+
+**High:**
+
+- **Search results and loading are never announced.** Typing opens the panel and updates its content, but nothing tells a screen reader user. The popup is portaled outside the `TextInput` wrapper where `aria-live` is applied, there is no `role="status"`/live region for results, and the `loading` spinner has no `aria-busy`. The panel also keeps focus on the input (`initialFocus={-1}`), so its content is not read when it opens. Fix: add a polite live region announcing the result count/empty state (and `aria-busy` while loading), or implement the combobox pattern with `aria-activedescendant` so the active result is announced.
+- **The results dialog has no accessible name.** `Popup.Panel` gets its default `role="dialog"` but `SearchInput` never passes `accessibleLabel` or `aria-labelledby`. Fix: pass a translated label (e.g. "Search results", or the field label) to the panel.
+- **Arrow keys are hijacked globally.** `handleNavigation` (index.tsx:93-121) is attached to `document` and focuses result links on any ArrowUp/ArrowDown when links exist. While results are open, Arrow keys in any other input, slider or menu on the page move focus into the search results. It also only queries `a` elements, so result buttons are unreachable with the arrows. Fix: scope the handler to the search input/panel (check `event.target`/`document.activeElement`) and query all focusable result elements.
+- **Custom shortcuts are active outside the field.** `handleKeyPressed` listens on `document.body` whenever `shortcut` is truthy (index.tsx:188-198) and calls `event.preventDefault()` on match. A single-character array such as `['/']` steals that key from every other input on the page and fails WCAG 2.1.4; even multi-key arrays move focus while the user is typing elsewhere. Fix: guard on focus (only when the field or popup has focus), or require a modifier key and expose the shortcut through `aria-keyshortcuts`.
+- **Deprecated `aria-label`, no `accessibleLabel`.** The field is named through the `aria-label` prop only. Per [RFC #6585](https://github.com/scaleway/ultraviolet/discussions/6585), add an `accessibleLabel` prop (visually hidden text) and use `aria-label` only as a fallback, as the rest of the design system migrates. Team standard, not a WCAG failure.
+
+**Medium:**
+
+- **`aria-expanded`/`aria-controls` can dangle.** When `isOpen` is true but `children` is empty/undefined (for example the `Standalone` story with the default `threshold={0}`: typing sets `isOpen`), no `Popup.Panel` is rendered, yet `Popup.Trigger` still reports `aria-expanded="true"` and an `aria-controls` id that matches nothing.
+- **The `role` prop does not reach the input.** `SearchInput` forwards the inherited `role` prop to `TextInput`, which puts it on the outer `Stack` (TextInput/index.tsx:96), not on the `<input>`. A developer passing `role="combobox"` therefore styles the wrapper, while the real control stays a `textbox` with a `dialog` popup.
+- **Pattern mismatch between textbox, dialog and focus.** The input is a `textbox`, the panel is a `dialog`, and focus stays in the input. Either use combobox/listbox semantics with roving focus/`aria-activedescendant`, or treat the panel as a dialog and move focus inside when it opens. As implemented, after arrowing into results the user can no longer type to refine the search because focus left the input.
+- **Reflow of the results panel.** The fixed `minWidth: 38.125rem` (styles.css.ts:9) defeats `matchTriggerWidth` on small screens: `min-width` wins over `width`, so the panel overflows a 320px viewport and stays oversized at 200% zoom.
+- **Pointer-only focus helpers.** The search icon (`Stack` with `onClick`) and the shortcut `KeyGroup` (`Stack` with `onClick`, rendering `<kbd>` keys) are not focusable and have no role. They are redundant with Tab into the input (so 2.1.1 is not strictly failed), but they expose no affordance to keyboard/assistive-technology users and should be hidden from the accessibility tree or turned into real buttons with names.
+- **No `aria-keyshortcuts`.** The shortcut is displayed visually but never exposed on the input, so screen reader users are not told that `Ctrl/Cmd+K` focuses the field.
+
+**Low:**
+
+- The result-navigation index (`focusedLinkIndex`) is never reset when the popup closes or when results change, so the next ArrowDown can resume from a stale position.
+- The clear button name is the generic "clear value" (`TextInput` dependency); "Clear search" would identify the field.
+- An `aria-live` prop is accepted but applied to the `TextInput` wrapper, which never changes text, so it cannot announce results — remove it or wire it to the results panel.
+
+## Dependencies
+
+- **Popup v2** - supplies `role="dialog"`, focus management and the trigger's `aria-expanded`/`aria-controls`/`aria-haspopup`. SearchInput must pass `accessibleLabel`/`aria-labelledby` to `Popup.Panel`, and choose between keeping focus (`initialFocus={-1}`) and moving it inside.
+- **TextInput** - owns label/description association, `aria-invalid`, the deprecated `aria-label` prop and the generic "clear value" button label; the inherited `aria-live` prop is applied to its wrapper rather than to the results.
+- **Key** - renders `<kbd>`, but `KeyGroup` wraps it in a clickable, non-semantic `Stack`.
+- **Tooltip** - when `tooltip` is used, its description is attached inside `TextInput`'s wrapper rather than the results; behaviour must meet WCAG 1.4.13.
+- **Icons** - the search icon is decorative by default (`aria-hidden`), which is correct here.
