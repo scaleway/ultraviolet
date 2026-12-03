@@ -2,30 +2,36 @@ import type { Meta } from '@storybook/react-vite'
 import { Popup } from '..'
 
 export default {
-  component: Popup,
   title: 'UI/Overlay/Popup',
+  component: Popup.Root,
+  subcomponents: {
+    'Popup.Trigger': Popup.Trigger,
+    'Popup.Panel': Popup.Panel,
+  },
   tags: ['internal'],
   parameters: {
     a11yStatus: {
-      perceivable: undefined,
-      operable: undefined,
-      understandable: undefined,
-      robust: undefined,
+      perceivable: true,
+      operable: true,
+      understandable: true,
+      robust: true,
     },
     internal: true,
     docs: {
       description: {
-        component:
-          'Baseline stories for the current `Popup` implementation. This component is experimental and will be refactored into a compound component API built on `@floating-ui/react`. These stories document the current behavior so the new implementation can be compared against it.',
+        component: 'General purpose `Popup` component to use in other components like `Popover`, `SelectInput` etc.',
       },
     },
   },
-} as Meta<typeof Popup>
+} as Meta
 
 export { Playground } from './Playground.stories'
-export { Trigger } from './Trigger.stories'
+export { Triggers } from './Triggers.stories'
 export { Placement } from './Placement.stories'
+export { Examples } from './Examples.stories'
 export { Arrow } from './Arrow.stories'
 export { Controlled } from './Controlled.stories'
 export { MatchTriggerWidth } from './MatchTriggerWidth.stories'
+export { Sentiment } from './Sentiment.stories'
 export { FocusTrap } from './FocusTrap.stories'
+export { InModal } from './InModal.stories'

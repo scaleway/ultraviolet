@@ -2,7 +2,7 @@
 
 import { forwardRef } from 'react'
 import type { Ref } from 'react'
-import { Popup } from '../Popup/v2'
+import { Popup } from '../Popup'
 import { Group } from './components/Group'
 import { Item } from './components/Item'
 import { Menu as MenuContent } from './MenuContent'

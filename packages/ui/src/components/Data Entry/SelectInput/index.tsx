@@ -7,8 +7,7 @@ import { hasHelperText } from '../../../helpers/hasHelperText'
 import type { BaseFormComponentProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { VisuallyHidden } from '../../Other/VisuallyHidden'
-import type { Popup as PopupDeprecated } from '../../Overlay/Popup'
-import type { Popup } from '../../Overlay/Popup/v2'
+import type { Popup } from '../../Overlay/Popup'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
 import { Dropdown } from './components/Dropdown/Dropdown'
@@ -109,7 +108,7 @@ type SelectInputProps<IsMulti extends undefined | boolean = false> = BaseFormCom
   /**
    * @deprecated alignment is automatic. The prop is ignored
    */
-  dropdownAlign?: ComponentProps<typeof PopupDeprecated>['align']
+  dropdownAlign?: 'start' | 'center'
   autofocus?: boolean
   /**
    * Whether it is possible to select multiple options

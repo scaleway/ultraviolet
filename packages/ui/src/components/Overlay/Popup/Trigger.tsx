@@ -2,9 +2,9 @@
 import { safePolygon, useClick, useHover, useInteractions } from '@floating-ui/react'
 import { useEffect, useRef } from 'react'
 import type { ReactNode, RefObject } from 'react'
-import { FOCUSABLE_ELEMENTS } from '../../constants'
+import { FOCUSABLE_ELEMENTS } from '../constants'
 import { usePopupContext } from './context'
-import { popupV2Style } from './styles.css'
+import { popupStyle } from './styles.css'
 
 type PopupTriggerProps = {
   children: ReactNode
@@ -83,7 +83,7 @@ export const Trigger = ({ children, triggerEvent = 'click', triggerContainerRef 
   }, [open, role, id, refs, triggerContainerRef])
 
   return (
-    <div ref={triggerRef} className={popupV2Style.trigger} {...getReferenceProps()}>
+    <div ref={triggerRef} className={popupStyle.trigger} {...getReferenceProps()}>
       {children}
     </div>
   )

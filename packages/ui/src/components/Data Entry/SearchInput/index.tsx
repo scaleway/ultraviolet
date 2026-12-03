@@ -15,7 +15,7 @@ import {
 } from 'react'
 import type { Ref } from 'react'
 import { Stack } from '../../Layout/Stack'
-import { Popup } from '../../Overlay/Popup/v2'
+import { Popup } from '../../Overlay/Popup'
 import { TextInput } from '../TextInput'
 import { KeyGroup } from './KeyGroup'
 import type { SearchInputProps } from './types'

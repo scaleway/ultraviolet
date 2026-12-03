@@ -12,10 +12,10 @@ import type { Middleware, Placement } from '@floating-ui/react'
 import { cn } from '@ultraviolet/utils'
 import { forwardRef, useId, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
-import { VisuallyHidden } from '../../../Other/VisuallyHidden'
+import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { usePopupContext } from './context'
 import type { PopupRole } from './context'
-import { popupV2Style } from './styles.css'
+import { popupStyle } from './styles.css'
 
 type PopupPanelProps = {
   children: ReactNode
@@ -177,16 +177,16 @@ export const Panel = forwardRef<HTMLDivElement, PopupPanelProps>(
         role={role}
         aria-labelledby={ariaLabelledby ?? (accessibleLabel ? labelId : undefined)}
         className={cn(
-          popupV2Style.panel,
-          popupV2Style.panelSentiment[sentiment],
-          status === 'open' || status === 'close' ? popupV2Style.animation[status] : null,
+          popupStyle.panel,
+          popupStyle.panelSentiment[sentiment],
+          status === 'open' || status === 'close' ? popupStyle.animation[status] : null,
           className,
         )}
         style={{ ...floatingStyles, ...style }}
       >
         {arrow ? (
           <FloatingArrow
-            className={popupV2Style.arrowSentiment[sentiment]}
+            className={popupStyle.arrowSentiment[sentiment]}
             context={context}
             ref={arrowRef}
             tipRadius={2}
