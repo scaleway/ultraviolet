@@ -32,7 +32,8 @@ import {
   selectedValues,
 } from './components/SelectBar/selectBar.css'
 
-const container = style({ width: '100%' })
+// Positioned container so the absolutely positioned visually hidden live regions stay inside the component
+const container = style({ position: 'relative', width: '100%' })
 const helper = style({
   display: 'block',
   paddingTop: theme.space['0.5'],
