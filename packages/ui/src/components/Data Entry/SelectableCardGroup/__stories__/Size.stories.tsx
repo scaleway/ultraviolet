@@ -12,7 +12,7 @@ export const Size: StoryFn<typeof SelectableCardGroup> = args => {
   })
 
   return (
-    <Stack gap={3} maxWidth="500px">
+    <Stack gap={3}>
       {(['small', 'medium', 'large'] as const).map(size => (
         <Stack direction="row" gap={4} key={size}>
           <SelectableCardGroup
