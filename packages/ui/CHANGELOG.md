@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.32.1
+
+### Patch Changes
+
+- [#7221](https://github.com/scaleway/ultraviolet/pull/7221) [`119bf68`](https://github.com/scaleway/ultraviolet/commit/119bf684882a9cd1a3ea57ae7f1fb6b77da6e65c) Thanks [@jsulpis](https://github.com/jsulpis)! - `SelectInput`: contain the absolutely positioned visually hidden live regions in the component so they no longer cause scroll issues
+
 ## 3.32.0
 
 ### Minor Changes
