@@ -6,12 +6,12 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 ## Description
 
-A feedback component that displays short, transient status messages (success, error, warning) in a floating container. It is split in two parts: the `ToastContainer` renders the toasts and the `toast` API triggers them. Each toast shows an icon, text or complex children (Buttons, Links) and a close button, and auto-closes after 6 seconds. It is built on **react-toastify**.
+A feedback component that displays short, transient status messages (success, error, warning) in a floating container. It is split in two parts: the `ToastContainer` renders the toasts and the `toast` API triggers them. Each toast shows an icon, text or complex children (Buttons, Links) and a close button, and auto-closes after 6 seconds, pausing on hover. It is built on **react-toastify**.
 
 ## Summary
 
 1. ✅ **Perceivable**: text contrast meets AA (error toast is borderline at ~4.5:1) and the sentiment is conveyed by icon and message text, not color alone.
-2. ⚠️ **Operable**: close and action buttons are keyboard accessible, but the focusable toast wrapper only shows the browser's weak default outline and focus is lost when a toast closes.
+2. ⚠️ **Operable**: close and action buttons are keyboard accessible, but the focusable toast wrapper only shows the browser's weak default outline, focus is lost when a toast closes, and the auto-dismiss timer cannot be paused from the keyboard or disabled for reduced motion.
 3. ✅ **Understandable**: content is readable and delivered through a predictable, non-blocking pattern.
 4. ✅ **Robust**: toasts are programmatically announced as live regions, with `role="status"` (polite) for success and `role="alert"` (assertive) for error and warning.
 
@@ -33,21 +33,26 @@ Enforced by the component:
 - ✅ [WCAG 1.4.3 - Contrast (Minimum) (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) - Success and warning toast text pass AA with a wide margin; error toast is borderline (~4.5:1 across console themes).
 - ⚠️ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - Close and action buttons have focus rings, but the toast wrapper (`tabindex="0"`) only shows the browser's default outline, which is weak and low-contrast against the dark toast backgrounds.
 - ⚠️ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) - When a focused toast closes (auto-dismiss or close button), focus is not managed and falls back to the document body.
+- ⚠️ [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - The auto-dismiss timer pauses while the toast is hovered but not while it has focus, so keyboard users cannot extend the time to read or act on a toast.
+- ⚠️ [WCAG 2.3.3 - Animation from Interactions (Level AAA)](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) - The slide entrance/exit animation always plays; there is no `prefers-reduced-motion` handling.
 
 To apply when using the component:
 
 - [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - The sentiment is visually conveyed by background color and icon; message text must carry the meaning so it is not color/icon dependent.
-- [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - Toasts auto-close after 6 seconds but pause while the container is hovered. For toasts containing actions, pass a longer `autoClose`.
+- [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - Keep messages short: 5 to 7 seconds is enough for a short message, and the duration should grow with the text length. Toasts auto-close after 6 seconds but only pause on hover, so for toasts with actions or long content, pass a longer `autoClose`.
 
 ## Accessibility issues
 
 **High:**
 
 - Focus lost when a toast closes - When a keyboard user's focus is inside a toast (close button or an action `Toast.Button` / `Toast.Link`) and the toast auto-dismisses or is dismissed, focus is not redirected and falls back to `<body>`. Keyboard users lose their place, which undermines keyboard operability. Consider tracking the previously focused element and restoring focus, or not auto-dismissing toasts still holding focus.
+- Auto-dismiss timer is not adjustable from the keyboard - The timer pauses on hover (mouse only) but not when the toast has focus, so a keyboard user reading or acting on a toast cannot extend its lifetime. The fixed 6 second delay also ignores message length; a short message needs 5 to 7 seconds while longer content needs proportionally more. Consider pausing on focus and sizing `autoClose` from the content.
 
 **Medium:**
 
 - Focusable toast wrapper without semantics - react-toastify gives the toast wrapper `tabindex="0"`, making it a tab stop, but it is not interactive. It only displays the browser's default outline, which is weak and low-contrast against the dark toast backgrounds (2.4.7). It should either be excluded from the tab order or given a visible focus treatment.
+- No reduced-motion support - The `Slide` transition always runs. Respect `prefers-reduced-motion` by disabling or shortening the entrance/exit animation for users who ask for less motion.
+- Close button label merges with the message - The close button's accessible name is just `"close"`, so a screen reader can announce the message and the button as one sentence ("This is success close"). Use a distinct label such as "Close notification" (or separate content and label with punctuation/structure).
 
 **Low:**
 
