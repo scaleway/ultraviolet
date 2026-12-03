@@ -18,6 +18,7 @@ export const LabelDescription: StoryFn = args => {
     'label-24': false,
     'label-25': false,
   })
+  const [selectInputValue, setSelectInputValue] = useState<string>()
 
   return (
     <Stack flex={1} gap={8}>
@@ -41,9 +42,7 @@ export const LabelDescription: StoryFn = args => {
         type="checkbox"
         value="label-17"
       >
-        <Text as="p" variant="bodySmall" sentiment="neutral" prominence="weak">
-          Public IP adresses enable connectivity over the public internet.
-        </Text>
+        Public IP adresses enable connectivity over the public internet.
       </SelectableCard>
       <Stack flex={1} gap={1}>
         <SelectableCard
@@ -61,9 +60,7 @@ export const LabelDescription: StoryFn = args => {
           type="radio"
           value="label-29"
         >
-          <Text as="p" prominence="weak" sentiment="neutral" variant="bodySmall">
-            This option will cost you 1.99€ and provide you with a lot of happiness
-          </Text>
+          This option will cost you 1.99€ and provide you with a lot of happiness
         </SelectableCard>
         <SelectableCard
           {...args}
@@ -117,6 +114,8 @@ export const LabelDescription: StoryFn = args => {
                     value: 'option1',
                   },
                 ]}
+                value={selectInputValue}
+                onChange={(newValue: string) => setSelectInputValue(newValue)}
               />
             </Stack>
           </Text>
@@ -141,9 +140,7 @@ export const LabelDescription: StoryFn = args => {
           type="checkbox"
           value="label-21"
         >
-          <Text as="p" prominence="weak" sentiment="neutral" variant="bodySmall">
-            This option will cost you 2.99€ and provide you with a lot more of happiness
-          </Text>
+          This option will cost you 2.99€ and provide you with a lot more of happiness
         </SelectableCard>
       </Stack>
 
@@ -174,9 +171,7 @@ export const LabelDescription: StoryFn = args => {
           type="checkbox"
           value="label-22"
         >
-          <Text as="p" prominence="weak" sentiment="neutral" variant="bodySmall">
-            This option will cost you 2.99€ and provide you with a lot more of happiness
-          </Text>
+          This option will cost you 2.99€ and provide you with a lot more of happiness
         </SelectableCard>
         <SelectableCard
           {...args}
@@ -199,9 +194,7 @@ export const LabelDescription: StoryFn = args => {
           type="checkbox"
           value="label-23"
         >
-          <Text as="p" prominence="weak" sentiment="neutral" variant="bodySmall">
-            This option will cost you 2.99€ and provide you with a lot more of happiness
-          </Text>
+          This option will cost you 2.99€ and provide you with a lot more of happiness
         </SelectableCard>
 
         <SelectableCard
@@ -225,9 +218,7 @@ export const LabelDescription: StoryFn = args => {
           type="checkbox"
           value="label-24"
         >
-          <Text as="p" prominence="weak" sentiment="neutral" variant="bodySmall">
-            This option will cost you 2.99€ and provide you with a lot more of happiness
-          </Text>
+          This option will cost you 2.99€ and provide you with a lot more of happiness
         </SelectableCard>
 
         <SelectableCard
@@ -251,9 +242,7 @@ export const LabelDescription: StoryFn = args => {
           type="checkbox"
           value="label-25"
         >
-          <Text as="p" prominence="weak" sentiment="neutral" variant="bodySmall">
-            This option will cost you 2.99€ and provide you with a lot more of happiness
-          </Text>
+          This option will cost you 2.99€ and provide you with a lot more of happiness
         </SelectableCard>
       </Row>
     </Stack>

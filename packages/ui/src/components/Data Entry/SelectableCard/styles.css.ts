@@ -96,6 +96,8 @@ const container = recipe({
   ],
 })
 
+const containerClickableChildren = style({})
+
 const labelContainerSelectableCardLabel = style({})
 const labelContainerSelectableCardLabelDescription = style({})
 const labelContainerSelectableCardNoLabel = style({})
@@ -162,6 +164,7 @@ const selectableElement = style({
 
 export const selectableCardStyle = {
   container,
+  containerClickableChildren,
   labelContainerSelectableCardLabel,
   labelContainerSelectableCardLabelDescription,
   labelContainerSelectableCardNoLabel,

@@ -95,6 +95,8 @@ export const SelectableCard = forwardRef(
 
     const isCheckboxOrToggle = type === 'checkbox' || type === 'toggle'
 
+    const isChildrenClickable = !(isCheckboxOrToggle && isComplexChildren)
+
     const inputsProps = {
       'aria-label': ariaLabel,
       checked,
@@ -136,6 +138,7 @@ export const SelectableCard = forwardRef(
           alignItems="flex-start"
           className={cn(
             className,
+            isChildrenClickable ? selectableCardStyle.containerClickableChildren : '',
             selectableCardStyle.container({
               cursor: isCheckboxOrToggle && isComplexChildren ? 'default' : 'custom',
               image,
@@ -159,7 +162,7 @@ export const SelectableCard = forwardRef(
           direction={label ? 'column' : 'row'}
           flex={1}
           gap={0.5}
-          onClick={isCheckboxOrToggle && isComplexChildren ? undefined : onClickContainer}
+          onClick={isChildrenClickable ? onClickContainer : undefined}
           onKeyDown={onKeyDown}
           ref={ref}
           role="button"
