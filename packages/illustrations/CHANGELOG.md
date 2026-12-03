@@ -1,5 +1,13 @@
 # @ultraviolet/illustrations
 
+## 6.0.32
+
+### Patch Changes
+
+- [#7199](https://github.com/scaleway/ultraviolet/pull/7199) [`7feb130`](https://github.com/scaleway/ultraviolet/commit/7feb130d57153611bca5b6299cad99cf20611722) Thanks [@jsulpis](https://github.com/jsulpis)! - add product illustrations apple-silicon-m5/m6
+- Updated dependencies [[`3b7f83d`](https://github.com/scaleway/ultraviolet/commit/3b7f83dad690abe553631fd56f8217f151468ac3)]:
+  - @ultraviolet/themes@3.3.3
+
 ## 6.0.31
 
 ### Patch Changes

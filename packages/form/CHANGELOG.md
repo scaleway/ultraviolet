@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.6.13
+
+### Patch Changes
+
+- [#7193](https://github.com/scaleway/ultraviolet/pull/7193) [`9717cf1`](https://github.com/scaleway/ultraviolet/commit/9717cf118131207c1bb70e0b975118f55e506f84) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@scaleway/phonenumber` to `1.0.2`.
+- Updated dependencies [[`03806d8`](https://github.com/scaleway/ultraviolet/commit/03806d83017137c0b94a56a12a3d7859ca71a32a), [`7d42a03`](https://github.com/scaleway/ultraviolet/commit/7d42a030b1391b8a5e9a9ff980c03e294f2be0c9), [`fbffdec`](https://github.com/scaleway/ultraviolet/commit/fbffdec4143fcde064385f069aae1b4717582f5c), [`652d035`](https://github.com/scaleway/ultraviolet/commit/652d035797f53d9d814ef010507d78fc61cf5638), [`fbffdec`](https://github.com/scaleway/ultraviolet/commit/fbffdec4143fcde064385f069aae1b4717582f5c), [`652d035`](https://github.com/scaleway/ultraviolet/commit/652d035797f53d9d814ef010507d78fc61cf5638), [`2acd033`](https://github.com/scaleway/ultraviolet/commit/2acd0334dbd7afe1763380a9b5c915736df9bded), [`7d42a03`](https://github.com/scaleway/ultraviolet/commit/7d42a030b1391b8a5e9a9ff980c03e294f2be0c9), [`bb06bda`](https://github.com/scaleway/ultraviolet/commit/bb06bda8697f99042b8a983e761498aa1fee9830), [`3b7f83d`](https://github.com/scaleway/ultraviolet/commit/3b7f83dad690abe553631fd56f8217f151468ac3), [`9717cf1`](https://github.com/scaleway/ultraviolet/commit/9717cf118131207c1bb70e0b975118f55e506f84), [`344c131`](https://github.com/scaleway/ultraviolet/commit/344c1314fc35d1a64447fa96c39b78e1109738b6), [`947611b`](https://github.com/scaleway/ultraviolet/commit/947611bae0c2ca42634f55d6239299c4f29a9bab), [`075cdf1`](https://github.com/scaleway/ultraviolet/commit/075cdf1c7aafc77556b50db7ac025e34964d3313), [`652d035`](https://github.com/scaleway/ultraviolet/commit/652d035797f53d9d814ef010507d78fc61cf5638)]:
+  - @ultraviolet/ui@3.32.0
+  - @ultraviolet/themes@3.3.3
+  - @ultraviolet/icons@5.6.5
+
 ## 6.6.12
 
 ### Patch Changes
