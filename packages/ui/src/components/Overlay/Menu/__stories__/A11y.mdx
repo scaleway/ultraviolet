@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Overlay/Menu/A11y" />
+
+# Menu - Accessibility
+
+## Description
+
+A menu button: a disclosure (button) opens a popup listing actions (`Menu.Item`). Supports grouped items (`Menu.Group`), nested submenus, an optional search input, a footer and right-side actions (`rightComponent`). Triggered by _click_ or _hover_.
+
+## Summary
+
+1. ❌ **Perceivable**: menu content is text-based and decorative icons are hidden, but `Menu.Group` headings are not programmatically associated with their items and searchable menus do not announce the filtered result count or empty state.
+2. ❌ **Operable**: the menu is keyboard-operable: open the trigger with Enter/Space, navigate items with looping Arrow keys, open submenus with Enter/ArrowRight, close with Escape/ArrowLeft, and Tab moves out and closes the menu. Focus moves into the menu on open and returns to the trigger on close. Focus moves into the menu on open, but it lands on the first _tabbable_ element instead of the first item.
+3. ✅ **Understandable**: open/close and navigation semantics are consistent and predictable.
+4. ❌ **Robust**: the `role="menu"` element has no accessible name (the `ariaLabel` prop is dropped by `Popup.Panel`), and triggers announce `aria-haspopup="dialog"` instead of `"menu"` because the floating container keeps `role="dialog"` with the menu nested inside it.
+
+## ARIA Pattern
+
+- [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) for the disclosure button, popup relationship and menu-button keyboard behavior.
+- [Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) for the transient `menu` popup and nested submenu keyboard behavior. Note that the component implements the menu pattern, not a persistent horizontal `menubar`.
+
+## Rules
+
+Enforced by the component:
+
+- ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - decorative icons are rendered with `aria-hidden="true"`.
+- ✅ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - items carry `role="menuitem"` inside a `role="menu"` container.
+- ❌ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - `Menu.Group` renders its own label and children but does not associate the label with its items: the heading is a plain `<span>` inside the `role="menu"` container with no `role="group"` + `aria-labelledby` (or separator). The component must make this association itself.
+- ✅ [WCAG 1.4.13 - Content on Hover or Focus (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) - when `triggerMethod="hover"`, the menu is dismissible (Escape), hoverable (`safePolygon()`) and persistent.
+- ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - the disclosure opens with Enter/Space (via `useClick`), items are navigated with Arrow keys (looping) and activated with Enter/Space, submenus open with Enter/ArrowRight and close with Escape/ArrowLeft.
+- ✅ [WCAG 2.1.2 - No Keyboard Trap (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) - Tab moves focus out of the menu and closes it; Escape closes it.
+- ❌ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) - focus moves into the menu on open, but it lands on the first _tabbable_ element instead of the first item. Focus is correctly restored to the trigger on close.
+- ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - items show a focus background via `:focus-visible`.
+- ✅ [WCAG 2.4.11 - Focus Not Obscured (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured.html) - `flip()` and `shift()` keep the menu within the viewport; `maxHeight` caps its height.
+- ✅ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - the disclosure exposes `aria-expanded` and `aria-controls` (while open) through `Popup.Trigger`.
+- ❌ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - search filtering does not announce the number of remaining items or an empty state.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - the `role="menu"` element has no accessible name: `ariaLabel` is forwarded as `aria-label` to `Popup.Panel`, which only supports `accessibleLabel`/`aria-labelledby`, so the attribute is dropped.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - the floating container keeps the default `role="dialog"` and the trigger (and submenu parents) expose `aria-haspopup="dialog"`, instead of the `role="menu"` / `aria-haspopup="menu"` expected by the Menu Button pattern.
+
+To apply when using the component:
+
+- [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - give the disclosure an accessible name (visible text or a `VisuallyHidden` label), since the component does not provide one for the developer-supplied trigger.
+- [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - `danger`/`primary` sentiments and the `active` state are conveyed through color; ensure the meaning is not color-only where it matters (pair with text or another cue).
+- [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - searchable menus must announce filter results or the empty state without moving focus, for example with a polite live region.
+
+## Accessibility issues
+
+**Critical:**
+
+- **`role="menu"` has no accessible name**: The `ariaLabel` prop is passed as `aria-label` to `Popup.Panel`, but the panel only supports `accessibleLabel` (rendered in `VisuallyHidden` and wired through `aria-labelledby`) and `aria-labelledby`. The attribute is therefore dropped and screen readers announce an unnamed menu (WCAG 4.1.2). Add an `accessibleLabel` prop, deprecate `ariaLabel` and use its value as the fallback accessible name.
+
+**High:**
+
+- **Wrong popup container role**: The popup container is `role="dialog"` and the disclosure (and submenu parents) expose `aria-haspopup="dialog"`, while the actual `role="menu"` is nested inside that dialog. Setting `role="menu"` on `Popup.Panel` (instead of the inner `Stack`) would align the panel role, the trigger's `aria-haspopup` and the `aria-controls` target.
+- **Initial focus goes to the group label tooltip instead of the first item**: When the menu opens, focus is moved to the first _tabbable_ element of the panel rather than the first `menuitem`. A focusable `Menu.Group` `labelDescription` (for instance, a `Tooltip`) placed before the first item captures the initial focus. The menu should focus the first item (or the search input when `searchable`) on open.
+
+**Medium:**
+
+- **Items grouping**: `Menu.Group` headings are plain `<span>` text inside the container, not associated with their items. `Menu.Group` renders both the label and the items, so it must wrap them in a `role="group"` with `aria-labelledby` pointing at the label (or use a `role="separator"`) to convey the grouping programmatically.
+- **`rightComponent` nests interactive content inside a menuitem**: `button[role="menuitem"] > div[role="menuitem"] > button` produces two nested `menuitem` roles and a button inside a menuitem (WCAG 4.1.2, nested interactive roles). The inner element should not be exposed as a menuitem, or the pattern reconsidered.
+- **Searchable menu does not announce filtering results**: No live region reports the number of results / the empty state after typing, unlike `SelectInput`.
+- **Menu role scope**: when fixing the popup role, the inner `role="menu"` must be retained only once. If `Popup.Panel` becomes the menu, remove the duplicate role from the inner `Stack` and keep search/footer content outside the menu semantics or labelled through the pattern required by the implementation.
+
+**Low:**
+
+- **Disabled items use the native `disabled` attribute**: it removes them from the tab order entirely. They should remain focusable with `aria-disabled="true"` as the APG recommends. Not a WCAG failure, since disabled items don't need to be operable.
+- **`active` state meaning**: The `active` state is indicated by background color only; add a non-color cue if it conveys meaning on its own.
+- **Default `aria-label`**: The default `ariaLabel` value "Menu" is a hardcoded, non-localizable string; provide it through `accessibleLabel` (RFC #6585).
+- [No Home/End/typeahead navigation — Optional per the APG, not a WCAG requirement.]
+
+## Dependencies
+
+- **Popup v2**: `Popup.Panel` only accepts `accessibleLabel`/`aria-labelledby` (not `aria-label`), and the role passed to the panel drives the trigger's `aria-haspopup`. Passing `role="menu"` and an `accessibleLabel` to the panel would resolve the Critical and High issues.
