@@ -66,7 +66,7 @@ const animation = styleVariants({
 const trigger = style({
   display: 'inherit',
   selectors: {
-    [`&:has(${menuStyle.disclosure})`]: {
+    [`&:has(${menuStyle.disclosure}):not(:has(${menuStyle.item.classNames.base}))`]: {
       width: 'fit-content',
     },
   },
