@@ -4,7 +4,7 @@ import type { XOR } from '@scaleway/types'
 import { cn } from '@ultraviolet/utils'
 import type { RenderProp } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
-import { useMemo } from 'react'
+import { forwardRef, useMemo } from 'react'
 import type { KeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import { Button } from '../../../Action/Button'
 import { Link } from '../../../Action/Link'
@@ -52,83 +52,89 @@ type ItemProps = {
   ]
 >
 
-export const Item = ({
-  to,
-  children,
-  disabled = false,
-  'aria-current': ariaCurrent,
-  onClick,
-  onKeyDown,
-  className,
-  maxWidth,
-  minWidth,
-  render,
-}: ItemProps) => {
-  const renderedChildren = useMemo(() => {
-    if (to || render) {
-      return (
-        <Link
-          className={breadcrumbsStyle.link}
-          onClick={onClick}
-          onKeyDown={onKeyDown}
-          sentiment="neutral"
-          size="small"
-          {...(render
-            ? {
-                render,
-              }
-            : {
-                href: to,
-              })}
-        >
-          {children}
-        </Link>
-      )
-    }
+export const Item = forwardRef<HTMLLIElement, ItemProps>(
+  (
+    {
+      to,
+      children,
+      disabled = false,
+      'aria-current': ariaCurrent,
+      onClick,
+      onKeyDown,
+      className,
+      maxWidth,
+      minWidth,
+      render,
+    },
+    ref,
+  ) => {
+    const renderedChildren = useMemo(() => {
+      if (to || render) {
+        return (
+          <Link
+            className={breadcrumbsStyle.link}
+            onClick={onClick}
+            onKeyDown={onKeyDown}
+            sentiment="neutral"
+            size="small"
+            {...(render
+              ? {
+                  render,
+                }
+              : {
+                  href: to,
+                })}
+          >
+            {children}
+          </Link>
+        )
+      }
 
-    if (onClick || render) {
+      if (onClick || render) {
+        return (
+          <Button
+            className={breadcrumbsStyle.content}
+            disabled={disabled}
+            sentiment="neutral"
+            size="small"
+            render={render}
+            style={assignInlineVars({
+              [minWidthVar]: minWidth?.toString(),
+              [maxWidthVar]: maxWidth?.toString(),
+            })}
+            variant="ghost"
+          >
+            {children}
+          </Button>
+        )
+      }
+
       return (
-        <Button
-          className={breadcrumbsStyle.content}
-          disabled={disabled}
-          sentiment="neutral"
-          size="small"
-          render={render}
-          style={assignInlineVars({
-            [minWidthVar]: minWidth?.toString(),
-            [maxWidthVar]: maxWidth?.toString(),
-          })}
-          variant="ghost"
+        <Text
+          as="div"
+          className={cn(breadcrumbsStyle.content, breadcrumbsStyle.contentBreadcrumbsText)}
+          variant="bodySmallStrong"
         >
           {children}
-        </Button>
+        </Text>
       )
-    }
+    }, [children, disabled, maxWidth, minWidth, onClick, to, onKeyDown, render])
 
     return (
-      <Text
-        as="div"
-        className={cn(breadcrumbsStyle.content, breadcrumbsStyle.contentBreadcrumbsText)}
-        variant="bodySmallStrong"
+      <li
+        aria-current={ariaCurrent}
+        className={cn(className, breadcrumbsStyle.itemContainer({ clickable: !!onClick }), breadcrumbsStyle.item)}
+        ref={ref}
+        style={assignInlineVars({
+          [minWidthVar]: minWidth?.toString(),
+          [maxWidthVar]: maxWidth?.toString(),
+        })}
+        {...(to ? {} : { onClick, onKeyDown })}
       >
-        {children}
-      </Text>
+        {renderedChildren}
+      </li>
     )
-  }, [children, disabled, maxWidth, minWidth, onClick, to, onKeyDown, render])
-
-  return (
-    <li
-      aria-current={ariaCurrent}
-      className={cn(className, breadcrumbsStyle.itemContainer({ clickable: !!onClick }), breadcrumbsStyle.item)}
-      style={assignInlineVars({
-        [minWidthVar]: minWidth?.toString(),
-        [maxWidthVar]: maxWidth?.toString(),
-      })}
-      {...(to ? {} : { onClick, onKeyDown })}
-    >
-      {renderedChildren}
-    </li>
-  )
-}
+  },
+)
 
 Item.displayName = 'Breadcrumbs.Item'

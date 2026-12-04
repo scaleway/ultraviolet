@@ -1,9 +1,11 @@
-import { screen } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
+import { createRef } from 'react'
 import type { PropsWithChildren } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Breadcrumbs } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
+import { Modal } from '../../../Overlay/Modal'
 
 const CustomLink = ({ children, ...props }: PropsWithChildren<{ href: string }>) => (
   <a data-custom-link="true" {...props}>
@@ -109,5 +111,30 @@ describe('breadcrumbs', () => {
     const functionLink = screen.getByRole('link', { name: 'Function Render' })
     expect(functionLink).toHaveAttribute('href', '/function-custom')
     expect(functionLink).toHaveAttribute('data-custom-link', 'true')
+  })
+
+  it('forwards the ref to the li element', () => {
+    const ref = createRef<HTMLLIElement>()
+    renderWithTheme(
+      <Breadcrumbs>
+        <Breadcrumbs.Item ref={ref}>Step 1</Breadcrumbs.Item>
+      </Breadcrumbs>,
+    )
+
+    expect(ref.current).toBe(screen.getByRole('listitem'))
+  })
+
+  it('works as a Modal disclosure', async () => {
+    renderWithTheme(
+      <Modal disclosure={<Breadcrumbs.Item>Open modal</Breadcrumbs.Item>}>
+        <button type="button">In Modal</button>
+      </Modal>,
+    )
+
+    // The standalone item is the last child so its content is
+    // pointer-events: none, the click lands on the li the Modal listens on.
+    fireEvent.click(screen.getByText('Open modal'))
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toBeVisible())
   })
 })

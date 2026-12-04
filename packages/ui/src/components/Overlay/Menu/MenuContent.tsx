@@ -4,7 +4,7 @@ import { useInteractions, useListNavigation, useMergeRefs } from '@floating-ui/r
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { cloneElement, forwardRef, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { KeyboardEvent, MouseEvent, ReactNode, Ref } from 'react'
+import type { KeyboardEvent, ReactNode, Ref } from 'react'
 import { SearchInput } from '../../Data Entry/SearchInput'
 import { Stack } from '../../Layout/Stack'
 import { Popup } from '../Popup/v2'
@@ -46,13 +46,6 @@ export const Menu = forwardRef(
     const target = typeof disclosure === 'function' ? disclosure({ visible: open }) : disclosure
     const finalDisclosure = cloneElement(target, {
       className: cn(target.props.className, menuStyle.disclosure),
-      // The open/close toggle is handled by the popup trigger wrapper.
-      // A pass-through onClick is still injected so disclosures that render a
-      // button only when `onClick` is defined (e.g. Breadcrumbs.Item) keep
-      // rendering a focusable element.
-      onClick: (event: MouseEvent<HTMLButtonElement>) => {
-        target.props.onClick?.(event)
-      },
       ref: mergedRef,
     })
 
