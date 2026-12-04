@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event'
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Menu } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
+import { Breadcrumbs } from '../../../Navigation/Breadcrumbs'
 import { Modal } from '../../Modal'
 
 const disclosure = <button type="button">Menu</button>
@@ -813,5 +814,20 @@ describe('menu', () => {
         expect(menu).not.toBeVisible()
       })
     })
+  })
+
+  it('injects onClick in the disclosure so components relying on its presence render a button', async () => {
+    renderWithTheme(
+      <Menu disclosure={<Breadcrumbs.Item>Project</Breadcrumbs.Item>}>
+        <Menu.Item>Project A</Menu.Item>
+      </Menu>,
+    )
+
+    // Breadcrumbs.Item only renders a button when onClick is defined.
+    // Its content is pointer-events: none (last item), the click lands on the li.
+    const disclosureButton = screen.getByRole('button', { name: 'Project' })
+    fireEvent.click(disclosureButton)
+
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Project A' })).toBeVisible())
   })
 })
