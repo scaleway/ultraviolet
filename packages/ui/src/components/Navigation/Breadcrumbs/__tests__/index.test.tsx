@@ -55,22 +55,6 @@ describe('breadcrumbs', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('last item should no be clickable', () => {
-    const onClick = vi.fn()
-    const { asFragment } = renderWithTheme(
-      <Breadcrumbs>
-        <Breadcrumbs.Item to="/step1">Step 1</Breadcrumbs.Item>
-        <Breadcrumbs.Item to="/step1/step2">
-          I&apos;m a very long long long long long long long long long long long long step
-        </Breadcrumbs.Item>
-        <Breadcrumbs.Item onClick={onClick}>Step 3</Breadcrumbs.Item>
-      </Breadcrumbs>,
-    )
-    const step3 = screen.getByText('Step 3')
-    expect(step3).toHaveStyle('pointer-events: none')
-    expect(asFragment()).toMatchSnapshot()
-  })
-
   it('renders correctly with invalid child', () => {
     const { asFragment } = renderWithTheme(<Breadcrumbs>Invalid child</Breadcrumbs>)
     expect(asFragment()).toMatchSnapshot()

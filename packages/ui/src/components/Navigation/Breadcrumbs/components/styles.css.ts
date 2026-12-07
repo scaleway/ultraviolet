@@ -52,12 +52,3 @@ export const item = style({})
 globalStyle(`${item}:not(:first-child) ${link}, ${item}:not(:first-child) ${contentBreadcrumbsText}`, {
   padding: `0 ${theme.space[1]}`,
 })
-
-globalStyle(`${item}:last-child ${link}`, {
-  pointerEvents: 'none',
-})
-
-globalStyle(`${item}:last-child ${content}`, {
-  cursor: 'default',
-  pointerEvents: 'none',
-})
