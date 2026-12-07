@@ -27,6 +27,7 @@ describe('selectableCard', () => {
 
       expect(asFragment()).toMatchSnapshot()
     })
+
     describe.each(sizes)('%s', size => {
       it('renders correctly', () => {
         const { asFragment } = renderWithTheme(
