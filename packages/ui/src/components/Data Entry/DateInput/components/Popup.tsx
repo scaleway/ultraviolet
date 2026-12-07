@@ -1,7 +1,7 @@
 'use client'
 
 import type { Dispatch, ReactNode, RefObject, SetStateAction } from 'react'
-import { Popup } from '../../../Overlay/Popup/v2'
+import { Popup } from '../../../Overlay/Popup'
 import { dateInputStyle } from '../styles.css'
 
 type PopupProps = {

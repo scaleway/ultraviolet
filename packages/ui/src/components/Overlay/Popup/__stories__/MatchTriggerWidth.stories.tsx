@@ -1,55 +1,78 @@
 import type { StoryFn } from '@storybook/react-vite'
-import { useEffect, useRef, useState } from 'react'
+import { theme } from '@ultraviolet/themes'
 import { Button } from '../../../Action/Button'
 import { Stack } from '../../../Layout/Stack'
+import { Text } from '../../../Typography/Text'
+import { usePopupContext } from '../context'
 import { Popup } from '../index'
-import { Panel } from './Panel'
 
-export const MatchTriggerWidth: StoryFn<typeof Popup> = () => {
-  const triggerRef = useRef<HTMLDivElement>(null)
-  const [maxWidth, setMaxWidth] = useState<number | string>('100%')
+const ACTIONS = [
+  'Create a new compute instance in the selected region',
+  'Migrate the current workload to a dedicated environment',
+  'Archive unused storage volumes to cold storage',
+  'Restart all containers of the deployment',
+]
 
-  useEffect(() => {
-    const measure = () => {
-      if (triggerRef.current) {
-        setMaxWidth(triggerRef.current.getBoundingClientRect().width)
-      }
-    }
-
-    measure()
-    window.addEventListener('resize', measure)
-
-    return () => window.removeEventListener('resize', measure)
-  }, [])
+const MenuList = () => {
+  const { context } = usePopupContext()
+  const close = () => context.onOpenChange(false)
 
   return (
-    <Stack gap={5} width="100%">
-      <Stack gap={1}>
-        <Popup
-          debounceDelay={0}
-          containerFullWidth
-          maxWidth={maxWidth}
-          text={
-            <Panel title="Matched to trigger width">
-              This popup width is manually synced to the trigger width using a resize listener and the `maxWidth` prop.
-              The planned API will provide a `matchTriggerWidth` prop backed by the `size()` middleware instead.
-            </Panel>
-          }
-        >
-          <Button ref={triggerRef} sentiment="neutral" variant="outlined">
-            Trigger (this width is measured)
-          </Button>
-        </Popup>
-      </Stack>
-    </Stack>
+    <>
+      <Popup.Trigger>
+        <Button fullWidth sentiment="neutral" variant="outlined">
+          Actions
+        </Button>
+      </Popup.Trigger>
+      <Popup.Panel matchTriggerWidth role="menu" accessibleLabel="Actions" placement="bottom-start">
+        <Stack gap={0} style={{ padding: theme.space['0.5'] }}>
+          {ACTIONS.map(action => (
+            <Button
+              key={action}
+              fullWidth
+              size="small"
+              variant="ghost"
+              sentiment="neutral"
+              role="menuitem"
+              onClick={close}
+              style={{ justifyContent: 'flex-start' }}
+            >
+              <Text as="p" oneLine variant="bodySmall">
+                {action}
+              </Text>
+            </Button>
+          ))}
+        </Stack>
+      </Popup.Panel>
+    </>
   )
 }
 
-MatchTriggerWidth.parameters = {
-  docs: {
-    description: {
-      story:
-        'The current API has no `matchTriggerWidth`. Consumers (SelectInput, SearchInput) duplicate a resize listener that measures the trigger and passes it as `maxWidth`, often combined with `containerFullWidth`. Try resizing the preview to see the manual sync. The planned API adds a `matchTriggerWidth` prop on `Popup.Panel` powered by the `size()` middleware, removing this duplicated logic.',
-    },
-  },
-}
+export const MatchTriggerWidth: StoryFn<typeof Popup> = () => (
+  <Popup.Root visible>
+    <MenuList />
+  </Popup.Root>
+)
+
+MatchTriggerWidth.decorators = [
+  StoryComponent => (
+    <Stack gap={2}>
+      <Text as="p" variant="body">
+        Resize the Trigger to notice how the Popup follows its width.
+      </Text>
+      <div
+        style={{
+          border: '1px solid black',
+          width: '100%',
+          maxWidth: '40rem',
+          minWidth: '10rem',
+          overflow: 'auto',
+          padding: '1rem 2rem',
+          resize: 'horizontal',
+        }}
+      >
+        <StoryComponent />
+      </div>
+    </Stack>
+  ),
+]

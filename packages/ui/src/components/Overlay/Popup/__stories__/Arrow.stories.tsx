@@ -1,41 +1,37 @@
 import type { StoryFn } from '@storybook/react-vite'
+import { theme } from '@ultraviolet/themes'
 import { Button } from '../../../Action/Button'
 import { Stack } from '../../../Layout/Stack'
 import { Text } from '../../../Typography/Text'
 import { Popup } from '../index'
-import { Panel } from './Panel'
+
+const PLACEMENTS = ['top', 'right', 'bottom', 'left'] as const
 
 export const Arrow: StoryFn<typeof Popup> = () => (
-  <Stack gap={5} width="100%">
-    <Stack gap={1}>
-      <Text as="code" variant="bodyStrong">
-        {`hasArrow={true} (default):`}
-      </Text>
-      <Popup debounceDelay={0} hasArrow text={<Panel title="With arrow" />}>
-        <Button sentiment="neutral" variant="outlined">
-          Hover me
-        </Button>
-      </Popup>
-    </Stack>
-
-    <Stack gap={1}>
-      <Text as="p" variant="bodyStrong">
-        {`hasArrow={false}:`}
-      </Text>
-      <Popup debounceDelay={0} hasArrow={false} text={<Panel title="Without arrow" />}>
-        <Button sentiment="neutral" variant="outlined">
-          Hover me
-        </Button>
-      </Popup>
-    </Stack>
-  </Stack>
+  <>
+    {PLACEMENTS.map(placement => (
+      <Popup.Root key={placement}>
+        <Popup.Trigger>
+          <Button sentiment="neutral" variant="outlined" size="small">
+            arrow {placement}
+          </Button>
+        </Popup.Trigger>
+        <Popup.Panel arrow placement={placement}>
+          <Stack gap={1} style={{ padding: theme.space['1'] }}>
+            <Text as="p" variant="bodySmall">
+              Popup with arrow pointing at its trigger.
+            </Text>
+          </Stack>
+        </Popup.Panel>
+      </Popup.Root>
+    ))}
+  </>
 )
 
-Arrow.parameters = {
-  docs: {
-    description: {
-      story:
-        'In the current API the arrow is toggled with the `hasArrow` boolean prop, and its position is computed inside `helpers.ts`. The planned API replaces this with an opt-in `Popup.Arrow` subcomponent — consumers render it or not — with the position provided by the `arrow()` middleware of `@floating-ui/react`.',
-    },
-  },
-}
+Arrow.decorators = [
+  StoryComponent => (
+    <Stack alignItems="center" gap={2} justifyContent="center" style={{ margin: '2rem 1rem 1rem' }}>
+      <StoryComponent />
+    </Stack>
+  ),
+]

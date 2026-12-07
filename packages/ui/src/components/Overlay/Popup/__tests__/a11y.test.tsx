@@ -4,8 +4,8 @@ import { expectNoViolations } from '@utils/test'
 import { useRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Popup } from '..'
-import { renderWithTheme, THEMES } from '../../../../../__tests__/helpers'
-import { Modal } from '../../../Modal'
+import { renderWithTheme, THEMES } from '../../../../__tests__/helpers'
+import { Modal } from '../../Modal'
 
 // Floating UI focuses through a rAF-deferred queue. On loaded CI runners the
 // webkit instance can take well over the 1s waitFor default to reach the
@@ -34,7 +34,7 @@ const renderPopup = (
     theme,
   )
 
-describe('popup v2 - A11y', { tags: ['a11y'] }, () => {
+describe('popup - A11y', { tags: ['a11y'] }, () => {
   describe('axe checks', () => {
     // the panel is portaled to document.body, so scan the whole body
     it.for(THEMES)('should not have violations when open (theme: %s)', async currentTheme => {

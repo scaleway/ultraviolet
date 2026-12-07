@@ -1,5 +1,5 @@
 import type { ComponentProps, DispatchWithoutAction, ReactNode } from 'react'
-import type { Popup } from '../../Overlay/Popup/v2'
+import type { Popup } from '../../Overlay/Popup'
 import type { TextInput } from '../TextInput'
 import type { KeyGroup } from './KeyGroup'
 

@@ -1,129 +1,81 @@
 import { theme } from '@ultraviolet/themes'
-import { keyframes, styleVariants } from '@vanilla-extract/css'
-import { recipe } from '@vanilla-extract/recipes'
-import { DEFAULT_ARROW_WIDTH } from './helpers'
-import {
-  animationDurationPopup,
-  arrowLeft,
-  arrowTop,
-  arrowTransform,
-  maxHeightPopup,
-  popupInitialPosition,
-  popupPosition,
-} from './variables.css'
+import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css'
+import { menuStyle } from '../Menu/styles.css'
 
-const animationEntry = keyframes({
-  ' 0%': {
-    opacity: 0,
-    transform: popupInitialPosition,
-  },
-  '100%': {
-    opacity: 1,
-    transform: popupPosition,
+export const ANIMATION_DURATION = 200
+
+// Distance the panel travels on open/close. Uses the `translate` property
+// (independent from `transform`, which Floating UI uses to position the panel).
+const OFFSET = 2
+
+const offsetX = createVar()
+const offsetY = createVar()
+
+const slideIn = keyframes({
+  from: { opacity: 0, translate: `${offsetX} ${offsetY}` },
+  to: { opacity: 1, translate: '0 0' },
+})
+
+const slideOut = keyframes({
+  from: { opacity: 1, translate: '0 0' },
+  to: { opacity: 0, translate: `${offsetX} ${offsetY}` },
+})
+
+const panel = style({
+  borderRadius: theme.radii.default,
+  boxShadow: `${theme.shadows.raised[0]}, ${theme.shadows.raised[1]}`,
+  maxWidth: '100dvw',
+  position: 'relative',
+  zIndex: 1,
+  vars: { [offsetX]: '0px', [offsetY]: '0px' },
+  selectors: {
+    "&[data-placement^='top']": { vars: { [offsetY]: `${OFFSET}px` } },
+    "&[data-placement^='bottom']": { vars: { [offsetY]: `-${OFFSET}px` } },
+    "&[data-placement^='left']": { vars: { [offsetX]: `${OFFSET}px` } },
+    "&[data-placement^='right']": { vars: { [offsetX]: `-${OFFSET}px` } },
   },
 })
 
-const exitAnimation = keyframes({
-  '0%': {
-    opacity: 1,
-    transform: popupPosition,
+const panelSentiment = styleVariants({
+  neutral: {
+    backgroundColor: theme.colors.other.elevation.background.raised,
+    color: theme.colors.neutral.text,
   },
-  '100% ': {
-    opacity: 0,
-    transform: popupInitialPosition,
-  },
-})
-
-const container = recipe({
-  base: {
-    maxHeight: '100%',
-    overflow: 'auto',
-  },
-  variants: {
-    hasMaxHeight: {
-      true: {
-        maxHeight: `calc(${maxHeightPopup} - ${theme.space[2]})`,
-      },
-    },
+  primary: {
+    backgroundColor: theme.colors.primary.backgroundStrong,
+    color: theme.colors.primary.textStrong,
   },
 })
 
-const popup = recipe({
-  base: {
-    borderRadius: theme.radii.default,
-    fontSize: '0.8rem',
-    inset: '0 auto auto 0',
-    left: 0,
-    maxHeight: maxHeightPopup,
-    opacity: 0,
-    overflowWrap: 'break-word',
-    position: 'absolute',
-    textAlign: 'center',
-    top: 0,
-    transform: popupPosition,
-    zIndex: 1,
-  },
-  defaultVariants: {
-    hasArrow: true,
-    visibleInDom: true,
-  },
-  variants: {
-    hasArrow: {
-      true: {
-        selectors: {
-          '&::after': {
-            borderColor: `${theme.colors.neutral.backgroundStronger} transparent transparent transparent`,
-            borderStyle: 'solid',
-            borderWidth: `${DEFAULT_ARROW_WIDTH}px`,
-            content: ' ',
-            left: arrowLeft,
-            marginLeft: `-${DEFAULT_ARROW_WIDTH}px`,
-            pointerEvents: 'none',
-            position: 'absolute',
-            top: arrowTop,
-            transform: arrowTransform,
-          },
-        },
-      },
-    },
-    visibleInDom: {
-      false: {
-        display: 'none',
-      },
-    },
-  },
+const arrowSentiment = styleVariants({
+  neutral: { fill: theme.colors.other.elevation.background.raised },
+  primary: { fill: theme.colors.primary.backgroundStrong },
 })
 
 const animation = styleVariants({
-  notReverse: {
-    animation: `${animationDurationPopup} ${animationEntry} forwards`,
+  open: {
+    animation: `${ANIMATION_DURATION}ms ${slideIn} forwards`,
+    '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } },
   },
-  reverse: {
-    animation: `${animationDurationPopup} ${exitAnimation} forwards`,
+  close: {
+    animation: `${ANIMATION_DURATION / 2}ms ${slideOut} forwards`,
+    '@media': { '(prefers-reduced-motion: reduce)': { animation: 'none' } },
   },
 })
 
-const childrenContainer = recipe({
-  base: {
-    display: 'inherit',
-  },
-  variants: {
-    fullHeight: {
-      true: {
-        height: '100%',
-      },
-    },
-    fullWidth: {
-      true: {
-        width: '100%',
-      },
+const trigger = style({
+  display: 'inherit',
+  selectors: {
+    [`&:has(${menuStyle.disclosure})`]: {
+      width: 'fit-content',
     },
   },
 })
 
 export const popupStyle = {
-  container,
-  popup,
   animation,
-  childrenContainer,
+  arrowSentiment,
+  panel,
+  panelSentiment,
+  trigger,
 }

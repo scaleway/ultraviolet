@@ -1,58 +1,50 @@
-import type { Decorator, StoryFn } from '@storybook/react-vite'
-import type { ComponentProps } from 'react'
+import type { StoryFn } from '@storybook/react-vite'
+import { theme } from '@ultraviolet/themes'
 import { Button } from '../../../Action/Button'
 import { Stack } from '../../../Layout/Stack'
+import { Text } from '../../../Typography/Text'
 import { Popup } from '../index'
-import { Panel } from './Panel'
 
-const PLACEMENTS: ComponentProps<typeof Popup>['placement'][] = [
+const PLACEMENTS = [
+  'top-start',
   'top',
+  'top-end',
+  'right-start',
   'right',
+  'right-end',
+  'bottom-start',
   'bottom',
+  'bottom-end',
+  'left-start',
   'left',
-  'auto',
-  'auto-top',
-  'auto-bottom',
-  'auto-left',
-  'auto-right',
-]
+  'left-end',
+] as const
 
 export const Placement: StoryFn<typeof Popup> = () => (
-  <Stack gap={5} width="100%" alignItems="center">
+  <>
     {PLACEMENTS.map(placement => (
-      <Popup
-        debounceDelay={0}
-        key={placement}
-        placement={placement}
-        text={
-          <Panel title={`Placement: ${placement}`}>
-            The &apos;auto&apos; variants flip the popup when it does not fit.
-          </Panel>
-        }
-      >
-        <Button sentiment="neutral" variant="outlined">
-          {placement}
-        </Button>
-      </Popup>
+      <Popup.Root key={placement}>
+        <Popup.Trigger>
+          <Button sentiment="neutral" variant="outlined" size="small">
+            {placement}
+          </Button>
+        </Popup.Trigger>
+        <Popup.Panel placement={placement}>
+          <Stack gap={1} style={{ padding: theme.space['2'] }}>
+            <Text as="p" variant="bodySmall">
+              Placement demo, automatically flipped when out of viewport.
+            </Text>
+          </Stack>
+        </Popup.Panel>
+      </Popup.Root>
     ))}
-  </Stack>
+  </>
 )
 
 Placement.decorators = [
-  Story => (
-    <div style={{ height: '500px', overflow: 'auto', padding: '2rem 1rem 1rem' }}>
-      <Stack alignItems="center" gap={5}>
-        <Story />
-      </Stack>
-    </div>
+  StoryComponent => (
+    <Stack alignItems="center" gap={2} justifyContent="center" style={{ margin: '2rem 1rem 1rem' }}>
+      <StoryComponent />
+    </Stack>
   ),
-] as Decorator[]
-
-Placement.parameters = {
-  docs: {
-    description: {
-      story:
-        'The current API uses custom placement values: `top`, `right`, `bottom`, `left` plus `auto` prefixed variants and a special `nested-menu` value. The planned API will use the `@floating-ui/react` placement format (`top` | `bottom` | `bottom-start` | ...) and auto-flip with a `flip()` middleware, removing the `auto-*` variants and the separate `align` prop.',
-    },
-  },
-}
+]

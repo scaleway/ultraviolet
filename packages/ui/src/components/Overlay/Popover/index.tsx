@@ -3,7 +3,7 @@
 import { cn } from '@ultraviolet/utils'
 import { forwardRef, useId } from 'react'
 import type { Ref } from 'react'
-import { Popup } from '../Popup/v2'
+import { Popup } from '../Popup'
 import { ContentWrapper } from './ContentWrapper'
 import type { NewPopoverPlacement, PopoverProps } from './types'
 import { popoverStyle } from './styles.css'

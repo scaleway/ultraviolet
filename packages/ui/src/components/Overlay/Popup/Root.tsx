@@ -17,7 +17,7 @@ import type { Middleware, OpenChangeReason, Placement, UseFloatingReturn } from 
 import { usePrefersReducedMotion } from '@ultraviolet/animations'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { isHeadlessTestEnvironment } from '../../../../helpers/isHeadlessTestEnvironment'
+import { isHeadlessTestEnvironment } from '../../../helpers/isHeadlessTestEnvironment'
 import { PopupContext } from './context'
 import type { PopupRole } from './context'
 import { ANIMATION_DURATION } from './styles.css'
