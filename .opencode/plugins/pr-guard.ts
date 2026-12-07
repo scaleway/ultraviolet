@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-// Private URL patterns live in a gitignored file: one raw regex per line, case-insensitive.
-const PRIVATE_URLS_FILE = 'private-urls.txt'
+// Private URL patterns live in a gitignored gitleaks TOML config, shared with the pre-commit hook.
+const PRIVATE_URLS_FILE = 'private-urls.toml'
 
 // Detects `gh pr create` or `gh pr edit`
 const GH_PR_CMD_REGEX = /\bgh\s+pr\s+(?:create|edit)\b/v
@@ -23,20 +23,34 @@ type PluginContext = {
   }
 }
 
-// Returns null when the denylist is missing or empty so callers can fail closed.
+// Reads `regex = '''...'''` / `regex = '...'` rules. Returns null when the file is
+// missing, has no rules, or contains a rule form this parser does not understand.
 function readPrivateUrlPatterns(directory: string): RegExp[] | null {
   const filePath = path.join(directory, PRIVATE_URLS_FILE)
   if (!existsSync(filePath)) {
     return null
   }
 
-  const patterns = readFileSync(filePath, 'utf8')
-    .split('\n')
-    .map(line => line.trim())
-    .filter(line => line !== '' && !line.startsWith('#'))
-    .map(line => new RegExp(line, 'iv'))
+  const source = readFileSync(filePath, 'utf8')
+  const declared = source.match(/^\s*regex\s*=/gmv)?.length ?? 0
+  const patterns: RegExp[] = []
 
-  return patterns.length > 0 ? patterns : null
+  for (const match of source.matchAll(/regex\s*=\s*(?:'''(?<triple>[\s\S]*?)'''|'(?<single>[^'\n]*)')/gv)) {
+    const pattern = match.groups?.['triple'] ?? match.groups?.['single']
+    if (!pattern) {
+      return null
+    }
+    try {
+      // Patterns come from a gitleaks config (Go regexes); the `v` flag rejects valid
+      // character classes like [a-z.-], so compile them with `u` instead.
+      // oxlint-disable-next-line require-unicode-regexp
+      patterns.push(new RegExp(pattern, 'iu'))
+    } catch {
+      return null
+    }
+  }
+
+  return declared > 0 && patterns.length === declared ? patterns : null
 }
 
 function findBlockedUrl(text: string, patterns: RegExp[]): string | null {
@@ -74,7 +88,7 @@ export default {
       const patterns = readPrivateUrlPatterns(directory)
       if (!patterns) {
         throw new Error(
-          `PR creation/edition blocked: ${PRIVATE_URLS_FILE} is missing or empty. Refusing to open a PR without a URL denylist.`,
+          `PR creation/edition blocked: ${PRIVATE_URLS_FILE} is missing, empty, or unparseable. Refusing to open a PR without a URL denylist.`,
         )
       }
 
