@@ -11,27 +11,30 @@ type ChildType = {
  * Search inside a children (React Element) recursively until a result is found
  */
 export const searchChildren = (children: ReactNode, searchString: string): ReactNode[] => {
-  const searchRegex = new RegExp(searchString, 'iu')
+  const searchRegex = new RegExp(searchString, 'iv')
 
   const matches = Children.map(children, child => {
-    if (typeof child === 'string' && child.match(searchRegex)) {
+    if (typeof child === 'string' && searchRegex.test(child)) {
       return child
     }
 
-    if (isValidElement(child)) {
-      const childProps = child.props as ChildType
+    if (isValidElement<ChildType>(child)) {
+      const childProps = child.props
 
-      if (childProps?.searchText?.match(searchRegex)) {
-        return cloneElement(child, {
-          children: childProps.children,
-        } as { children: ReactNode })
+      if (childProps.searchText) {
+        const { searchText } = childProps
+        if (searchRegex.test(searchText)) {
+          return cloneElement(child, {
+            children: childProps.children,
+          })
+        }
       }
 
       // This is the case where there is a Menu.Group we want to search the Menu.Item only
-      if (childProps?.label) {
+      if (childProps.label) {
         return cloneElement(child, {
           children: searchChildren(childProps.children, searchString),
-        } as { children: ReactNode })
+        })
       }
 
       // In the case of a nested menu, we want to search both in the disclosure and in the nested elements
@@ -39,7 +42,7 @@ export const searchChildren = (children: ReactNode, searchString: string): React
       if (
         childProps.disclosure &&
         typeof childProps.disclosure.props.children === 'string' &&
-        childProps.disclosure.props.children.match(searchRegex)
+        searchRegex.test(childProps.disclosure.props.children)
       ) {
         return child
       }
@@ -66,7 +69,7 @@ const getButtonOrLink = (element: Element | null) => {
     if (tag === 'button' && !(element.firstElementChild as HTMLButtonElement).disabled) {
       return element.firstElementChild as HTMLButtonElement
     }
-    if (tag === 'a') {
+    if (tag === 'a' && element.firstElementChild) {
       return element.firstElementChild as HTMLAnchorElement
     }
   }
