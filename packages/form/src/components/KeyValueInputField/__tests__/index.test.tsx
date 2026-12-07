@@ -1,14 +1,14 @@
 import { screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { KeyValueField } from '..'
+import { KeyValueInputField } from '..'
 import { mockFormErrors, renderWithForm } from '../../../__tests__/helpers'
 import { Submit } from '../../Submit'
 
 describe('keyValueField', () => {
   it('should render with default props', async () => {
     const { asFragment } = renderWithForm(
-      <KeyValueField
+      <KeyValueInputField
         addButton={{
           maxSizeReachedTooltip: 'This is a tooltip when the max size is reached',
           name: 'add',
@@ -33,7 +33,7 @@ describe('keyValueField', () => {
 
   it('should render with default props & max size', () => {
     const { asFragment } = renderWithForm(
-      <KeyValueField
+      <KeyValueInputField
         addButton={{
           maxSizeReachedTooltip: 'This is a tooltip when the max size is reached',
           name: 'add',
@@ -54,7 +54,7 @@ describe('keyValueField', () => {
 
   it('should render with default props in readonly mode', () => {
     const { asFragment } = renderWithForm(
-      <KeyValueField
+      <KeyValueInputField
         addButton={{
           maxSizeReachedTooltip: 'This is a tooltip when the max size is reached',
           name: 'add',
@@ -77,7 +77,7 @@ describe('keyValueField', () => {
 
   it('should add error with unvalidated regex', async () => {
     const { asFragment } = renderWithForm(
-      <KeyValueField
+      <KeyValueInputField
         addButton={{
           maxSizeReachedTooltip: 'This is a tooltip when the max size is reached',
           name: 'add',
@@ -115,7 +115,7 @@ describe('keyValueField', () => {
     const onSubmit = vi.fn()
     const { asFragment } = renderWithForm(
       <>
-        <KeyValueField
+        <KeyValueInputField
           addButton={{
             name: 'add',
           }}
@@ -152,7 +152,7 @@ describe('keyValueField', () => {
   it('should enable submit button when typing on key with regex and nothing required', async () => {
     const { asFragment } = renderWithForm(
       <>
-        <KeyValueField
+        <KeyValueInputField
           addButton={{
             name: 'add',
           }}

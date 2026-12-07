@@ -27,7 +27,7 @@ type KeyValueFieldProps<
 /**
  * A React component that allows users to manage key-value pairs
  */
-export const KeyValueField = <
+export const KeyValueInputField = <
   TFieldValues extends FieldValues = FieldValues,
   TFieldArrayName extends FieldArrayPath<TFieldValues> = FieldArrayPath<TFieldValues>,
   TFieldName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -127,4 +127,4 @@ export const KeyValueField = <
   )
 }
 
-KeyValueField.displayName = 'KeyValueField'
+KeyValueInputField.displayName = 'KeyValueInputField'

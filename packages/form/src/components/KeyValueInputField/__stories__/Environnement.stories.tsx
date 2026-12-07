@@ -1,12 +1,12 @@
 import type { StoryFn } from '@storybook/react-vite'
 import { Stack } from '@ultraviolet/ui'
 import type { ComponentProps } from 'react'
-import { KeyValueField } from '..'
+import { KeyValueInputField } from '..'
 import { Submit } from '../../Submit'
 
-export const Environnement: StoryFn<ComponentProps<typeof KeyValueField>> = args => (
+export const Environnement: StoryFn<ComponentProps<typeof KeyValueInputField>> = args => (
   <Stack gap={1}>
-    <KeyValueField {...args} />
+    <KeyValueInputField {...args} />
     <Submit>Submit</Submit>
   </Stack>
 )

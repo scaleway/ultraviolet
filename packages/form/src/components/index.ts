@@ -3,7 +3,13 @@ export { CheckboxGroupField } from './CheckboxGroupField'
 export { DateInputField } from './DateInputField'
 export { FileInputField } from './FileInputField'
 export { Form } from './Form'
-export { KeyValueField } from './KeyValueField'
+export {
+  /**
+   * @deprecated use KeyValueInputField instead, following naming convention based on KeyValueInput from @ultraviolet/ui
+   */
+  KeyValueInputField as KeyValueField,
+  KeyValueInputField,
+} from './KeyValueInputField'
 export { NumberInputField } from './NumberInputField'
 export { PhoneInputField } from './PhoneInputField'
 export { RadioField } from './RadioField'

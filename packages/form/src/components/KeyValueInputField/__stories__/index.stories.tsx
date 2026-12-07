@@ -1,11 +1,11 @@
 import type { Meta } from '@storybook/react-vite'
 import { Snippet, Stack, Text } from '@ultraviolet/ui'
-import { Form, KeyValueField } from '../..'
+import { Form, KeyValueInputField } from '../..'
 import { useForm } from '../../..'
 import { mockErrors } from '../../../mocks'
 
 export default {
-  component: KeyValueField,
+  component: KeyValueInputField,
   decorators: [
     ChildStory => {
       const methods = useForm()
@@ -64,7 +64,7 @@ export default {
       )
     },
   ],
-  title: 'Form/Components/Fields/KeyValueField',
+  title: 'Form/Components/Fields/KeyValueInputField',
   parameters: {
     a11y: false,
   },
