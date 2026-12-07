@@ -9,6 +9,7 @@ import type { BaseFieldProps, DistributiveOmit } from '../../types'
 import { validateRegex } from '../../utils/validateRegex'
 
 type KeyValueType = NonNullable<ComponentProps<typeof KeyValueInput>['keyvalues']>
+type FieldErrors = NonNullable<ComponentProps<typeof KeyValueInput>['fieldErrors']>
 
 type FieldArrayItem<
   TFieldValues extends FieldValues,
@@ -45,59 +46,49 @@ export const KeyValueInputField = <
 }: KeyValueFieldProps<TFieldValues, TFieldArrayName, TFieldName>) => {
   const regexKey = inputKey.inputType !== 'select' ? inputKey.regex : undefined
   const regexValue = inputValue.inputType !== 'select' ? inputValue.regex : undefined
-  const { errors, getError } = useErrors()
+
+  const { getValues } = useFormContext()
   const { fields, append, remove, update } = useFieldArray<TFieldValues, TFieldArrayName>({
     control,
     name,
     rules: {
       validate: {
-        ...(regexKey || regexValue
-          ? {
-              pattern: value => {
-                const keyValueArray = value as KeyValueType
+        pattern: value => {
+          const keyValueArray: KeyValueType = (value as KeyValueType | null) ?? []
 
-                return (
-                  !keyValueArray ||
-                  keyValueArray.every(
-                    item =>
-                      (!regexKey || validateRegex(item?.key, regexKey)) &&
-                      (!regexValue || validateRegex(item?.value, regexValue)),
-                  )
-                )
-              },
-            }
-          : {}),
-        ...(required || inputKey.required || inputValue.required
-          ? {
-              required: value => {
-                const keyValueArray = value as KeyValueType
-                if (!keyValueArray) {
-                  return !required
-                }
+          return keyValueArray?.every(item => {
+            // -- key ---
+            const keyValidRegex = regexKey ? validateRegex(item?.key, regexKey) : true
+            const keyValidRequired = required || inputKey.required ? Boolean(item.key) : true
+            const keyValid = keyValidRegex && keyValidRequired
 
-                return keyValueArray.every(
-                  item =>
-                    (!(required || inputKey.required) || item?.key) &&
-                    (!(required || inputValue.required) || item?.value),
-                )
-              },
-            }
-          : {}),
+            // -- value --
+            const valueValidRegex = regexValue ? validateRegex(item?.value, regexValue) : true
+            const valueValidRequired = required || inputValue.required ? Boolean(item.value) : true
+            const valueValid = valueValidRegex && valueValidRequired
+
+            const patternValid = keyValid && valueValid
+
+            return patternValid
+          })
+        },
       },
       required,
     },
   })
 
-  const { getValues } = useFormContext()
+  const { errors, getError } = useErrors()
+
   const { errors: formErrors } = useFormState({ control, name })
-  // field array validation errors live on the `root` key of the array error object
-  const rootError = (formErrors?.[name] as { root?: FieldError } | undefined)?.root
-  const error = getError(
+
+  //  // canno't work for requiredError as the field is not register
+  const globalError = getError(
     {
       label: errorLabel ?? label ?? name,
       regex: [...(regexKey ?? []), ...(regexValue ?? [])],
     },
-    rootError,
+    // field array validation errors live on the `root` key of the array error object
+    (formErrors?.[name] as { root?: FieldError } | undefined)?.root,
   )
 
   const handleFieldChange = (keyValues: KeyValueType, index?: number, operationType?: string) => {
@@ -113,34 +104,76 @@ export const KeyValueInputField = <
 
   const currentValues = (getValues(name) ?? []) as KeyValueType
 
+  /**
+   * TLDR:
+   * Because the key/value inputs are not registered fields,
+   * React Hook Form can never produce errors for them — so KeyValueInputField re-runs validation by hand in render,
+   *
+   * As we can't forward the ref on each Components: Select, TextInput. We can't use useField to get value, error, etc.
+   */
   const fieldErrors = fields.map((_, index) => {
-    const entry = currentValues[index]
-    const keyError = regexKey ? !validateRegex(entry.key ?? '', regexKey) : false
-    const valueError = regexValue ? !validateRegex(entry.value ?? '', regexValue) : false
+    const currentValue = currentValues[index]
 
-    if (keyError || valueError) {
-      return {
-        key: keyError ? (errorLabel ?? errors.pattern({ label: label ?? '', regex: regexKey })) : '',
-        value: valueError ? (errorLabel ?? errors.pattern({ label: label ?? '', regex: regexValue })) : '',
-      }
+    const keyRegexError = regexKey && currentValue.key ? !validateRegex(currentValue.key, regexKey) : false
+    const valueRegexError = regexValue && currentValue.value ? !validateRegex(currentValue.value, regexValue) : false
+    const metaKeyField = { label: inputKey.label, required, regex: regexKey, value: currentValue.key }
+    const metaValueField = { label: inputKey.label, required, regex: regexValue, value: currentValue.value }
+
+    let error: FieldErrors[number] = {}
+
+    /**
+     * --- START KEY ERROR ---
+     *  handle correctly keys errors
+     */
+    if (inputKey.required && !currentValue.key) {
+      // we can't act on the dirtyField as we don't use a Field behind
+      error = Object.assign(error, {
+        key: errors.required(metaKeyField),
+      })
     }
 
-    return null
+    if (keyRegexError) {
+      error = Object.assign(error, {
+        key: errors.pattern(metaKeyField),
+      })
+    }
+
+    /**
+     * --- START VALUE ERROR ---
+     *  handle correctly values errors
+     */
+    if (inputValue.required && !currentValue.value) {
+      // we can't act on the dirtyField as we don't use a Field behind
+      error = Object.assign(error, {
+        value: errors.required(metaValueField),
+      })
+    }
+
+    if (valueRegexError) {
+      error = Object.assign(error, {
+        value: errors.pattern(metaValueField),
+      })
+    }
+    // --- END VALUE ERROR ---
+
+    return error
   })
+
+  const keyValues = fields.map((_, index) => ({
+    key: currentValues[index]?.key ?? '',
+    value: currentValues[index]?.value ?? '',
+  }))
 
   return (
     <KeyValueInput
       {...props}
       name={name}
-      keyvalues={fields.map((_, index) => ({
-        key: (currentValues[index] as { key?: string })?.key ?? '',
-        value: (currentValues[index] as { value?: string })?.value ?? '',
-      }))}
+      keyvalues={keyValues}
       onChange={handleFieldChange}
       onBlur={onBlur}
       inputValue={inputValue}
       inputKey={inputKey}
-      error={error}
+      error={globalError}
       fieldErrors={fieldErrors}
       required={required}
     />
