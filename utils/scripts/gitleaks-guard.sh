@@ -13,7 +13,7 @@ fi
 
 if [ ! -f "$config" ]; then
   echo "gitleaks-guard: private-urls.toml is missing; scanning with gitleaks defaults only." >&2
-  exec gitleaks git --staged --no-banner
+  exec gitleaks git --staged --no-banner --verbose
 fi
 
-exec gitleaks git --staged --no-banner -c "$config"
+exec gitleaks git --staged --no-banner --verbose -c "$config"
