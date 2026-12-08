@@ -1,6 +1,5 @@
 import { theme } from '@ultraviolet/themes'
 import { createVar, globalStyle, style } from '@vanilla-extract/css'
-import { recipe } from '@vanilla-extract/recipes'
 
 export const maxWidthVar = createVar({
   inherits: false,
@@ -29,21 +28,12 @@ export const content = style({
   whiteSpace: 'nowrap',
 })
 
-export const itemContainer = recipe({
-  base: {
-    alignItems: 'center',
-    display: 'flex',
-    flex: '1',
-    maxWidth: maxWidthVar,
-    minWidth: minWidthVar,
-  },
-  variants: {
-    clickable: {
-      true: {
-        cursor: 'pointer',
-      },
-    },
-  },
+export const itemContainer = style({
+  alignItems: 'center',
+  display: 'flex',
+  flex: '1',
+  maxWidth: maxWidthVar,
+  minWidth: minWidthVar,
 })
 
 export const contentBreadcrumbsText = style({})
