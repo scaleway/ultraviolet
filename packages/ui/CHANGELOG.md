@@ -1,5 +1,15 @@
 # Change Log
 
+## 3.32.2
+
+### Patch Changes
+
+- [#7227](https://github.com/scaleway/ultraviolet/pull/7227) [`6ccc826`](https://github.com/scaleway/ultraviolet/commit/6ccc826d4d99534f9955771ae1d81ff618f2ca24) Thanks [@lisalupi](https://github.com/lisalupi)! - `Menu`: fix nested menu styles
+
+- [#7225](https://github.com/scaleway/ultraviolet/pull/7225) [`87f2703`](https://github.com/scaleway/ultraviolet/commit/87f2703569f5e0c28435a5bbd5885166f6c19813) Thanks [@jsulpis](https://github.com/jsulpis)! - delete the old `Popup` component and remove its public export (should not have been used because not documented)
+
+- [#7235](https://github.com/scaleway/ultraviolet/pull/7235) [`c7309fe`](https://github.com/scaleway/ultraviolet/commit/c7309fe729d98d345637e4bde0c402d211baf383) Thanks [@lisalupi](https://github.com/lisalupi)! - `Breadcrumbs.Item`: remove unnecessary `pointerEvents: none` on last child as well as custom pointer on clickable items
+
 ## 3.32.1
 
 ### Patch Changes
