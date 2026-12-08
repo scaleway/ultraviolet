@@ -223,7 +223,7 @@ const AccessibilityAudit = () => {
         </Text>
       </Stack>
 
-      <Stack gap={3}>
+      <Stack gap={5}>
         <Text as="h2" variant="heading">
           All Components
         </Text>
@@ -231,12 +231,17 @@ const AccessibilityAudit = () => {
           Total: {componentsInfo.length} components
         </Text>
         {groupedComponents.map(group => (
-          <Stack key={group.name} gap={2}>
+          <Stack key={group.name} gap={0.5}>
             <Text as="h3" variant="headingSmall" style={{ margin: 0 }}>
               {group.name}
             </Text>
             <Table
-              columns={[{ label: 'Name' }, { label: 'Accessibility Level' }, { label: 'Accessibility Status' }]}
+              columns={[
+                { label: 'Name', width: '40%' },
+                { label: 'Accessibility Level', width: '40%' },
+                { label: 'Accessibility Status', width: '20%' },
+              ]}
+              style={{ tableLayout: 'fixed' }}
               stripped
             >
               <Table.Body>
