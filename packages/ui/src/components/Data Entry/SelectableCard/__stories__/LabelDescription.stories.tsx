@@ -1,8 +1,6 @@
 import type { StoryFn } from '@storybook/react-vite'
-import { DocIcon } from '@ultraviolet/icons'
 import { useState } from 'react'
 import { SelectableCard } from '..'
-import { Button } from '../../../Action/Button'
 import { Badge } from '../../../Badges/Badge'
 import { Row } from '../../../Layout/Row'
 import { Stack } from '../../../Layout/Stack'
@@ -22,28 +20,6 @@ export const LabelDescription: StoryFn = args => {
 
   return (
     <Stack flex={1} gap={8}>
-      <SelectableCard
-        {...args}
-        label="Allow public connections"
-        labelDescription={
-          <Button variant="ghost" sentiment="primary" size="small">
-            <DocIcon size="small" /> Learn about public connectivity
-          </Button>
-        }
-        name="label-15"
-        onChange={event =>
-          setValueSelect(prevState => ({
-            ...prevState,
-            'label-17': event.currentTarget.checked,
-          }))
-        }
-        showTick
-        checked={valueSelect['label-17']}
-        type="checkbox"
-        value="label-17"
-      >
-        Public IP adresses enable connectivity over the public internet.
-      </SelectableCard>
       <Stack flex={1} gap={1}>
         <SelectableCard
           {...args}
