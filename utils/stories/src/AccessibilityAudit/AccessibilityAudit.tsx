@@ -1,8 +1,8 @@
-import { linkTo } from '@storybook/addon-links'
+import LinkTo from '@storybook/addon-links/react'
 import { CheckCircleIcon } from '@ultraviolet/icons/CheckCircleIcon'
 import { CloseCircleOutlineIcon } from '@ultraviolet/icons/CloseCircleOutlineIcon'
 import { HelpCircleOutlineIcon } from '@ultraviolet/icons/HelpCircleOutlineIcon'
-import { Button, Link, ProgressBar, Stack, Table, Text, Tooltip } from '@ultraviolet/ui'
+import { Link, ProgressBar, Stack, Table, Text, Tooltip } from '@ultraviolet/ui'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { findComponentState } from '../ComponentState/constants'
@@ -243,9 +243,17 @@ const AccessibilityAudit = () => {
                 {group.components.map(component => (
                   <Table.Row id={component.title} key={component.title}>
                     <Table.Cell>
-                      <Button onClick={linkTo(component.title)} size="small" variant="ghost">
+                      <Link
+                        size="small"
+                        render={
+                          <LinkTo
+                            title={component.a11yLevel !== 'unknown' ? `${component.title}/A11y` : component.title}
+                            name="Docs"
+                          />
+                        }
+                      >
                         {component.name}
-                      </Button>
+                      </Link>
                     </Table.Cell>
                     <Table.Cell>
                       {component.a11yLevel === 'unknown' ? (
