@@ -1,8 +1,8 @@
-import { linkTo } from '@storybook/addon-links'
+import LinkTo from '@storybook/addon-links/react'
 import { CheckCircleIcon } from '@ultraviolet/icons/CheckCircleIcon'
 import { CloseCircleOutlineIcon } from '@ultraviolet/icons/CloseCircleOutlineIcon'
 import { HelpCircleOutlineIcon } from '@ultraviolet/icons/HelpCircleOutlineIcon'
-import { Button, Link, ProgressBar, Stack, Table, Text, Tooltip } from '@ultraviolet/ui'
+import { Link, ProgressBar, Stack, Table, Text, Tooltip } from '@ultraviolet/ui'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { findComponentState } from '../ComponentState/constants'
@@ -223,7 +223,7 @@ const AccessibilityAudit = () => {
         </Text>
       </Stack>
 
-      <Stack gap={3}>
+      <Stack gap={5}>
         <Text as="h2" variant="heading">
           All Components
         </Text>
@@ -231,21 +231,34 @@ const AccessibilityAudit = () => {
           Total: {componentsInfo.length} components
         </Text>
         {groupedComponents.map(group => (
-          <Stack key={group.name} gap={2}>
+          <Stack key={group.name} gap={0.5}>
             <Text as="h3" variant="headingSmall" style={{ margin: 0 }}>
               {group.name}
             </Text>
             <Table
-              columns={[{ label: 'Name' }, { label: 'Accessibility Level' }, { label: 'Accessibility Status' }]}
+              columns={[
+                { label: 'Name', width: '40%' },
+                { label: 'Accessibility Level', width: '40%' },
+                { label: 'Accessibility Status', width: '20%' },
+              ]}
+              style={{ tableLayout: 'fixed' }}
               stripped
             >
               <Table.Body>
                 {group.components.map(component => (
                   <Table.Row id={component.title} key={component.title}>
                     <Table.Cell>
-                      <Button onClick={linkTo(component.title)} size="small" variant="ghost">
+                      <Link
+                        size="small"
+                        render={
+                          <LinkTo
+                            title={component.a11yLevel !== 'unknown' ? `${component.title}/A11y` : component.title}
+                            name="Docs"
+                          />
+                        }
+                      >
                         {component.name}
-                      </Button>
+                      </Link>
                     </Table.Cell>
                     <Table.Cell>
                       {component.a11yLevel === 'unknown' ? (
