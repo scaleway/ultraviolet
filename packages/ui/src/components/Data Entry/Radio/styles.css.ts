@@ -141,7 +141,7 @@ const radio = style({
 })
 
 // hover and keyboard focus-visible show the same highlight
-const active = `${containerBase}:is(:hover[aria-disabled='false'], :has(${radio}:focus-visible))`
+const active = `:is(${containerBase}:is(:hover[aria-disabled='false'], :has(${radio}:focus-visible)), ${selectableCardStyle.containerClickableChildren}:hover ${containerBase}[aria-disabled='false'])`
 
 const ring = style({
   borderRadius: theme.radii.circle,

@@ -126,7 +126,8 @@ const icon = styleVariants({
 })
 
 // hover and keyboard focus-visible show the same highlight
-const active = `${containerBase}:is(:hover[aria-disabled='false'], :has(input:focus-visible))`
+const active = `:is(${containerBase}:is(:hover[aria-disabled='false'], :has(input:focus-visible)), ${selectableCardStyle.containerClickableChildren}:hover ${containerBase}[aria-disabled='false'])`
+
 const activeState = (state: string) => `${active} input${state} + ${iconBase} &`
 
 const innerCheckbox = style({
