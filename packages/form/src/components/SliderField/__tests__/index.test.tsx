@@ -31,8 +31,10 @@ describe('sliderField', () => {
   })
 
   it('should render correctly disabled', () => {
-    const { asFragment } = renderWithForm(<SliderField aria-label="Slider Input" disabled name="test" value={10} />)
-    const input = screen.getAllByLabelText('Slider Input')[1]
+    const { asFragment } = renderWithForm(
+      <SliderField accessibleLabel="Slider Input" disabled name="test" value={10} />,
+    )
+    const input = screen.getByRole('slider', { name: 'Slider Input' })
     expect(input).toBeDisabled()
 
     expect(asFragment()).toMatchSnapshot()
@@ -111,8 +113,8 @@ describe('sliderField', () => {
       mode: 'onChange',
     })
 
-    const input1 = screen.getAllByRole('slider', { hidden: true })[0]
-    const input2 = screen.getAllByRole('slider', { hidden: true })[1]
+    const input1 = screen.getByRole('slider', { name: 'Test, minimum' })
+    const input2 = screen.getByRole('slider', { name: 'Test, maximum' })
 
     fireEvent.change(input1, { target: { value: '2' } })
     expect(input1).toHaveValue('2')

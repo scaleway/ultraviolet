@@ -46,6 +46,7 @@ export const Slider = ({
   customValueDisplay,
   labelDescription,
   'aria-label': ariaLabel,
+  accessibleLabel,
   defaultScale = false,
   'aria-describedby': ariaDescribedBy,
 }: SliderProps) => {
@@ -67,18 +68,11 @@ export const Slider = ({
   const helperId = useId()
 
   return (
-    <Stack
-      aria-label={ariaLabel}
-      className={double && !!options ? sliderStyle.container : ''}
-      data-double={double}
-      data-options={!!options}
-      gap={gap}
-      style={style}
-    >
+    <Stack className={double && !!options ? sliderStyle.container : ''} gap={gap} style={style}>
       {double ? (
         <DoubleSlider
+          accessibleLabel={accessibleLabel ?? ariaLabel}
           aria-describedby={ariaDescribedBy || (hasHelperText(helper, error) ? helperId : undefined)}
-          aria-label={ariaLabel}
           className={className}
           customValueDisplay={customValueDisplay}
           data-testid={dataTestId}
@@ -108,8 +102,8 @@ export const Slider = ({
         />
       ) : (
         <SingleSlider
+          accessibleLabel={accessibleLabel ?? ariaLabel}
           aria-describedby={ariaDescribedBy || (hasHelperText(helper, error) ? helperId : undefined)}
-          aria-label={ariaLabel}
           className={className}
           customValueDisplay={customValueDisplay}
           data-testid={dataTestId}

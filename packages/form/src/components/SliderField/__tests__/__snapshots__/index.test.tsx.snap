@@ -11,16 +11,21 @@ exports[`sliderField > should render correctly 1`] = `
     >
       <div
         class="uv_xf61n40 uv_xf61n42d uv_xf61n43p"
-        data-options="false"
       >
         <div
           class="uv_xf61n40 uv_xf61n42d uv_xf61n43p uv_xf61n46v"
         >
+          <label
+            class="uv_ahdbou0"
+            for="_r_1_"
+          >
+            test
+          </label>
           <div
             class="uv_xf61n40 uv_xf61n42j uv_xf61n46p"
           >
             <span
-              class="uv_rl0uz2e uv_rl0uz2f uv_rl0uz2h uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
+              class="uv_rl0uz2f uv_rl0uz2g uv_rl0uz2i uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
               data-testid="slider-value"
               style="--uv_1giziax0: right;"
             >
@@ -32,10 +37,7 @@ exports[`sliderField > should render correctly 1`] = `
             style="--uv_1d8tbmb0: 100%;"
           >
             <input
-              aria-label="test"
-              class="uv_rl0uz2l uv_rl0uz2m uv_rl0uz2b uv_rl0uz2c"
-              data-direction="column"
-              data-error="false"
+              class="uv_rl0uz2k uv_rl0uz2l uv_rl0uz2b uv_rl0uz2c"
               id="_r_1_"
               max="100"
               min="0"
@@ -64,18 +66,22 @@ exports[`sliderField > should render correctly disabled 1`] = `
       style="display: contents;"
     >
       <div
-        aria-label="Slider Input"
         class="uv_xf61n40 uv_xf61n42d uv_xf61n43p"
-        data-options="false"
       >
         <div
           class="uv_xf61n40 uv_xf61n42d uv_xf61n43p uv_xf61n46v"
         >
+          <label
+            class="uv_ahdbou0"
+            for="_r_1l_"
+          >
+            Slider Input
+          </label>
           <div
             class="uv_xf61n40 uv_xf61n42j uv_xf61n46p"
           >
             <span
-              class="uv_rl0uz2e uv_rl0uz2f uv_rl0uz2h uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
+              class="uv_rl0uz2f uv_rl0uz2g uv_rl0uz2i uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
               data-testid="slider-value"
               style="--uv_1giziax0: right;"
             >
@@ -88,10 +94,7 @@ exports[`sliderField > should render correctly disabled 1`] = `
           >
             <input
               aria-disabled="true"
-              aria-label="Slider Input"
-              class="uv_rl0uz2l uv_rl0uz2m uv_rl0uz2p uv_rl0uz2b uv_rl0uz2d"
-              data-direction="column"
-              data-error="false"
+              class="uv_rl0uz2k uv_rl0uz2l uv_rl0uz2n uv_rl0uz2b uv_rl0uz2d"
               disabled=""
               id="_r_1l_"
               max="100"
@@ -122,16 +125,21 @@ exports[`sliderField > should render correctly with possible values 1`] = `
     >
       <div
         class="uv_xf61n40 uv_xf61n42d uv_xf61n441"
-        data-options="true"
       >
         <div
           class="uv_xf61n40 uv_xf61n42d uv_xf61n43p uv_xf61n46v"
         >
+          <label
+            class="uv_ahdbou0"
+            for="_r_7_"
+          >
+            test
+          </label>
           <div
             class="uv_xf61n40 uv_xf61n42j uv_xf61n46p"
           >
             <span
-              class="uv_rl0uz2e uv_rl0uz2f uv_rl0uz2h uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
+              class="uv_rl0uz2f uv_rl0uz2g uv_rl0uz2i uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
               data-testid="slider-value"
               style="--uv_1giziax0: right;"
             >
@@ -143,10 +151,8 @@ exports[`sliderField > should render correctly with possible values 1`] = `
             style="--uv_1d8tbmb0: 100%;"
           >
             <input
-              aria-label="test"
-              class="uv_rl0uz2l uv_rl0uz2m uv_rl0uz2b uv_rl0uz2c"
-              data-direction="column"
-              data-error="false"
+              aria-valuetext="1Mb"
+              class="uv_rl0uz2k uv_rl0uz2l uv_rl0uz2b uv_rl0uz2c"
               id="_r_7_"
               max="6"
               min="0"
@@ -157,15 +163,11 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               type="range"
               value="0"
             />
-            <datalist
+            <div
               class="uv_rl0uz26"
-              data-double="false"
             >
               <span
                 class="uv_rl0uz28 uv_rl0uz29"
-                data-element-left="true"
-                data-element-right="false"
-                data-value="0"
                 style="--uv_rl0uz23: calc(0% - 0px + 8px);"
               >
                 <p
@@ -176,9 +178,6 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               </span>
               <span
                 class="uv_rl0uz28"
-                data-element-left="false"
-                data-element-right="false"
-                data-value="1"
                 style="--uv_rl0uz23: calc(16.666666666666668% - 2.666666666666667px + 8px);"
               >
                 <p
@@ -189,9 +188,6 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               </span>
               <span
                 class="uv_rl0uz28"
-                data-element-left="false"
-                data-element-right="false"
-                data-value="2"
                 style="--uv_rl0uz23: calc(33.333333333333336% - 5.333333333333334px + 8px);"
               >
                 <p
@@ -202,9 +198,6 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               </span>
               <span
                 class="uv_rl0uz28"
-                data-element-left="false"
-                data-element-right="false"
-                data-value="3"
                 style="--uv_rl0uz23: calc(50% - 8px + 8px);"
               >
                 <p
@@ -215,9 +208,6 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               </span>
               <span
                 class="uv_rl0uz28"
-                data-element-left="false"
-                data-element-right="false"
-                data-value="4"
                 style="--uv_rl0uz23: calc(66.66666666666667% - 10.666666666666668px + 8px);"
               >
                 <p
@@ -228,9 +218,6 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               </span>
               <span
                 class="uv_rl0uz28"
-                data-element-left="false"
-                data-element-right="false"
-                data-value="5"
                 style="--uv_rl0uz23: calc(83.33333333333333% - 13.333333333333332px + 8px);"
               >
                 <p
@@ -241,9 +228,6 @@ exports[`sliderField > should render correctly with possible values 1`] = `
               </span>
               <span
                 class="uv_rl0uz28 uv_rl0uz2a"
-                data-element-left="false"
-                data-element-right="true"
-                data-value="6"
                 style="--uv_rl0uz23: calc(100% - 16px + 8px);"
               >
                 <p
@@ -252,7 +236,7 @@ exports[`sliderField > should render correctly with possible values 1`] = `
                   500Mb
                 </p>
               </span>
-            </datalist>
+            </div>
           </div>
         </div>
       </div>
@@ -272,12 +256,15 @@ exports[`sliderField > should render correctly with possible values and double 1
     >
       <div
         class="uv_rl0uz24 uv_xf61n40 uv_xf61n42d uv_xf61n441"
-        data-double="true"
-        data-options="true"
       >
         <div
           class="uv_xf61n40 uv_xf61n42d uv_xf61n43p uv_xf61n46v"
         >
+          <output
+            class="uv_ahdbou0"
+          >
+            1Mb to 500Mb
+          </output>
           <div
             class="uv_xf61n40 uv_xf61n42d uv_xf61n43p"
             style="--uv_1d8tbmb0: 100%;"
@@ -286,14 +273,14 @@ exports[`sliderField > should render correctly with possible values and double 1
               class="uv_xf61n40 uv_xf61n42j uv_xf61n477"
             >
               <span
-                class="uv_rl0uz2e uv_rl0uz2g uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
+                class="uv_rl0uz2f uv_rl0uz2h uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
                 data-testid="value-left"
                 style="--uv_1giziax0: right;"
               >
                 1
               </span>
               <span
-                class="uv_rl0uz2e uv_rl0uz2g uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
+                class="uv_rl0uz2f uv_rl0uz2h uv_1do42ls0 uv_1do42ls4 uv_1do42lsb uv_1do42lsk uv_1do42ls1a uv_1do42ls32"
                 data-testid="value-right"
                 style="--uv_1giziax0: right;"
               >
@@ -301,24 +288,23 @@ exports[`sliderField > should render correctly with possible values and double 1
               </span>
             </div>
             <div
-              class="uv_rl0uz2r"
+              class="uv_rl0uz2p"
             >
               <div
-                class="uv_rl0uz2s"
+                class="uv_rl0uz2q"
               >
                 <div
                   aria-disabled="false"
-                  class="uv_rl0uz2t"
-                  data-error="false"
+                  class="uv_rl0uz2r"
                   style="left: 0%; right: 0%;"
                 />
               </div>
               <input
-                aria-label="test"
-                class="uv_rl0uz2i uv_rl0uz2j uv_rl0uz2b uv_rl0uz2c"
-                data-direction="column"
+                aria-label="test, minimum"
+                aria-valuetext="1Mb"
+                class="uv_rl0uz2j uv_rl0uz2b uv_rl0uz2c"
                 data-testid="handle-left"
-                id="_r_r_"
+                id="_r_r_-min"
                 max="6"
                 min="0"
                 name="test"
@@ -328,11 +314,11 @@ exports[`sliderField > should render correctly with possible values and double 1
                 value="0"
               />
               <input
-                aria-label="test"
-                class="uv_rl0uz2i uv_rl0uz2j uv_rl0uz2b uv_rl0uz2c"
-                data-direction="column"
+                aria-label="test, maximum"
+                aria-valuetext="500Mb"
+                class="uv_rl0uz2j uv_rl0uz2b uv_rl0uz2c"
                 data-testid="handle-right"
-                id="_r_r_"
+                id="_r_r_-max"
                 max="6"
                 min="0"
                 name="test"
@@ -341,15 +327,11 @@ exports[`sliderField > should render correctly with possible values and double 1
                 type="range"
                 value="6"
               />
-              <datalist
+              <div
                 class="uv_rl0uz26 uv_rl0uz27"
-                data-double="true"
               >
                 <span
                   class="uv_rl0uz28 uv_rl0uz29"
-                  data-element-left="true"
-                  data-element-right="false"
-                  data-value="0"
                   style="--uv_rl0uz23: calc(0% - 0px + 8px);"
                 >
                   <p
@@ -360,9 +342,6 @@ exports[`sliderField > should render correctly with possible values and double 1
                 </span>
                 <span
                   class="uv_rl0uz28"
-                  data-element-left="false"
-                  data-element-right="false"
-                  data-value="1"
                   style="--uv_rl0uz23: calc(16.666666666666668% - 2.666666666666667px + 8px);"
                 >
                   <p
@@ -373,9 +352,6 @@ exports[`sliderField > should render correctly with possible values and double 1
                 </span>
                 <span
                   class="uv_rl0uz28"
-                  data-element-left="false"
-                  data-element-right="false"
-                  data-value="2"
                   style="--uv_rl0uz23: calc(33.333333333333336% - 5.333333333333334px + 8px);"
                 >
                   <p
@@ -386,9 +362,6 @@ exports[`sliderField > should render correctly with possible values and double 1
                 </span>
                 <span
                   class="uv_rl0uz28"
-                  data-element-left="false"
-                  data-element-right="false"
-                  data-value="3"
                   style="--uv_rl0uz23: calc(50% - 8px + 8px);"
                 >
                   <p
@@ -399,9 +372,6 @@ exports[`sliderField > should render correctly with possible values and double 1
                 </span>
                 <span
                   class="uv_rl0uz28"
-                  data-element-left="false"
-                  data-element-right="false"
-                  data-value="4"
                   style="--uv_rl0uz23: calc(66.66666666666667% - 10.666666666666668px + 8px);"
                 >
                   <p
@@ -412,9 +382,6 @@ exports[`sliderField > should render correctly with possible values and double 1
                 </span>
                 <span
                   class="uv_rl0uz28"
-                  data-element-left="false"
-                  data-element-right="false"
-                  data-value="5"
                   style="--uv_rl0uz23: calc(83.33333333333333% - 13.333333333333332px + 8px);"
                 >
                   <p
@@ -425,9 +392,6 @@ exports[`sliderField > should render correctly with possible values and double 1
                 </span>
                 <span
                   class="uv_rl0uz28 uv_rl0uz2a"
-                  data-element-left="false"
-                  data-element-right="true"
-                  data-value="6"
                   style="--uv_rl0uz23: calc(100% - 16px + 8px);"
                 >
                   <p
@@ -436,7 +400,7 @@ exports[`sliderField > should render correctly with possible values and double 1
                     500Mb
                   </p>
                 </span>
-              </datalist>
+              </div>
             </div>
           </div>
         </div>
@@ -457,7 +421,6 @@ exports[`sliderField > should trigger events correctly 1`] = `
     >
       <div
         class="uv_xf61n40 uv_xf61n42d uv_xf61n43p"
-        data-options="false"
       >
         <div
           class="uv_xf61n40 uv_xf61n42d uv_xf61n43p uv_xf61n46v"
@@ -482,7 +445,7 @@ exports[`sliderField > should trigger events correctly 1`] = `
               </span>
             </div>
             <div
-              class="uv_rl0uz2w uv_xf61n40 uv_xf61n42d uv_xf61n45j"
+              class="uv_rl0uz2u uv_xf61n40 uv_xf61n42d uv_xf61n45j"
             >
               <div>
                 <div
@@ -499,7 +462,7 @@ exports[`sliderField > should trigger events correctly 1`] = `
                     style="--uv_85qyp70: 1fr auto; --uv_85qyp71: 1fr auto; --uv_85qyp72: 1fr auto; --uv_85qyp73: 1fr auto; --uv_85qyp74: 1fr auto; --uv_85qyp75: 1fr auto;"
                   >
                     <input
-                      aria-label="input"
+                      aria-label="Test value"
                       class="uv_ai2awpc uv_ai2awpd uv_ai2awpi uv_ai2awpj"
                       data-testid="slider-input"
                       id="_r_20_"
@@ -524,10 +487,7 @@ exports[`sliderField > should trigger events correctly 1`] = `
             style="--uv_1d8tbmb0: 100%;"
           >
             <input
-              aria-label="test"
-              class="uv_rl0uz2l uv_rl0uz2m uv_rl0uz2b uv_rl0uz2c"
-              data-direction="column"
-              data-error="false"
+              class="uv_rl0uz2k uv_rl0uz2l uv_rl0uz2b uv_rl0uz2c"
               id="_r_1r_"
               max="10"
               min="0"

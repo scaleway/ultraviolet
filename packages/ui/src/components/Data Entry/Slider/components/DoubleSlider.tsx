@@ -6,11 +6,13 @@ import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { FocusEvent } from 'react'
 import { Stack } from '../../../Layout/Stack'
+import { VisuallyHidden } from '../../../Other/VisuallyHidden'
 import { Tooltip } from '../../../Overlay/Tooltip'
 import { Label } from '../../../Typography/Label'
 import { Text } from '../../../Typography/Text'
 import { NumberInput } from '../../NumberInput'
 import { THUMB_SIZE } from '../constant'
+import { getAccessibleName, getAnnouncedValue } from '../helpers'
 import type { DoubleSliderProps } from '../types'
 import { Options } from './Options'
 import { leftVar, sliderStyle, thumbColor, tooltipLeft } from '../styles.css'
@@ -45,7 +47,7 @@ export const DoubleSlider = ({
   suffix,
   required,
   tooltipPosition,
-  'aria-label': ariaLabel,
+  accessibleLabel,
   labelDescription,
   defaultScale = false,
   customValueDisplay,
@@ -187,10 +189,11 @@ export const DoubleSlider = ({
   const styledValue = (valueNumber: string | number | null, side: 'left' | 'right') => {
     const isRowDirection = direction !== 'column'
     const index = side === 'left' ? 0 : 1
+    const sideName = side === 'left' ? 'minimum' : 'maximum'
 
     return input && !options ? (
       <NumberInput
-        aria-label={`input-${side}`}
+        aria-label={getAccessibleName(label, accessibleLabel, name, sideName) ?? sideName}
         controls={false}
         data-testid={`slider-input-${side}`}
         disabled={disabled}
@@ -255,9 +258,13 @@ export const DoubleSlider = ({
 
   return (
     <Stack direction="column" gap={1} justifyContent="left">
+      <VisuallyHidden as="output">
+        {getAnnouncedValue(options, defaultScale, selectedIndexes[0], unit) ?? selectedIndexes[0]} to{' '}
+        {getAnnouncedValue(options, defaultScale, selectedIndexes[1], unit) ?? selectedIndexes[1]}
+      </VisuallyHidden>
       {label ? (
         <Stack direction="row" justifyContent="space-between">
-          <Label htmlFor={finalId} labelDescription={labelDescription} required={required}>
+          <Label htmlFor={`${finalId}-min`} labelDescription={labelDescription} required={required}>
             {label}
           </Label>
           {customValueDisplay}
@@ -289,7 +296,6 @@ export const DoubleSlider = ({
                     disabled: !!disabled,
                     error: !!error,
                   })}
-                  data-error={!!error}
                   style={{ left: `${minPos}%`, right: `${100 - maxPos}%` }}
                 />
               </div>
@@ -304,13 +310,17 @@ export const DoubleSlider = ({
               >
                 <input
                   aria-describedby={ariaDescribedBy}
-                  aria-label={ariaLabel ?? name}
-                  className={cn(className, sliderStyle.double({ disabled }), sliderStyle.thumbStyle({ disabled }))}
-                  data-direction={direction}
-                  data-error={error}
+                  aria-invalid={error ? true : undefined}
+                  aria-label={getAccessibleName(label, accessibleLabel, name, 'minimum')}
+                  aria-valuetext={getAnnouncedValue(options, defaultScale, selectedIndexes[0], unit)}
+                  className={cn(
+                    className,
+                    sliderStyle.double,
+                    sliderStyle.thumbStyle({ disabled, error: Boolean(error) }),
+                  )}
                   data-testid={`${dataTestId ?? 'handle'}-left`}
                   disabled={!!disabled}
-                  id={finalId}
+                  id={`${finalId}-min`}
                   max={max}
                   min={min}
                   name={name}
@@ -340,13 +350,17 @@ export const DoubleSlider = ({
               >
                 <input
                   aria-describedby={ariaDescribedBy}
-                  aria-label={ariaLabel ?? name}
-                  className={cn(className, sliderStyle.double({ disabled }), sliderStyle.thumbStyle({ disabled }))}
-                  data-direction={direction}
-                  data-error={error}
+                  aria-invalid={error ? true : undefined}
+                  aria-label={getAccessibleName(label, accessibleLabel, name, 'maximum')}
+                  aria-valuetext={getAnnouncedValue(options, defaultScale, selectedIndexes[1], unit)}
+                  className={cn(
+                    className,
+                    sliderStyle.double,
+                    sliderStyle.thumbStyle({ disabled, error: Boolean(error) }),
+                  )}
                   data-testid={`${dataTestId ?? 'handle'}-right`}
                   disabled={!!disabled}
-                  id={finalId}
+                  id={`${finalId}-max`}
                   max={max}
                   min={min}
                   name={name}
