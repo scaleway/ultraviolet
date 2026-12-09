@@ -34,6 +34,7 @@ export const SliderField = <
   defaultValue: _defaultValue,
   options,
   errorLabel,
+  accessibleLabel,
   'aria-label': ariaLabel,
   ...props
 }: SliderFieldProps<TFieldValues, TFieldName>) => {
@@ -73,8 +74,8 @@ export const SliderField = <
 
   return (
     <Slider
-      aria-label={ariaLabel}
-      error={getError({ label: errorLabel ?? label ?? ariaLabel ?? name, max, min }, error)}
+      accessibleLabel={accessibleLabel ?? ariaLabel}
+      error={getError({ label: errorLabel ?? label ?? accessibleLabel ?? ariaLabel ?? name, max, min }, error)}
       label={label}
       max={max}
       min={min}

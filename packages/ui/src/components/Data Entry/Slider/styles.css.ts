@@ -71,6 +71,12 @@ const sliderThumbDefaultStyle = {
 } as CSSProperties
 
 const thumbStyle = recipe({
+  base: {
+    selectors: {
+      '&::-moz-range-thumb': sliderThumbDefaultStyle,
+      '&::-webkit-slider-thumb': sliderThumbDefaultStyle,
+    },
+  },
   defaultVariants: {
     disabled: false,
   },
@@ -83,6 +89,14 @@ const thumbStyle = recipe({
           },
           '&::-webkit-slider-thumb': {
             cursor: 'grab',
+          },
+          '&:focus-visible::-moz-range-thumb': {
+            border: `1.5px solid ${theme.colors.primary.border}`,
+            boxShadow: theme.shadows.focusPrimary,
+          },
+          '&:focus-visible::-webkit-slider-thumb': {
+            border: `1.5px solid ${theme.colors.primary.border}`,
+            boxShadow: theme.shadows.focusPrimary,
           },
           '&:active::-moz-range-thumb': {
             border: `1.5px solid ${theme.colors.primary.border}`,
@@ -109,6 +123,30 @@ const thumbStyle = recipe({
           },
           '&::-webkit-slider-thumb': {
             cursor: 'not-allowed',
+          },
+        },
+      },
+    },
+    error: {
+      true: {
+        selectors: {
+          '&:focus-visible::-moz-range-thumb': {
+            border: `1.5px solid ${theme.colors.danger.border}`,
+            boxShadow: theme.shadows.focusDanger,
+          },
+          '&:focus-visible::-webkit-slider-thumb': {
+            border: `1.5px solid ${theme.colors.danger.border}`,
+            boxShadow: theme.shadows.focusDanger,
+          },
+          '&:active::-moz-range-thumb': {
+            border: `1.5px solid ${theme.colors.danger.border}`,
+            boxShadow: theme.shadows.focusDanger,
+            cursor: 'grabbing',
+          },
+          '&:active::-webkit-slider-thumb': {
+            border: `1.5px solid ${theme.colors.danger.border}`,
+            boxShadow: theme.shadows.focusDanger,
+            cursor: 'grabbing',
           },
         },
       },
@@ -142,38 +180,18 @@ const trackStyle = {
   WebkitAppearance: 'none',
 } as CSSProperties
 
-const double = recipe({
-  base: {
-    appearance: 'none',
-    background: 'transparent',
-    outline: 'none',
-    padding: 0,
-    pointerEvents: 'none',
-    position: 'absolute',
-    selectors: {
-      '&::-moz-range-thumb': sliderThumbDefaultStyle,
-      '&::-moz-range-track, &::-ms-track, &:focus::-webkit-slider-runnable-track': trackStyle,
-      '&::-webkit-slider-thumb': sliderThumbDefaultStyle,
-    },
-    width: '100%',
-    inset: 0,
+const double = style({
+  appearance: 'none',
+  background: 'transparent',
+  outline: 'none',
+  padding: 0,
+  pointerEvents: 'none',
+  position: 'absolute',
+  selectors: {
+    '&::-moz-range-track, &::-ms-track, &:focus::-webkit-slider-runnable-track': trackStyle,
   },
-  defaultVariants: {
-    disabled: false,
-  },
-  variants: {
-    disabled: {
-      false: {
-        selectors: {
-          '&:focus::-moz-slider-thumb, &:focus::-webkit-slider-thumb': {
-            border: `1.5px solid ${theme.colors.primary.border}`,
-            boxShadow: theme.shadows.focusPrimary,
-          },
-        },
-      },
-      true: {},
-    },
-  },
+  width: '100%',
+  inset: 0,
 })
 
 const single = recipe({
@@ -188,9 +206,7 @@ const single = recipe({
     outline: 'none',
     position: 'relative',
     selectors: {
-      '&::-moz-range-thumb': sliderThumbDefaultStyle,
       '&::-webkit-slider-runnable-track, &::-moz-range-track': trackStyle,
-      '&::-webkit-slider-thumb': sliderThumbDefaultStyle,
     },
     width: '100%',
     inset: 0,
@@ -203,18 +219,6 @@ const single = recipe({
       row: {},
     },
     disabled: {
-      false: {
-        selectors: {
-          '&:focus::-moz-range-thumb': {
-            border: `1px solid ${theme.colors.primary.border}`,
-            boxShadow: theme.shadows.focusPrimary,
-          },
-          '&:focus::-webkit-slider-thumb': {
-            border: `1px solid ${theme.colors.primary.border}`,
-            boxShadow: theme.shadows.focusPrimary,
-          },
-        },
-      },
       true: {
         backgroundImage: `linear-gradient(${theme.colors.primary.borderDisabled}, ${theme.colors.primary.borderDisabled})`,
       },
