@@ -46,9 +46,6 @@ export const Password: StoryFn<typeof TextInput> = ({ ...args }) => {
 }
 
 Password.args = {
-  'aria-atomic': 'true',
-  'aria-live': 'polite',
   placeholder: 'Placeholder',
-  role: 'status',
   value: 'Text',
 }

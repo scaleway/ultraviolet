@@ -2,11 +2,14 @@ import { fireEvent, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { TextInput } from '..'
-import { renderWithTheme, shouldMatchSnapshot } from '../../../../__tests__/helpers'
+import { renderWithTheme } from '../../../../__tests__/helpers'
 
 describe('textInput', () => {
-  it('should render correctly with basic props', () =>
-    shouldMatchSnapshot(<TextInput label="Test" onChange={() => {}} value="test" />))
+  it('should render correctly with basic props', () => {
+    const { asFragment } = renderWithTheme(<TextInput label="Test" onChange={() => {}} value="test" />)
+
+    expect(asFragment()).toMatchSnapshot()
+  })
 
   it('should control the value', () => {
     const onChange = vi.fn()
@@ -14,7 +17,7 @@ describe('textInput', () => {
 
     renderWithTheme(<TextInput label="Test" onChange={onChange} onChangeValue={onChangeValue} value="test" />)
 
-    const textarea = screen.getByLabelText<HTMLInputElement>('Test')
+    const textarea = screen.getByRole<HTMLInputElement>('textbox', { name: 'Test' })
     expect(textarea.value).toBe('test')
     fireEvent.change(textarea, { target: { value: 'another value' } })
     expect(onChange).toHaveBeenCalled()
@@ -26,9 +29,9 @@ describe('textInput', () => {
 
     renderWithTheme(<TextInput clearable label="Test" onChange={onChange} value="test" />)
 
-    const textarea = screen.getByLabelText<HTMLTextAreaElement>('Test')
+    const textarea = screen.getByRole<HTMLInputElement>('textbox', { name: 'Test' })
     expect(textarea.value).toBe('test')
-    const clearableButton = screen.getByRole('button', { name: 'clear value' })
+    const clearableButton = screen.getByRole('button', { name: 'Clear Test' })
     await userEvent.click(clearableButton)
     expect(onChange).toHaveBeenCalledWith({
       currentTarget: { value: '' },
@@ -36,17 +39,31 @@ describe('textInput', () => {
     })
   })
 
-  it('should render correctly when input is disabled', () =>
-    shouldMatchSnapshot(<TextInput disabled label="Test" onChange={() => {}} value="test" />))
+  it('should render correctly when input is disabled', () => {
+    const { asFragment } = renderWithTheme(<TextInput disabled label="Test" onChange={() => {}} value="test" />)
 
-  it('should render correctly when input is readOnly', () =>
-    shouldMatchSnapshot(<TextInput label="Test" onChange={() => {}} readOnly value="test" />))
+    expect(asFragment()).toMatchSnapshot()
+  })
 
-  it('should render correctly when input has a success sentiment', () =>
-    shouldMatchSnapshot(<TextInput label="Test" onChange={() => {}} success="success" value="test" />))
+  it('should render correctly when input is readOnly', () => {
+    const { asFragment } = renderWithTheme(<TextInput label="Test" onChange={() => {}} readOnly value="test" />)
 
-  it('should render correctly when input  has a error sentiment', () =>
-    shouldMatchSnapshot(<TextInput error="success" label="Test" onChange={() => {}} value="test" />))
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('should render correctly when input has a success sentiment', () => {
+    const { asFragment } = renderWithTheme(
+      <TextInput label="Test" onChange={() => {}} success="success" value="test" />,
+    )
+
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('should render correctly when input  has a error sentiment', () => {
+    const { asFragment } = renderWithTheme(<TextInput error="success" label="Test" onChange={() => {}} value="test" />)
+
+    expect(asFragment()).toMatchSnapshot()
+  })
 
   it('should display success message', () => {
     const onChange = vi.fn()

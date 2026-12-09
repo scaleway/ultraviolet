@@ -19,7 +19,8 @@ export const RightIcon = ({
   inputRef,
   setLocalValue,
   onChangeCallback,
-}: Pick<TextInputProps, 'success' | 'error' | 'loading' | 'disabled' | 'size'> & {
+  label,
+}: Pick<TextInputProps, 'success' | 'error' | 'loading' | 'disabled' | 'size' | 'label'> & {
   computedClearable: boolean
   computedValue?: string
   inputRef?: RefObject<HTMLInputElement | null>
@@ -30,7 +31,7 @@ export const RightIcon = ({
     <Stack alignItems="center" className={textInputStyle.stateStack} direction="row" gap={1}>
       {computedClearable ? (
         <Button
-          accessibleLabel="clear value"
+          accessibleLabel={`Clear ${label}`}
           disabled={disabled || !computedValue}
           onClick={() => {
             if (inputRef?.current) {
