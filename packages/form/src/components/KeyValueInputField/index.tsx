@@ -7,9 +7,9 @@ import { useFieldArray, useFormContext, useFormState } from 'react-hook-form'
 import { useErrors } from '../../providers'
 import type { BaseFieldProps, DistributiveOmit } from '../../types'
 import { validateRegex } from '../../utils/validateRegex'
+import { useFieldErrors } from './useFieldErrors'
 
 type KeyValueType = NonNullable<ComponentProps<typeof KeyValueInput>['keyvalues']>
-type FieldErrors = NonNullable<ComponentProps<typeof KeyValueInput>['fieldErrors']>
 
 type FieldArrayItem<
   TFieldValues extends FieldValues,
@@ -77,17 +77,16 @@ export const KeyValueInputField = <
     },
   })
 
-  const { errors, getError } = useErrors()
+  const { getError } = useErrors()
 
   const { errors: formErrors } = useFormState({ control, name })
 
-  //  // canno't work for requiredError as the field is not register
+  // cannot work for requiredError as the field is not registered
   const globalError = getError(
     {
       label: errorLabel ?? label ?? name,
       regex: [...(regexKey ?? []), ...(regexValue ?? [])],
     },
-    // field array validation errors live on the `root` key of the array error object
     (formErrors?.[name] as { root?: FieldError } | undefined)?.root,
   )
 
@@ -104,59 +103,14 @@ export const KeyValueInputField = <
 
   const currentValues = (getValues(name) ?? []) as KeyValueType
 
-  /**
-   * TLDR:
-   * Because the key/value inputs are not registered fields,
-   * React Hook Form can never produce errors for them — so KeyValueInputField re-runs validation by hand in render,
-   *
-   * As we can't forward the ref on each Components: Select, TextInput. We can't use useField to get value, error, etc.
-   */
-  const fieldErrors = fields.map((_, index) => {
-    const currentValue = currentValues[index]
-
-    const keyRegexError = regexKey && currentValue.key ? !validateRegex(currentValue.key, regexKey) : false
-    const valueRegexError = regexValue && currentValue.value ? !validateRegex(currentValue.value, regexValue) : false
-    const metaKeyField = { label: inputKey.label, required, regex: regexKey, value: currentValue.key }
-    const metaValueField = { label: inputKey.label, required, regex: regexValue, value: currentValue.value }
-
-    let error: FieldErrors[number] = {}
-
-    /**
-     * --- START KEY ERROR ---
-     *  handle correctly keys errors
-     */
-    if (inputKey.required && !currentValue.key) {
-      // we can't act on the dirtyField as we don't use a Field behind
-      error = Object.assign(error, {
-        key: errors.required(metaKeyField),
-      })
-    }
-
-    if (keyRegexError) {
-      error = Object.assign(error, {
-        key: errors.pattern(metaKeyField),
-      })
-    }
-
-    /**
-     * --- START VALUE ERROR ---
-     *  handle correctly values errors
-     */
-    if (inputValue.required && !currentValue.value) {
-      // we can't act on the dirtyField as we don't use a Field behind
-      error = Object.assign(error, {
-        value: errors.required(metaValueField),
-      })
-    }
-
-    if (valueRegexError) {
-      error = Object.assign(error, {
-        value: errors.pattern(metaValueField),
-      })
-    }
-    // --- END VALUE ERROR ---
-
-    return error
+  const { fieldErrors } = useFieldErrors({
+    fields,
+    currentValues,
+    inputKey,
+    inputValue,
+    regexKey,
+    regexValue,
+    required,
   })
 
   const keyValues = fields.map((_, index) => ({
