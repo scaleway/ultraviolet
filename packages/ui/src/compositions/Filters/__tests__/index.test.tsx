@@ -209,7 +209,7 @@ describe('filters', () => {
     expect(screen.getByRole('button', { name: 'Clear all' })).not.toBeDisabled()
     expect(screen.getByRole('button', { name: 'All filters (2)' })).toBeVisible()
 
-    const clearButtons = screen.getAllByRole('button', { name: 'clear value' })
+    const clearButtons = screen.getAllByRole('button', { name: /clear (?:name|value)/iv })
     await userEvent.click(clearButtons[0])
     await userEvent.click(clearButtons[1])
 
@@ -235,7 +235,7 @@ describe('filters', () => {
     await userEvent.type(nameInput, 'John')
     await waitFor(() => expect(onSubmit).toHaveBeenLastCalledWith({ name: 'John' }))
 
-    await userEvent.click(screen.getByRole('button', { name: 'clear value' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clear Name' }))
     await waitFor(() => expect(onSubmit).toHaveBeenLastCalledWith({ name: undefined }))
     await waitFor(() => expect(onChange).toHaveBeenLastCalledWith({ name: undefined }))
   })
@@ -287,7 +287,7 @@ describe('filters', () => {
     await userEvent.type(screen.getByRole('textbox', { name: 'Drawer filter' }), 'John')
     await waitFor(() => expect(onChange).toHaveBeenLastCalledWith({ drawer: 'John' }))
 
-    await userEvent.click(screen.getByRole('button', { name: 'clear value' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clear Drawer filter' }))
     await waitFor(() => expect(onChange).toHaveBeenLastCalledWith({ drawer: null }))
   })
 

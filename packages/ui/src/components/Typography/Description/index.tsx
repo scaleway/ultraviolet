@@ -55,7 +55,7 @@ export const Description = ({
 
   return helper || hasTextError || hasTextSuccess ? (
     <Text
-      role="status"
+      role={hasTextError || hasTextSuccess ? 'status' : undefined}
       as="span"
       variant={size === 'small' ? 'captionSmall' : 'caption'}
       sentiment={computedSentiment}

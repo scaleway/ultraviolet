@@ -7,6 +7,7 @@ import { forwardRef, useCallback, useId, useImperativeHandle, useRef, useState }
 import { hasHelperText } from '../../../helpers/hasHelperText'
 import { Button } from '../../Action/Button'
 import { Stack } from '../../Layout/Stack'
+import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
@@ -57,10 +58,11 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       'aria-labelledby': ariaLabelledBy,
       'aria-describedby': ariaDescribedBy,
       'aria-label': ariaLabel,
+      accessibleLabel,
       autoComplete,
+      role,
       onKeyDown,
       onKeyUp,
-      role,
       'aria-live': ariaLive,
       'aria-atomic': ariaAtomic,
       'aria-controls': ariaControls,
@@ -72,6 +74,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
   ) => {
     const localId = useId()
     const helperId = useId()
+    const accessibleLabelComputed = accessibleLabel ?? ariaLabel
 
     const [localValue, setLocalValue] = useState(defaultValue)
     const inputRef = useRef<HTMLInputElement>(null)
@@ -93,7 +96,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     const computedClearable = clearable && !!computedValue
 
     return (
-      <Stack aria-atomic={ariaAtomic} aria-live={ariaLive} className={className} gap={0.5} role={role}>
+      <Stack className={className} gap={0.5}>
         {label || labelDescription ? (
           <Label
             htmlFor={id ?? localId}
@@ -105,6 +108,11 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             {label}
           </Label>
         ) : null}
+        {accessibleLabelComputed && !label ? (
+          <VisuallyHidden as="label" htmlFor={id ?? localId}>
+            {accessibleLabelComputed}
+          </VisuallyHidden>
+        ) : null}
         <Tooltip text={tooltip}>
           <div
             className={cn(textInputStyle.inputWrapper, textInputStyle.inputWrapperSizes[size])}
@@ -115,15 +123,18 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           >
             <PrefixSuffix content={prefix} disabled={disabled} size={size} type="prefix" />
             <input
+              aria-busy={loading || undefined}
               aria-invalid={!!error}
-              aria-label={ariaLabel}
               aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
               aria-controls={ariaControls}
               aria-labelledby={ariaLabelledBy}
+              aria-live={ariaLive}
+              aria-atomic={ariaAtomic}
               autoComplete={autoComplete}
               autoFocus={autoFocus}
               className={textInputStyle.input}
               data-size={size}
+              role={role}
               data-testid={dataTestId}
               defaultValue={defaultValue}
               disabled={disabled}
@@ -157,6 +168,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
               setLocalValue={setLocalValue}
               size={size}
               success={success}
+              label={label ?? accessibleLabelComputed ?? ''}
             />
             <PrefixSuffix content={suffix} disabled={disabled} size={size} type="suffix" />
             {type === 'password' ? (
@@ -166,6 +178,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
                 isPasswordVisible={isPasswordVisible}
                 setIsPasswordVisible={setIsPasswordVisible}
                 size={size}
+                label={label ?? accessibleLabelComputed ?? ''}
               />
             ) : null}
             {onRandomize ? (
@@ -176,6 +189,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
                   sentiment="neutral"
                   size={size === 'small' ? 'xsmall' : 'small'}
                   variant="ghost"
+                  accessibleLabel={`Randomize ${label ?? accessibleLabelComputed ?? ''}`}
                 >
                   <AutoFixIcon />
                 </Button>
