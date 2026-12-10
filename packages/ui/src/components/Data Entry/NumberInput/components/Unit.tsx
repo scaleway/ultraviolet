@@ -15,6 +15,7 @@ export const Unit = ({ unit, disabled, readOnly, size, controls }: UnitProps) =>
       disabled={disabled}
       sentiment="neutral"
       variant="body"
+      prominence="weak"
     >
       {unit}
     </Text>

@@ -27,6 +27,7 @@ exports[`numberInputField > should render correctly 1`] = `
               data-size="large"
             >
               <button
+                aria-controls="_r_0_"
                 class="uv_8xt08s0 uv_8xt08s1 uv_8xt08s3 uv_8xt08s8 uv_8xt08sg uv_8xt08sj uv_8xt08s19"
                 tabindex="-1"
                 type="button"
@@ -34,7 +35,7 @@ exports[`numberInputField > should render correctly 1`] = `
                 <span
                   class="uv_ahdbou0"
                 >
-                  minus
+                  Decrease test
                 </span>
                 <svg
                   aria-hidden="true"
@@ -69,6 +70,7 @@ exports[`numberInputField > should render correctly 1`] = `
               data-size="large"
             >
               <button
+                aria-controls="_r_0_"
                 class="uv_8xt08s0 uv_8xt08s1 uv_8xt08s3 uv_8xt08s8 uv_8xt08sg uv_8xt08sj uv_8xt08s19"
                 tabindex="-1"
                 type="button"
@@ -76,7 +78,7 @@ exports[`numberInputField > should render correctly 1`] = `
                 <span
                   class="uv_ahdbou0"
                 >
-                  plus
+                  Increase test
                 </span>
                 <svg
                   aria-hidden="true"
@@ -126,6 +128,7 @@ exports[`numberInputField > should render correctly disabled 1`] = `
               data-size="large"
             >
               <button
+                aria-controls="_r_8_"
                 class="uv_8xt08s0 uv_8xt08s2 uv_8xt08s3 uv_8xt08s8 uv_8xt08sg uv_8xt08sj uv_8xt08s19"
                 disabled=""
                 tabindex="-1"
@@ -134,7 +137,7 @@ exports[`numberInputField > should render correctly disabled 1`] = `
                 <span
                   class="uv_ahdbou0"
                 >
-                  minus
+                  Decrease Value
                 </span>
                 <svg
                   aria-hidden="true"
@@ -154,7 +157,7 @@ exports[`numberInputField > should render correctly disabled 1`] = `
               style="--uv_85qyp70: 1fr auto; --uv_85qyp71: 1fr auto; --uv_85qyp72: 1fr auto; --uv_85qyp73: 1fr auto; --uv_85qyp74: 1fr auto; --uv_85qyp75: 1fr auto;"
             >
               <input
-                aria-label="Number Input"
+                aria-label="Value"
                 class="uv_ai2awpc uv_ai2awpe uv_ai2awpg"
                 disabled=""
                 id="_r_8_"
@@ -171,6 +174,7 @@ exports[`numberInputField > should render correctly disabled 1`] = `
               data-size="large"
             >
               <button
+                aria-controls="_r_8_"
                 class="uv_8xt08s0 uv_8xt08s2 uv_8xt08s3 uv_8xt08s8 uv_8xt08sg uv_8xt08sj uv_8xt08s19"
                 disabled=""
                 tabindex="-1"
@@ -179,7 +183,7 @@ exports[`numberInputField > should render correctly disabled 1`] = `
                 <span
                   class="uv_ahdbou0"
                 >
-                  plus
+                  Increase Value
                 </span>
                 <svg
                   aria-hidden="true"
