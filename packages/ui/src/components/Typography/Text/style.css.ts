@@ -113,6 +113,7 @@ const text = recipe({
   base: {
     textAlign: textVars.textAlign,
     whiteSpace: textVars.whiteSpace,
+    overflowWrap: textVars.overflowWrap,
   },
   compoundVariants,
   defaultVariants: {

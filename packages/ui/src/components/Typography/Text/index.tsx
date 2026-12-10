@@ -41,6 +41,7 @@ type TextProps = {
   whiteSpace?: WhiteSpaceProps
   role?: Extract<AriaRole, 'status' | 'alert'>
   style?: CSSProperties
+  overflowWrap?: CSSProperties['overflowWrap']
 }
 
 /**
@@ -62,6 +63,7 @@ export const Text = ({
   id,
   dir,
   whiteSpace,
+  overflowWrap,
   htmlFor,
   role,
   'data-testid': dataTestId,
@@ -123,6 +125,7 @@ export const Text = ({
               ...assignInlineVars(textVars, {
                 textAlign: placement ?? '',
                 whiteSpace: whiteSpace ?? '',
+                overflowWrap: overflowWrap ?? '',
               }),
               ...style,
             }}
