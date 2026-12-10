@@ -8,8 +8,8 @@ export default {
     a11yStatus: {
       perceivable: true,
       operable: true,
-      understandable: false,
-      robust: false,
+      understandable: true,
+      robust: true,
     },
   },
 } as Meta<typeof TextInput>

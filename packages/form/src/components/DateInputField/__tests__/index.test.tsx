@@ -72,7 +72,14 @@ describe('dateInputField', () => {
     const onBlur = vi.fn()
     const onChange = vi.fn()
     const { asFragment, resultForm } = renderWithForm(
-      <DateInputField clearable name="test" onBlur={onBlur} onChange={onChange} placeholder="YYYY-MM-DD" />,
+      <DateInputField
+        clearable
+        name="test"
+        onBlur={onBlur}
+        onChange={onChange}
+        placeholder="YYYY-MM-DD"
+        label="date"
+      />,
       {
         defaultValues: {
           test: new Date('2022-09-01'),
@@ -80,7 +87,7 @@ describe('dateInputField', () => {
       },
     )
 
-    const clearButton = screen.getByRole('button', { name: 'clear value' })
+    const clearButton = screen.getByRole('button', { name: 'Clear date' })
     await userEvent.click(clearButton)
 
     await waitFor(() => {

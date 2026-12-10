@@ -12,9 +12,6 @@ export const Template: StoryFn<ComponentProps<typeof TextInputField>> = args => 
 )
 
 Template.args = {
-  'aria-atomic': 'true',
-  'aria-live': 'polite',
   label: 'Label',
   name: 'example',
-  role: 'status',
 }
