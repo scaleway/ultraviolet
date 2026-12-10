@@ -21,7 +21,6 @@ const card = recipe({
     borderRadius: theme.radii.default,
     color: theme.colors.neutral.text,
     display: 'block',
-    overflowWrap: 'break-word',
     padding: 0,
     selectors: {
       '&[disabled]': {
