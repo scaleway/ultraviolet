@@ -31,6 +31,7 @@ describe('textInput', () => {
     const clearableButton = screen.getByRole('button', { name: 'clear value' })
     await userEvent.click(clearableButton)
     expect(onChange).toHaveBeenCalledWith({
+      type: 'change',
       currentTarget: { value: '' },
       target: { value: '' },
     })

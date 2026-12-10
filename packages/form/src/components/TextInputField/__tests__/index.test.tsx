@@ -37,4 +37,16 @@ describe('textInputField', () => {
     })
     expect(asFragment()).toMatchSnapshot()
   })
+
+  it('should clear the form value when clicking the clear button', async () => {
+    const { resultForm } = renderWithForm(<TextInputField clearable label="Test" name="test" />, {
+      defaultValues: { test: 'hello' },
+    })
+
+    await userEvent.click(screen.getByRole('button', { name: 'clear value' }))
+
+    await waitFor(() => {
+      expect(resultForm.current.getValues('test')).toBe('')
+    })
+  })
 })

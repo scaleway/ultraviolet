@@ -37,6 +37,7 @@ export const RightIcon = ({
               inputRef.current.value = ''
               setLocalValue('')
               onChangeCallback({
+                type: 'change',
                 currentTarget: { value: '' },
                 target: { value: '' },
               } as ChangeEvent<HTMLInputElement>)

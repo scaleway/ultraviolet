@@ -17,4 +17,5 @@ Template.args = {
   label: 'Label',
   name: 'example',
   role: 'status',
+  clearable: true,
 }
