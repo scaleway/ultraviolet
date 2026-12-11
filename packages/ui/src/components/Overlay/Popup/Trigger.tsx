@@ -30,7 +30,7 @@ type PopupTriggerProps = {
  * Existing `aria-controls` and `aria-haspopup` attributes are preserved
  */
 export const Trigger = ({ children, triggerEvent = 'click', triggerContainerRef }: PopupTriggerProps) => {
-  const { context, dismiss, id, refs, open, role } = usePopupContext()
+  const { context, dismiss, id, open, refs, role, suspended } = usePopupContext()
   const triggerRef = useRef<HTMLDivElement>(null)
   const initialAriaAttributes = useRef<{
     element: HTMLElement | null
@@ -38,11 +38,15 @@ export const Trigger = ({ children, triggerEvent = 'click', triggerContainerRef 
     hasPopup: string | null
   }>({ element: null, controls: null, hasPopup: null })
 
+  const isPopupVisible = open && !suspended
+
   // With a container reference, Floating UI no longer sees the typeable element
   // inside it and would prevent Space/Enter input.
   const click = useClick(context, { keyboardHandlers: !triggerContainerRef })
   const hover = useHover(context, {
-    enabled: triggerEvent === 'hover',
+    // disable hover interaction on the panel when the popup is suspended by a dialog
+    // because it would trigger mouseleave event on the panel and unmount the popup and the dialog
+    enabled: triggerEvent === 'hover' && !(open && suspended),
     handleClose: safePolygon(),
     move: false,
   })
@@ -77,10 +81,10 @@ export const Trigger = ({ children, triggerEvent = 'click', triggerContainerRef 
         ariaTarget.setAttribute(name, value)
       }
     }
-    setAttribute('aria-expanded', open ? 'true' : 'false')
-    setAttribute('aria-controls', open ? (initialAriaAttributes.current.controls ?? id) : null)
+    setAttribute('aria-expanded', isPopupVisible ? 'true' : 'false')
+    setAttribute('aria-controls', isPopupVisible ? (initialAriaAttributes.current.controls ?? id) : null)
     setAttribute('aria-haspopup', initialAriaAttributes.current.hasPopup ?? role)
-  }, [open, role, id, refs, triggerContainerRef])
+  }, [isPopupVisible, role, id, refs, triggerContainerRef])
 
   return (
     <div ref={triggerRef} className={popupStyle.trigger} {...getReferenceProps()}>

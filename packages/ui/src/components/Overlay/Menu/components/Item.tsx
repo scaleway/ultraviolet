@@ -14,6 +14,7 @@ import type {
   Ref,
 } from 'react'
 import { Stack } from '../../../Layout/Stack'
+import { useDialogDisclosure } from '../../DialogOriginContext'
 import { usePopupContext } from '../../Popup/context'
 import { Tooltip } from '../../Tooltip'
 import { useDisclosureContext, useListNavigationProps, useMenu } from '../MenuProvider'
@@ -43,6 +44,9 @@ type ItemProps = {
   searchText?: string
   style?: CSSProperties
   rightComponent?: ReactNode
+  /**
+   * @deprecated menu items always close the menu on click.
+   */
   hideOnClick?: boolean | undefined
 }
 
@@ -64,13 +68,13 @@ export const Item = forwardRef<HTMLElement, ItemProps>(
       'data-testid': dataTestId,
       style,
       rightComponent,
-      hideOnClick,
     },
     ref,
   ) => {
-    const { hideOnClickItem, isNested, closeMenu: closeCurrentMenu, parentCloseMenu, disclosureRef } = useMenu()
-    const { open, setOpen } = usePopupContext()
+    const { isNested, closeMenu: closeCurrentMenu, parentCloseMenu, closeMenuTree, disclosureRef } = useMenu()
+    const { open } = usePopupContext()
     const isDisclosure = useDisclosureContext()
+    const isDialogDisclosure = useDialogDisclosure()
     const listNavigationProps = useListNavigationProps()
     // `HTMLProps` types `type` as `string`, incompatible with the button's `type` union; list navigation never sets it.
     const { type: _type, ...listNavigationElementProps } = listNavigationProps ?? {}
@@ -92,8 +96,8 @@ export const Item = forwardRef<HTMLElement, ItemProps>(
         event.preventDefault()
       }
       onClick?.(event)
-      if (hideOnClickItem || hideOnClick) {
-        setOpen(false)
+      if (!isDisclosure && !isDialogDisclosure) {
+        closeMenuTree()
       }
     }
 

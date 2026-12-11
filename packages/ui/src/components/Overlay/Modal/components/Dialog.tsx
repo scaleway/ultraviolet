@@ -14,6 +14,7 @@ import { createPortal } from 'react-dom'
 import { Stack } from '../../../Layout/Stack'
 import { VisuallyHidden } from '../../../Other/VisuallyHidden'
 import { FOCUSABLE_ELEMENTS } from '../../constants'
+import { useDialogOrigin } from '../../DialogOriginContext'
 import { useModal } from '../ModalProvider'
 import type { DialogProps } from '../types'
 import { modalStyle, nestedModalScale, nestedModalTop } from '../styles.css'
@@ -52,6 +53,7 @@ export const Dialog = ({
   const nonDefaultRef = useRef<HTMLDialogElement>(null)
   const dialogRef = ref ?? nonDefaultRef
   const onCloseRef = useRef(onClose)
+  const dialogOrigin = useDialogOrigin()
   const { registerModal, unregisterModal, openedModals } = useModal()
 
   const accessibleLabelId = useId()
@@ -97,14 +99,20 @@ export const Dialog = ({
   const previouslyFocusedElement = useRef<HTMLElement | null>(null)
   useEffect(() => {
     if (open) {
+      dialogOrigin?.suspend()
       previouslyFocusedElement.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
       const firstFocusableElement = dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_ELEMENTS)
       const elementToFocus = firstFocusableElement ?? dialogRef.current
       elementToFocus?.focus({ preventScroll: true }) // preventScroll to avoid breaking the Drawer opening animation
-    } else if (previouslyFocusedElement.current?.isConnected) {
-      previouslyFocusedElement.current.focus()
+    } else {
+      const popupTrigger = dialogOrigin?.triggerRef.current
+      if (popupTrigger instanceof HTMLElement && popupTrigger.isConnected) {
+        popupTrigger.focus()
+      } else if (previouslyFocusedElement.current?.isConnected) {
+        previouslyFocusedElement.current.focus()
+      }
     }
-  }, [open, dialogRef])
+  }, [open, dialogRef, dialogOrigin])
 
   // Handle body scroll
   useEffect(() => {

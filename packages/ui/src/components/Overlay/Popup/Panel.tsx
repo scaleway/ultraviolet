@@ -121,6 +121,7 @@ export const Panel = forwardRef<HTMLDivElement, PopupPanelProps>(
       setPlacement,
       setRole,
       status,
+      suspended,
     } = usePopupContext()
 
     const arrowRef = useRef<SVGSVGElement>(null)
@@ -176,6 +177,9 @@ export const Panel = forwardRef<HTMLDivElement, PopupPanelProps>(
         id={panelId}
         role={role}
         aria-labelledby={ariaLabelledby ?? (accessibleLabel ? labelId : undefined)}
+        // Stay mounted (so a dialog rendered inside stays alive) but hidden and inert.
+        hidden={suspended}
+        inert={suspended}
         className={cn(
           popupStyle.panel,
           popupStyle.panelSentiment[sentiment],

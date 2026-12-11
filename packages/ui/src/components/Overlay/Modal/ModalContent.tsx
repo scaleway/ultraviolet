@@ -2,9 +2,11 @@
 
 import { usePrefersReducedMotion } from '@ultraviolet/animations'
 import { CloseIcon } from '@ultraviolet/icons/CloseIcon'
+import { useEffect, useRef } from 'react'
 import type { ComponentProps, CSSProperties } from 'react'
 import type { Modal } from '.'
 import { Button } from '../../Action/Button'
+import { useDialogOrigin } from '../DialogOriginContext'
 import { Dialog } from './components/Dialog'
 import type { ModalPlacement, ModalSize } from './types'
 import { useDelayUnmount } from './useDelayUnmount'
@@ -53,6 +55,16 @@ export const ModalContent = ({
 }: ModalContentProps) => {
   const prefersReducedMotion = usePrefersReducedMotion()
   const shouldRender = useDelayUnmount(open, prefersReducedMotion ? 0 : ANIMATION_DURATION_MS)
+  const dialogOrigin = useDialogOrigin()
+
+  // Once the dialog has fully closed, release the popup that kept it mounted.
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    if (!shouldRender && wasOpen.current) {
+      dialogOrigin?.release()
+    }
+    wasOpen.current = Boolean(shouldRender)
+  }, [shouldRender, dialogOrigin])
 
   if (!shouldRender) {
     return null

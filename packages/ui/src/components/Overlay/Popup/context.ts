@@ -8,7 +8,11 @@ export type PopupTransitionStatus = 'unmounted' | 'initial' | 'open' | 'close'
 
 export type PopupContextValue = UseFloatingReturn & {
   open: boolean
+  /** The popup is mounted but hidden, because a dialog opened from it is open or just closed. */
+  suspended: boolean
   setOpen: (open: boolean) => void
+  /** Close the popup once its dialog has closed. */
+  release: () => void
   id: string
   role: PopupRole
   setRole: (role: PopupRole) => void

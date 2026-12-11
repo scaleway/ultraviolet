@@ -9,17 +9,15 @@ import { Menu as MenuContent } from './MenuContent'
 import { MenuProvider } from './MenuProvider'
 import type { MenuProps } from './types'
 
-const Component = forwardRef(
-  ({ children, hideOnClickItem, visible, ...props }: MenuProps, ref: Ref<HTMLButtonElement>) => (
-    <Popup.Root visible={visible}>
-      <MenuProvider hideOnClickItem={hideOnClickItem}>
-        <MenuContent {...props} ref={ref}>
-          {children}
-        </MenuContent>
-      </MenuProvider>
-    </Popup.Root>
-  ),
-)
+const Component = forwardRef(({ children, visible, ...props }: MenuProps, ref: Ref<HTMLButtonElement>) => (
+  <Popup.Root visible={visible}>
+    <MenuProvider>
+      <MenuContent {...props} ref={ref}>
+        {children}
+      </MenuContent>
+    </MenuProvider>
+  </Popup.Root>
+))
 
 Component.displayName = 'Menu'
 

@@ -24,7 +24,7 @@ const Item = ({ sentiment, active, colors, children, searchText }: ItemProps) =>
 )
 
 export const Searchable: StoryFn<typeof Menu> = props => (
-  <Menu {...props} disclosure={DefaultDisclosure} hideOnClickItem searchable>
+  <Menu {...props} disclosure={DefaultDisclosure} searchable>
     <Item active colors={['#BF95F9', '#3D1862']} searchText="default project" sentiment="primary">
       <Stack alignItems="center" direction="row" gap={1}>
         Default Project

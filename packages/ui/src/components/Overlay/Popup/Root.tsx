@@ -18,6 +18,7 @@ import { usePrefersReducedMotion } from '@ultraviolet/animations'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { isHeadlessTestEnvironment } from '../../../helpers/isHeadlessTestEnvironment'
+import { DialogOriginContext } from '../DialogOriginContext'
 import { PopupContext } from './context'
 import type { PopupRole } from './context'
 import { ANIMATION_DURATION } from './styles.css'
@@ -64,11 +65,28 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
   const nodeId = useFloatingNodeId() ?? ''
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultVisible)
+  // A dialog opened from inside the popup takes focus out of it. The popup must
+  // stay mounted but hidden, otherwise the dialog it renders would be unmounted.
+  // It also stays hidden while it exits after the dialog closes.
+  const [suspended, setSuspended] = useState(false)
   const isControlled = visible !== undefined
   const open = isControlled ? visible : uncontrolledOpen
 
+  // Clear the suspension when the popup is reopened from outside (controlled mode).
+  // In uncontrolled mode `setOpen` already clears it.
+  const [previousOpen, setPreviousOpen] = useState(open)
+  if (open !== previousOpen) {
+    setPreviousOpen(open)
+    if (open) {
+      setSuspended(false)
+    }
+  }
+
   const setOpen = useCallback(
     (next: boolean) => {
+      if (next) {
+        setSuspended(false)
+      }
       if (!isControlled) {
         setUncontrolledOpen(next)
       }
@@ -76,6 +94,15 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     },
     [isControlled, onOpenChange],
   )
+
+  // Keep `release` stable so the dialog origin context does not change identity
+  // (and makes dialogs re-run their focus effect) when `onOpenChange` changes.
+  const setOpenRef = useRef(setOpen)
+  // oxlint-disable-next-line react/refs
+  setOpenRef.current = setOpen
+
+  const suspend = useCallback(() => setSuspended(true), [])
+  const release = useCallback(() => setOpenRef.current(false), [])
 
   const floatingRef = useRef<UseFloatingReturn | null>(null)
   const handleOpenChange = useCallback(
@@ -86,7 +113,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
       if (!shouldOpen && reason === 'focus-out') {
         const newlyFocusedElement = (event as FocusEvent | undefined)?.relatedTarget
         if (isInDialog(newlyFocusedElement, floatingElement)) {
-          // a dialog opened from a button in the floating element (i.e. Menu.Item) should not close the Menu
+          // A dialog opened from a button in the floating element (i.e. Menu.Item) owns focus:
+          // hide the popup but keep it mounted so the dialog it renders stays alive.
+          setSuspended(true)
           return
         }
       }
@@ -94,6 +123,7 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
       if (!shouldOpen && reason === 'escape-key') {
         // let an open Modal inside the popup close on Escape without closing the popup
         if (isInDialog(document.activeElement, floatingElement)) {
+          setSuspended(true)
           return
         }
         // Escape on an open Popup IN a Modal should not close the Modal
@@ -137,7 +167,11 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
   // Escape is handled by Floating UI's useDismiss, which skips ancestors of an
   // open nested popup (only the innermost one closes) and stops the keydown from
   // reaching an enclosing Modal.
-  const dismiss = useDismiss(floating.context, { capture: { escapeKey: true } })
+  // While a dialog owns the focus, it also owns Escape and outside clicks.
+  const dismiss = useDismiss(floating.context, {
+    enabled: !(open && suspended),
+    capture: { escapeKey: true },
+  })
   const { getFloatingProps } = useInteractions([dismiss])
 
   const prefersReducedMotion = usePrefersReducedMotion()
@@ -150,7 +184,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     () => ({
       ...floating,
       open,
+      suspended,
       setOpen,
+      release,
       id: nodeId,
       role,
       setRole,
@@ -164,7 +200,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     [
       floating,
       open,
+      suspended,
       setOpen,
+      release,
       nodeId,
       role,
       setRole,
@@ -177,9 +215,16 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     ],
   )
 
+  const dialogOrigin = useMemo(
+    () => ({ triggerRef: floating.refs.reference, suspend, release }),
+    [floating.refs.reference, suspend, release],
+  )
+
   return (
     <FloatingNode id={nodeId}>
-      <PopupContext.Provider value={value}>{children}</PopupContext.Provider>
+      <PopupContext.Provider value={value}>
+        <DialogOriginContext.Provider value={dialogOrigin}>{children}</DialogOriginContext.Provider>
+      </PopupContext.Provider>
     </FloatingNode>
   )
 }

@@ -21,7 +21,6 @@ export const AdvancedUsage: StoryFn<ComponentProps<typeof Breadcrumbs>> = props 
               <ArrowDownIcon />
             </Button>
           }
-          placement="bottom-start"
         >
           <Menu.Item active sentiment="primary">
             <Stack alignItems="center" direction="row" gap={1}>
@@ -46,9 +45,7 @@ export const AdvancedUsage: StoryFn<ComponentProps<typeof Breadcrumbs>> = props 
               <ArrowDownIcon />
             </Button>
           }
-          hideOnClickItem
           searchable
-          placement="bottom-start"
         >
           <Menu.Group
             label="Projects"
@@ -90,7 +87,6 @@ export const AdvancedUsage: StoryFn<ComponentProps<typeof Breadcrumbs>> = props 
       <Breadcrumbs.Item>Home</Breadcrumbs.Item>
       <Breadcrumbs.Item>
         <Menu
-          placement="bottom"
           disclosure={
             <Button variant="ghost" sentiment="neutral" size="xsmall">
               <DotsHorizontalIcon />

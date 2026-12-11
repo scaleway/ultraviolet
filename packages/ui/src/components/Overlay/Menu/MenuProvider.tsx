@@ -6,11 +6,11 @@ import { usePopupContext } from '../Popup/context'
 import { menuStyle } from './styles.css'
 
 type MenuContextProps = {
-  hideOnClickItem: boolean
   isNested: boolean
   disclosureRef: RefObject<HTMLButtonElement | null>
   menuRef: RefObject<HTMLDivElement | null>
   closeMenu: () => boolean
+  closeMenuTree: () => void
   parentCloseMenu?: () => boolean
 }
 
@@ -26,11 +26,10 @@ export const useMenu = () => {
 }
 
 type MenuProviderProps = {
-  hideOnClickItem?: boolean
   children: ReactNode
 }
 
-export const MenuProvider = ({ hideOnClickItem = false, children }: MenuProviderProps) => {
+export const MenuProvider = ({ children }: MenuProviderProps) => {
   const { setOpen } = usePopupContext()
   const disclosureRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -46,16 +45,24 @@ export const MenuProvider = ({ hideOnClickItem = false, children }: MenuProvider
     return true
   }, [setOpen])
 
+  const parentCloseMenuTree = parentMenu?.closeMenuTree
+  const closeMenuTree = useCallback(() => {
+    closeMenu()
+    if (isNested) {
+      parentCloseMenuTree?.()
+    }
+  }, [closeMenu, isNested, parentCloseMenuTree])
+
   const values = useMemo(
     () => ({
       closeMenu,
+      closeMenuTree,
       disclosureRef,
-      hideOnClickItem,
       isNested,
       menuRef,
       parentCloseMenu: parentMenu?.closeMenu,
     }),
-    [closeMenu, hideOnClickItem, isNested, parentMenu?.closeMenu],
+    [closeMenu, closeMenuTree, isNested, parentMenu?.closeMenu],
   )
 
   return <MenuContext.Provider value={values}>{children}</MenuContext.Provider>

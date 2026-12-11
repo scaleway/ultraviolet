@@ -18,7 +18,6 @@ RightComponent.args = {
       Power on
     </Menu.Item>,
   ],
-  hideOnClickItem: true,
 }
 
 RightComponent.decorators = [
