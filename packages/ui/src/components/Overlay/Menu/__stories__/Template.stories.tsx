@@ -4,7 +4,7 @@ import { Menu } from '..'
 import { Button, VisuallyHidden } from '../../../index'
 
 export const DefaultDisclosure = (
-  <Button sentiment="neutral" size="small" variant="outlined">
+  <Button sentiment="neutral" size="small" variant="ghost">
     <DotsHorizontalIcon />
     <VisuallyHidden>Open menu</VisuallyHidden>
   </Button>
