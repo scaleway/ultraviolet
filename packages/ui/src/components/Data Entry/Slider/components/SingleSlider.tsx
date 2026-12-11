@@ -5,11 +5,13 @@ import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Stack } from '../../../Layout/Stack'
+import { VisuallyHidden } from '../../../Other/VisuallyHidden'
 import { Tooltip } from '../../../Overlay/Tooltip'
 import { Label } from '../../../Typography/Label'
 import { Text } from '../../../Typography/Text'
 import { NumberInput } from '../../NumberInput'
 import { THUMB_SIZE } from '../constant'
+import { getAccessibleName, getAnnouncedValue } from '../helpers'
 import type { SingleSliderProps } from '../types'
 import { Options } from './Options'
 import { leftVar, sliderStyle, thumbColor, tooltipLeft } from '../styles.css'
@@ -39,13 +41,15 @@ export const SingleSlider = ({
   required,
   labelDescription,
   customValueDisplay,
-  'aria-label': ariaLabel,
+  accessibleLabel,
   tooltipPosition,
   defaultScale = false,
   'aria-describedby': ariaDescribedBy,
 }: SingleSliderProps) => {
   const localId = useId()
   const finalId = id ?? localId
+  const baseName = getAccessibleName(label, accessibleLabel, name)
+  const hiddenLabel = label ? undefined : baseName
   const safeValue = value ?? min
   const [selectedIndex, setSelectedIndex] = useState(safeValue)
   const refSlider = useRef<HTMLInputElement>(null)
@@ -131,7 +135,7 @@ export const SingleSlider = ({
   const styledValue = (valueNumber: string | number | null) =>
     input && !options ? (
       <NumberInput
-        aria-label="input"
+        aria-label={baseName ? `${baseName} value` : 'Value'}
         className={sliderStyle.numberInput}
         controls={false}
         data-testid={dataTestId ? `${dataTestId}-input` : 'slider-input'}
@@ -187,6 +191,11 @@ export const SingleSlider = ({
 
   return (
     <Stack direction={direction} gap={1} justifyContent="left">
+      {hiddenLabel ? (
+        <VisuallyHidden as="label" htmlFor={finalId}>
+          {hiddenLabel}
+        </VisuallyHidden>
+      ) : null}
       {label ? (
         <Stack alignItems="center" direction="row" justifyContent="space-between">
           <Label htmlFor={finalId} labelDescription={labelDescription} required={required}>
@@ -211,14 +220,13 @@ export const SingleSlider = ({
           <input
             aria-describedby={ariaDescribedBy}
             aria-disabled={disabled}
-            aria-label={ariaLabel ?? name}
+            aria-invalid={error ? true : undefined}
+            aria-valuetext={getAnnouncedValue(options, defaultScale, selectedIndex, unit)}
             className={cn(
               className,
               sliderStyle.single({ direction, disabled, error: Boolean(error) }),
-              sliderStyle.thumbStyle({ disabled }),
+              sliderStyle.thumbStyle({ disabled, error: Boolean(error) }),
             )}
-            data-direction={direction}
-            data-error={Boolean(error)}
             data-testid={dataTestId}
             disabled={Boolean(disabled)}
             id={finalId}

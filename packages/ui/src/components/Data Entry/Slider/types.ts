@@ -63,11 +63,16 @@ type DefaultProps = {
    */
   defaultScale?: boolean
 
+  /**
+   * Accessible label used when no visible `label` is provided.
+   */
+  accessibleLabel?: string
+  /**
+   * @deprecated Use `accessibleLabel` instead.
+   */
+  'aria-label'?: string
   'data-testid'?: string
-} & Pick<
-  HTMLAttributes<HTMLInputElement>,
-  'id' | 'onBlur' | 'onFocus' | 'aria-label' | 'className' | 'style' | 'aria-describedby'
->
+} & Pick<HTMLAttributes<HTMLInputElement>, 'id' | 'onBlur' | 'onFocus' | 'className' | 'style' | 'aria-describedby'>
 
 type SingleProps = {
   /**
