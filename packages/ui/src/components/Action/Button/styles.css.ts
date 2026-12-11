@@ -16,6 +16,10 @@ const sentiments = [
   'white',
 ] as const
 
+type Sentiment = (typeof sentiments)[number]
+type ColorSentiment = Exclude<Sentiment, 'black' | 'white'>
+type Variant = 'filled' | 'ghost' | 'outlined'
+
 const FOCUS_RING_KEY = {
   black: 'focusNeutral',
   danger: 'focusDanger',
@@ -29,10 +33,7 @@ const FOCUS_RING_KEY = {
   white: 'focusNeutral',
 } as const
 
-const sentimentThemeMap: Record<
-  Exclude<(typeof sentiments)[number], 'black' | 'white'>,
-  typeof theme.colors.primary
-> = {
+const sentimentThemeMap: Record<ColorSentiment, typeof theme.colors.primary> = {
   danger: theme.colors.danger,
   info: theme.colors.info,
   neutral: theme.colors.neutral,
@@ -42,217 +43,107 @@ const sentimentThemeMap: Record<
   warning: theme.colors.warning,
 }
 
-function getFilledStyle(sentiment: (typeof sentiments)[number]) {
-  if (sentiment === 'black') {
-    return {
-      background: monochrome.black.background,
-      border: 'none',
-      color: monochrome.white.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: monochrome.black.backgroundHover,
-          color: monochrome.white.textHover,
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-        '&:disabled': {
-          background: monochrome.black.backgroundDisabled,
-          color: monochrome.black.textDisabled,
-        },
-      },
-    }
-  }
-  if (sentiment === 'white') {
-    return {
-      background: monochrome.white.background,
-      border: 'none',
-      color: monochrome.black.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: monochrome.white.backgroundHover,
-          color: monochrome.black.textHover,
-        },
-        '&:disabled': {
-          background: monochrome.white.backgroundDisabled,
-          color: monochrome.white.textDisabled,
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-      },
-    }
-  }
-  const selectedSentiment = sentimentThemeMap[sentiment]
+type StyleTokens = {
+  background: string
+  backgroundDisabled?: string
+  backgroundHover: string
+  border?: string
+  borderDisabled?: string
+  borderHover?: string
+  color: string
+  colorDisabled: string
+  colorHover: string
+}
+
+type SentimentTokens = Record<Variant, StyleTokens>
+
+function getColorTokens(sentiment: ColorSentiment): SentimentTokens {
+  const colors = sentimentThemeMap[sentiment]
+  const isNeutral = sentiment === 'neutral'
 
   return {
-    background: selectedSentiment.backgroundStrong,
-    border: 'none',
-    color: selectedSentiment.textStrong,
-    selectors: {
-      '&:hover, &:active': {
-        background: selectedSentiment.backgroundStrongHover,
-        color: selectedSentiment.textStrongHover,
-      },
-      '&:disabled': {
-        background: selectedSentiment.backgroundStrongDisabled,
-        color: selectedSentiment.textStrongDisabled,
-      },
-      '&:active:not(:disabled)': {
-        boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-      },
+    filled: {
+      background: colors.backgroundStrong,
+      backgroundDisabled: colors.backgroundStrongDisabled,
+      backgroundHover: colors.backgroundStrongHover,
+      color: colors.textStrong,
+      colorDisabled: colors.textStrongDisabled,
+      colorHover: colors.textStrongHover,
+    },
+    outlined: {
+      background: 'none',
+      backgroundHover: colors.backgroundHover,
+      border: isNeutral ? colors.borderStrong : colors.border,
+      borderDisabled: isNeutral ? colors.borderStrongDisabled : colors.borderDisabled,
+      borderHover: isNeutral ? colors.borderStrongHover : colors.borderHover,
+      color: colors.text,
+      colorDisabled: colors.textDisabled,
+      colorHover: colors.textHover,
+    },
+    ghost: {
+      background: 'none',
+      backgroundHover: colors.backgroundHover,
+      color: colors.text,
+      colorDisabled: colors.textDisabled,
+      colorHover: colors.textHover,
     },
   }
 }
 
-function getOutlinedStyle(sentiment: (typeof sentiments)[number]) {
-  if (sentiment === 'black') {
-    return {
-      background: 'none',
-      border: `1px solid ${monochrome.black.border}`,
-      color: monochrome.black.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: monochrome.black.backgroundHover,
-          color: monochrome.white.textHover,
-          border: `1px solid ${monochrome.black.borderHover}`,
-        },
-        '&:disabled': {
-          color: monochrome.black.textDisabled,
-          border: `1px solid ${monochrome.black.borderDisabled}`,
-          background: 'none',
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-      },
-    }
-  }
-  if (sentiment === 'white') {
-    return {
-      background: 'none',
-      border: `1px solid ${monochrome.white.border}`,
-      color: monochrome.white.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: monochrome.white.backgroundHover,
-          color: monochrome.black.textHover,
-          border: `1px solid ${monochrome.white.borderHover}`,
-        },
-        '&:disabled': {
-          color: monochrome.white.textDisabled,
-          border: `1px solid ${monochrome.white.borderDisabled}`,
-          background: 'none',
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-      },
-    }
-  }
-  if (sentiment === 'neutral') {
-    const selectedSentiment = sentimentThemeMap[sentiment]
-
-    return {
-      background: 'none',
-      border: `1px solid ${selectedSentiment.borderStrong}`,
-      color: selectedSentiment.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: selectedSentiment.backgroundHover,
-          color: selectedSentiment.textHover,
-          border: `1px solid ${selectedSentiment.borderStrongHover}`,
-        },
-        '&:disabled': {
-          color: selectedSentiment.textDisabled,
-          border: `1px solid ${selectedSentiment.borderStrongDisabled}`,
-          background: 'none',
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-      },
-    }
-  }
-  const selectedSentiment = sentimentThemeMap[sentiment]
+function getMonochromeTokens(sentiment: 'black' | 'white'): SentimentTokens {
+  const background = monochrome[sentiment]
+  const foreground = monochrome[sentiment === 'black' ? 'white' : 'black']
 
   return {
-    background: 'none',
-    border: `1px solid ${selectedSentiment.border}`,
-    color: selectedSentiment.text,
-    selectors: {
-      '&:hover, &:active': {
-        background: selectedSentiment.backgroundHover,
-        color: selectedSentiment.textHover,
-        border: `1px solid ${selectedSentiment.borderHover}`,
-      },
-      '&:disabled': {
-        color: selectedSentiment.textDisabled,
-        border: `1px solid ${selectedSentiment.borderDisabled}`,
-        background: 'none',
-      },
-      '&:active:not(:disabled)': {
-        boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-      },
+    filled: {
+      background: background.background,
+      backgroundDisabled: background.backgroundDisabled,
+      backgroundHover: background.backgroundHover,
+      color: foreground.text,
+      colorDisabled: background.textDisabled,
+      colorHover: foreground.textHover,
+    },
+    outlined: {
+      background: 'none',
+      backgroundHover: background.backgroundHover,
+      border: background.border,
+      borderDisabled: background.borderDisabled,
+      borderHover: background.borderHover,
+      color: background.text,
+      colorDisabled: background.textDisabled,
+      colorHover: foreground.textHover,
+    },
+    ghost: {
+      background: 'none',
+      backgroundHover: background.backgroundHover,
+      color: background.text,
+      colorDisabled: background.textDisabled,
+      colorHover: foreground.textHover,
     },
   }
 }
 
-function getGhostStyle(sentiment: (typeof sentiments)[number]) {
-  if (sentiment === 'black') {
-    return {
-      background: 'none',
-      border: 'none',
-      color: monochrome.black.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: monochrome.black.backgroundHover,
-          color: monochrome.white.textHover,
-        },
-        '&:disabled': {
-          color: monochrome.black.textDisabled,
-          background: 'none',
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-      },
-    }
-  }
-  if (sentiment === 'white') {
-    return {
-      background: 'none',
-      border: 'none',
-      color: monochrome.white.text,
-      selectors: {
-        '&:hover, &:active': {
-          background: monochrome.white.backgroundHover,
-          color: monochrome.black.textHover,
-        },
-        '&:disabled': {
-          color: monochrome.white.textDisabled,
-          background: 'none',
-        },
-        '&:active:not(:disabled)': {
-          boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
-        },
-      },
-    }
-  }
-  const selectedSentiment = sentimentThemeMap[sentiment]
+function getVariantStyle(variant: Variant, sentiment: Sentiment) {
+  const tokens =
+    sentiment === 'black' || sentiment === 'white'
+      ? getMonochromeTokens(sentiment)[variant]
+      : getColorTokens(sentiment)[variant]
+  const hasBorder = tokens.border !== undefined
 
   return {
-    background: 'none',
-    border: 'none',
-    color: selectedSentiment.text,
+    background: tokens.background,
+    border: hasBorder ? `1px solid ${tokens.border}` : 'none',
+    color: tokens.color,
     selectors: {
       '&:hover, &:active': {
-        background: selectedSentiment.backgroundHover,
-        color: selectedSentiment.textHover,
+        background: tokens.backgroundHover,
+        color: tokens.colorHover,
+        borderColor: tokens.borderHover,
       },
       '&:disabled': {
-        color: selectedSentiment.textDisabled,
-        background: 'none',
+        background: tokens.backgroundDisabled ?? 'none',
+        color: tokens.colorDisabled,
+        borderColor: tokens.borderDisabled,
       },
       '&:active:not(:disabled)': {
         boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
@@ -287,20 +178,12 @@ const button = recipe({
     textDecoration: 'none',
     whiteSpace: 'nowrap',
   },
-  compoundVariants: [
-    ...sentiments.map(sentiment => ({
-      style: getFilledStyle(sentiment),
-      variants: { sentiment, variant: 'filled' as const },
+  compoundVariants: (['filled', 'outlined', 'ghost'] as const).flatMap(variant =>
+    sentiments.map(sentiment => ({
+      style: getVariantStyle(variant, sentiment),
+      variants: { sentiment, variant },
     })),
-    ...sentiments.map(sentiment => ({
-      style: getOutlinedStyle(sentiment),
-      variants: { sentiment, variant: 'outlined' as const },
-    })),
-    ...sentiments.map(sentiment => ({
-      style: getGhostStyle(sentiment),
-      variants: { sentiment, variant: 'ghost' as const },
-    })),
-  ],
+  ),
   defaultVariants: {
     disabled: false,
     fullWidth: false,
