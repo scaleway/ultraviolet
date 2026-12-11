@@ -45,8 +45,13 @@ To apply when using the component:
 - **`disabled` is visual-only.** The `disabled` prop only changes the text color and is passed to the `Bullet`. It does not guard `onClick`, set `aria-disabled`, or remove interactivity, so a "disabled" item remains clickable and is still announced as an active list item.
 - **No visible focus indicator.** When items are interactive there is no focus styling, so sighted keyboard users cannot tell which item is focused.
 
+**Medium:**
+
+- **Numbered or alpha steps are always rendered as `<ul>`.** When the bullets form an ordered sequence (numbers or letters), an `<ol>` provides better semantics so assistive technologies announce the order; consider a variant or prop to render an `<ol>` for those cases.
+
 **Low:**
 
+- **Step numbers are rendered as a separate `Bullet` node.** Generating them with a CSS `::before` would reduce DOM nodes while remaining announced by VoiceOver.
 - **No `aria-current` support.** For stepper use cases there is no way to mark the current step (`aria-current="step"`).
 - **`onKeyDown` takes no event argument.** The handler signature `() => void` prevents consumers from implementing correct keyboard behavior (e.g. filtering `Enter`/`Space`).
 
