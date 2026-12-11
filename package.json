@@ -7,7 +7,7 @@
   ],
   "type": "module",
   "scripts": {
-    "preinstall": "git config --local include.path $PWD/.gitconfig || true",
+    "preinstall": "git config --local --replace-all include.path \"$(dirname \"$(git rev-parse --path-format=absolute --git-common-dir)\")/.gitconfig\" || true",
     "analyse:deps:form": "node ./utils/scripts/analyse-deps.ts packages/form/src/components",
     "analyse:deps:ui": "node ./utils/scripts/analyse-deps.ts packages/ui/src/components",
     "analyse:dist": "node ./utils/scripts/compare/compare-dist-migration.ts",
