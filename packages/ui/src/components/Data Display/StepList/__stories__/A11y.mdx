@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Data Display/StepList/A11y" />
+
+# StepList - Accessibility
+
+## Description
+
+A data display component that renders a vertical list of steps as a native HTML `<ul>`/`<li>` list. Each item can display a numbered or icon bullet and arbitrary content, and exposes optional `onClick`/`onKeyDown` handlers and a `disabled` state.
+
+## Summary
+
+1. ✅ **Perceivable**: list structure, text contrast and decorative icons are handled by the component; the `sentiment` color cue is a consumer responsibility.
+2. ❌ **Operable**: items made interactive via `onClick` are not focusable or keyboard-operable and have no visible focus indicator.
+3. ✅ **Understandable**: content is readable and activation requires an explicit click.
+4. ❌ **Robust**: an interactive `<li>` keeps the `listitem` role (no control role, name or keyboard contract) and the `disabled` state is not exposed via `aria-disabled`.
+
+## ARIA Pattern
+
+There is no dedicated WAI-ARIA Authoring Practices pattern for a "steps" or "stepper" list. The component correctly relies on native HTML `<ul>`/`<li>` semantics, which map to the `list`/`listitem` roles. When an item is made interactive, it must follow the [ARIA Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) for keyboard operability (or expose the action through a native control).
+
+## Rules
+
+Enforced by the component:
+
+- ❌ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - when `onClick` is provided, the `<li>` is not focusable (no `tabIndex`), so it cannot be operated by keyboard.
+- ❌ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - there is no visible focus indicator for interactive items.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - a clickable `<li>` is exposed as a `listitem`, not as an interactive control, and the `disabled` state is never exposed to assistive technology.
+- ✅ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - the native `<ul>`/`<li>` structure conveys the list relationships.
+- ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - icons passed as `bulletContent` are `aria-hidden` by default, so decorative bullets are ignored by assistive technology.
+
+To apply when using the component:
+
+- [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - the bullet `sentiment` is conveyed only through color; provide a text or icon cue as well.
+- [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - if `bulletContent` is an informative icon, its meaning should be expressed in the surrounding visible text; only fall back to an accessible name (icon `accessibleLabel`, `tooltipLabel` on the `Bullet`, or a `VisuallyHidden` label) when there is no such text.
+
+## Accessibility issues
+
+**Critical:**
+
+- **Interactive items are not keyboard accessible.** When `onClick` is passed, the `<li>` is not focusable (no `tabIndex`/`role`) and `onKeyDown` can never fire because the element never receives keyboard focus. If the item is meant to be clickable, render a native control (e.g. a `<button>` inside the `<li>`) or apply the button pattern (`role="button"`, `tabIndex={0}`, `Enter`/`Space` handling).
+
+**High:**
+
+- **`disabled` is visual-only.** The `disabled` prop only changes the text color and is passed to the `Bullet`. It does not guard `onClick`, set `aria-disabled`, or remove interactivity, so a "disabled" item remains clickable and is still announced as an active list item.
+- **No visible focus indicator.** When items are interactive there is no focus styling, so sighted keyboard users cannot tell which item is focused.
+
+**Medium:**
+
+- **Numbered or alpha steps are always rendered as `<ul>`.** When the bullets form an ordered sequence (numbers or letters), an `<ol>` provides better semantics so assistive technologies announce the order; consider a variant or prop to render an `<ol>` for those cases.
+
+**Low:**
+
+- **Step numbers are rendered as a separate `Bullet` node.** Generating them with a CSS `::before` would reduce DOM nodes while remaining announced by VoiceOver.
+- **No `aria-current` support.** For stepper use cases there is no way to mark the current step (`aria-current="step"`).
+- **`onKeyDown` takes no event argument.** The handler signature `() => void` prevents consumers from implementing correct keyboard behavior (e.g. filtering `Enter`/`Space`).
+
+## Dependencies
+
+- `Bullet` - its sentiment/disabled styling and `tooltipLabel` (for labelling informative bullet icons) affect the perceivable and robust outcomes; already audited.
+- `Icon` - decorative icons are `aria-hidden` by default; informative icons need an `accessibleLabel` or a label on the parent; already audited.
