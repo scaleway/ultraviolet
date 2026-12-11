@@ -73,7 +73,7 @@ const button = style({
       outline: 'none',
     },
     '&[aria-disabled="false"]:not(:disabled):hover': {
-      background: theme.colors.neutral.backgroundHover,
+      background: theme.colors.neutral.backgroundWeakHover,
     },
     '&[aria-disabled="false"]:not(:disabled):focus-visible': {
       boxShadow: `inset ${theme.shadows.focusPrimary}`,
