@@ -2,6 +2,7 @@ import type { StoryFn } from '@storybook/react-vite'
 import { Stack } from '@ultraviolet/ui'
 import type { ComponentProps } from 'react'
 import { KeyValueInputField } from '..'
+import { DEFAULT_REGEX } from '../../../mocks/mockErrors'
 import { Submit } from '../../Submit'
 
 export const Regex: StoryFn<ComponentProps<typeof KeyValueInputField>> = args => (
@@ -11,9 +12,6 @@ export const Regex: StoryFn<ComponentProps<typeof KeyValueInputField>> = args =>
   </Stack>
 )
 
-const alpha = /^[a-zA-Z]*$/u
-const accessKeyRegex = /^SCW[A-Z0-9]{17}$/iu
-
 Regex.args = {
   addButton: {
     maxSizeReachedTooltip: 'This is a tooltip when the max size is reached',
@@ -21,14 +19,14 @@ Regex.args = {
     tooltip: 'This is a tooltip',
   },
   inputKey: {
-    label: 'key',
-    regex: [[alpha]],
-    required: true,
+    label: 'Key Label',
+    required: false,
+    regex: [DEFAULT_REGEX.alpha],
   },
   inputValue: {
-    label: 'value',
-    regex: [accessKeyRegex],
-    required: false,
+    label: 'Value Label',
+    regex: [DEFAULT_REGEX.alpha],
+    required: true,
   },
   name: 'regex',
 }

@@ -383,7 +383,7 @@ describe('numberInputField', () => {
       await userEvent.click(submit)
 
       await waitFor(() => {
-        expect(input).toHaveAccessibleDescription('This field should be an integer 3.14')
+        expect(input).toHaveAccessibleDescription('This field should be an integer')
         expect(onSubmit).not.toHaveBeenCalled()
       })
 
