@@ -60,11 +60,13 @@ To apply when using the component:
 - **Items grouping**: `Menu.Group` headings are plain `<span>` text inside the container, not associated with their items. `Menu.Group` renders both the label and the items, so it must wrap them in a `role="group"` with `aria-labelledby` pointing at the label (or use a `role="separator"`) to convey the grouping programmatically.
 - **`rightComponent` nests interactive content inside a menuitem**: `button[role="menuitem"] > div[role="menuitem"] > button` produces two nested `menuitem` roles and a button inside a menuitem (WCAG 4.1.2, nested interactive roles). The inner element should not be exposed as a menuitem, or the pattern reconsidered.
 - **Searchable menu does not announce filtering results**: No live region reports the number of results / the empty state after typing, unlike `SelectInput`.
+- **`danger`/`primary` sentiment is not conveyed to assistive technology**: a `Menu.Item` with `sentiment="danger"` is only differentiated by color; screen readers announce "Delete" without any indication that the action is destructive (WCAG 1.4.1). The component should convey the sentiment programmatically (for example a visually hidden description or `aria-description`), or the item label must carry the meaning when using the component.
 - **Menu role scope**: when fixing the popup role, the inner `role="menu"` must be retained only once. If `Popup.Panel` becomes the menu, remove the duplicate role from the inner `Stack` and keep search/footer content outside the menu semantics or labelled through the pattern required by the implementation.
 
 **Low:**
 
 - **Disabled items use the native `disabled` attribute**: it removes them from the tab order entirely. They should remain focusable with `aria-disabled="true"` as the APG recommends. Not a WCAG failure, since disabled items don't need to be operable.
+- **`Badge` content inside an item is announced without context**: a badge inside a `Menu.Item` is read by screen readers without making it clear what it applies to (its text is concatenated into the item's accessible name). Make the item name self-explanatory, or hide purely decorative badges from assistive technology.
 - **`active` state meaning**: The `active` state is indicated by background color only; add a non-color cue if it conveys meaning on its own.
 - **Default `aria-label`**: The default `ariaLabel` value "Menu" is a hardcoded, non-localizable string; provide it through `accessibleLabel` (RFC #6585).
 - [No Home/End/typeahead navigation — Optional per the APG, not a WCAG requirement.]
