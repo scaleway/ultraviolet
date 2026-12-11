@@ -1,5 +1,5 @@
 import { theme } from '@ultraviolet/themes'
-import { styleVariants } from '@vanilla-extract/css'
+import { style, styleVariants } from '@vanilla-extract/css'
 import { recipe } from '@vanilla-extract/recipes'
 import { SIZES } from './constant'
 
@@ -246,7 +246,18 @@ const container = recipe({
           },
         },
       },
-      error: { borderColor: theme.colors.danger.border },
+      error: {
+        borderColor: theme.colors.danger.border,
+        selectors: {
+          '&:hover': {
+            borderColor: theme.colors.danger.borderHover,
+          },
+          '&:focus-within': {
+            borderColor: theme.colors.danger.border,
+            boxShadow: theme.shadows.focusDanger,
+          },
+        },
+      },
       readOnly: {
         background: theme.colors.neutral.backgroundWeak,
         borderColor: theme.colors.neutral.border,
@@ -262,9 +273,26 @@ const container = recipe({
       },
       success: {
         borderColor: theme.colors.success.border,
+        selectors: {
+          '&:hover': {
+            borderColor: theme.colors.success.borderHover,
+          },
+          '&:focus-within': {
+            borderColor: theme.colors.success.border,
+            boxShadow: theme.shadows.focusSuccess,
+          },
+        },
       },
     },
   },
+})
+
+const stateIcons = style({
+  borderBlockColor: 'inherit',
+  borderBlockStyle: 'solid',
+  borderBlockWidth: 1,
+  height: '100%',
+  padding: theme.space[1],
 })
 
 export const numberInputStyle = {
@@ -273,4 +301,5 @@ export const numberInputStyle = {
   unit,
   numberinput,
   container,
+  stateIcons,
 }

@@ -1,11 +1,14 @@
 'use client'
 
+import { AlertCircleIcon } from '@ultraviolet/icons/AlertCircleIcon'
+import { CheckCircleIcon } from '@ultraviolet/icons/CheckCircleIcon'
 import { isNullOrUndefined } from '@ultraviolet/utils'
 import { forwardRef, useId, useImperativeHandle, useMemo, useRef } from 'react'
 import type { ForwardedRef } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
 import { Row } from '../../Layout/Row'
 import { Stack } from '../../Layout/Stack'
+import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
@@ -54,18 +57,20 @@ export const NumberInput = forwardRef(
       tooltip,
       unit,
       value,
+      accessibleLabel,
     }: NumberInputProps,
     ref: ForwardedRef<HTMLInputElement>,
   ) => {
     const localRef = useRef<HTMLInputElement>(null)
+    const computedAccessibleName = accessibleLabel ?? ariaLabel ?? name
 
     /**
      * Expose a custom ref for react-hook-form which reads the `value` prop of the native input when using the `register` function.
      * We return a modified `value` to differentiate empty (null) from invalid (NaN), like we do in the `onChange` callback.
      */
-    useImperativeHandle(ref, () => {
+    useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(ref, () => {
       if (!localRef.current) {
-        return null!
+        return null
       }
 
       return new Proxy(localRef.current, {
@@ -74,8 +79,8 @@ export const NumberInput = forwardRef(
             return getValueAsNumber(target)
           }
 
-          const value = Reflect.get(target, prop)
-          return typeof value === 'function' ? value.bind(target) : value
+          const valueComputed = Reflect.get(target, prop)
+          return typeof valueComputed === 'function' ? valueComputed.bind(target) : valueComputed
         },
         set(target, prop, newValue) {
           if (prop === 'value' && Number.isNaN(newValue)) {
@@ -116,6 +121,7 @@ export const NumberInput = forwardRef(
             {label}
           </Label>
         ) : null}
+        {accessibleLabel ? <VisuallyHidden htmlFor={localId}>{accessibleLabel}</VisuallyHidden> : null}
         <div>
           <Tooltip text={tooltip}>
             <div
@@ -134,21 +140,25 @@ export const NumberInput = forwardRef(
               <Controls
                 controls={controls}
                 direction="down"
+                inputId={localId}
                 isDisabledOrReadOnly={isDisabledOrReadOnly}
                 localRef={localRef}
                 max={max}
                 min={min}
                 onChange={onChange}
                 size={size}
+                value={value}
+                label={label ?? computedAccessibleName ?? ''}
               />
               <Row
                 alignItems="center"
                 className={numberInputStyle.inputContainer({ controls })}
                 justifyContent="space-between"
-                templateColumns="1fr auto"
+                templateColumns={unit && (success || error) ? '1fr auto auto' : '1fr auto'}
               >
                 <input
                   aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
+                  aria-invalid={error ? true : undefined}
                   aria-label={ariaLabel}
                   autoFocus={autoFocus}
                   className={numberInputStyle.numberinput({
@@ -195,16 +205,29 @@ export const NumberInput = forwardRef(
                   value={value === null || Number.isNaN(value) ? '' : value}
                 />
                 <Unit controls={controls} disabled={disabled} readOnly={readOnly} size={size} unit={unit} />
+
+                {error || success ? (
+                  <Stack className={numberInputStyle.stateIcons} alignItems="center" justifyContent="center">
+                    {error ? (
+                      <AlertCircleIcon sentiment="danger" size="small" />
+                    ) : (
+                      <CheckCircleIcon sentiment="success" size="small" />
+                    )}
+                  </Stack>
+                ) : null}
               </Row>
               <Controls
                 controls={controls}
                 direction="up"
+                inputId={localId}
                 isDisabledOrReadOnly={isDisabledOrReadOnly}
                 localRef={localRef}
                 max={max}
                 min={min}
                 onChange={onChange}
                 size={size}
+                value={value}
+                label={label ?? computedAccessibleName ?? ''}
               />
             </div>
           </Tooltip>

@@ -11,16 +11,14 @@ describe('numberInputField', () => {
   })
 
   it('should render correctly disabled', () => {
-    const { asFragment } = renderWithForm(
-      <NumberInputField aria-label="Number Input" disabled name="test" value={10} />,
-    )
-    const input = screen.getByRole('spinbutton', { name: 'Number Input' })
+    const { asFragment } = renderWithForm(<NumberInputField aria-label="Value" disabled name="test" value={10} />)
+    const input = screen.getByRole('spinbutton', { name: 'Value' })
     expect(input).toBeDisabled()
 
-    const inputMinus = screen.getByRole('button', { name: 'minus' })
+    const inputMinus = screen.getByRole('button', { name: 'Decrease Value' })
     expect(inputMinus).toBeDisabled()
 
-    const inputPlus = screen.getByRole('button', { name: 'plus' })
+    const inputPlus = screen.getByRole('button', { name: 'Increase Value' })
     expect(inputPlus).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })

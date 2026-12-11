@@ -71,7 +71,7 @@ describe('numberInput', () => {
     const onChange = vi.fn()
     const { asFragment } = renderWithTheme(<NumberInput onChange={onChange} max={100} min={0} step={1} value={10} />)
 
-    const minus = screen.getByRole('button', { name: 'minus' })
+    const minus = screen.getByRole('button', { name: 'Decrease' })
 
     await userEvent.click(minus)
     // In happy-dom, the step functionality might not work as expected
@@ -89,7 +89,7 @@ describe('numberInput', () => {
     const { asFragment } = renderWithTheme(
       <NumberInput max={100} min={0} onBlur={() => {}} onChange={onChange} step={10} />,
     )
-    const plus = screen.getByRole('button', { name: 'plus' })
+    const plus = screen.getByRole('button', { name: 'Increase' })
 
     await userEvent.click(plus)
     // In happy-dom, the step functionality might not work as expected
@@ -143,7 +143,7 @@ describe('numberInput', () => {
     const { asFragment } = renderWithTheme(
       <NumberInput max={100} min={0} onBlur={() => {}} onChange={onChange} step={10} />,
     )
-    const plus = screen.getByRole('button', { name: 'plus' })
+    const plus = screen.getByRole('button', { name: 'Increase' })
 
     await userEvent.click(plus)
     // In happy-dom, the step functionality might not work as expected
@@ -159,7 +159,7 @@ describe('numberInput', () => {
     const onChange = vi.fn()
     renderWithTheme(<NumberInput min={10} onChange={onChange} />)
     const input = screen.getByRole<HTMLInputElement>('spinbutton')
-    const plusButton = screen.getByRole('button', { name: 'plus' })
+    const plusButton = screen.getByRole('button', { name: 'Increase' })
 
     await userEvent.clear(input)
     await userEvent.type(input, '5')
@@ -173,7 +173,7 @@ describe('numberInput', () => {
     const onChange = vi.fn()
     renderWithTheme(<NumberInput max={10} onChange={onChange} />)
     const input = screen.getByRole<HTMLInputElement>('spinbutton')
-    const minusButton = screen.getByRole('button', { name: 'minus' })
+    const minusButton = screen.getByRole('button', { name: 'Decrease' })
 
     await userEvent.clear(input)
     await userEvent.type(input, '15')
