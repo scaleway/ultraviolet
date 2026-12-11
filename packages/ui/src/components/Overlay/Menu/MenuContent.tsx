@@ -45,7 +45,6 @@ export const Menu = forwardRef(
     const mergedRef = useMergeRefs([ref, disclosureRef])
     const target = typeof disclosure === 'function' ? disclosure({ visible: open }) : disclosure
     const finalDisclosure = cloneElement(target, {
-      className: cn(target.props.className, menuStyle.disclosure),
       ref: mergedRef,
     })
 
