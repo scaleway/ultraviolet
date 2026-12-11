@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.6.6
+
+### Patch Changes
+
+- [#7241](https://github.com/scaleway/ultraviolet/pull/7241) [`8ed42ba`](https://github.com/scaleway/ultraviolet/commit/8ed42ba520683cde4e22b9c0b2d328371b56360a) Thanks [@jsulpis](https://github.com/jsulpis)! - new ProductIcons `httpCall`, `failoverLoadBalancer` and `repository`
+
 ## 5.6.5
 
 ### Patch Changes

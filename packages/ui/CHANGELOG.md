@@ -1,5 +1,21 @@
 # Change Log
 
+## 3.33.0
+
+### Minor Changes
+
+- [#7245](https://github.com/scaleway/ultraviolet/pull/7245) [`402c477`](https://github.com/scaleway/ultraviolet/commit/402c477365b645b8fabc6d11ce205aacf8ad0508) Thanks [@lisalupi](https://github.com/lisalupi)! - `Text`: add `overflow-wrap: "break-word"`
+
+### Patch Changes
+
+- [#7223](https://github.com/scaleway/ultraviolet/pull/7223) [`a980d11`](https://github.com/scaleway/ultraviolet/commit/a980d1174cb02cfcf45a2faa474d9518e4cd5a35) Thanks [@lisalupi](https://github.com/lisalupi)! - `SelectableCard`: hover style on checkbox/radio when hovering the card's children
+
+- [#7247](https://github.com/scaleway/ultraviolet/pull/7247) [`84fe497`](https://github.com/scaleway/ultraviolet/commit/84fe497acea51df2cac1056cf49890bf4c0e358c) Thanks [@jsulpis](https://github.com/jsulpis)! - `Menu`: remove `width: fit-content` on the div around the trigger button
+
+- [#7246](https://github.com/scaleway/ultraviolet/pull/7246) [`0ec2774`](https://github.com/scaleway/ultraviolet/commit/0ec2774392dfbeef8cc356bec71429cc593c540a) Thanks [@jsulpis](https://github.com/jsulpis)! - `TextInput`: fix clear button sending an object instead of an empty string in `TextInputField`
+- Updated dependencies [[`8ed42ba`](https://github.com/scaleway/ultraviolet/commit/8ed42ba520683cde4e22b9c0b2d328371b56360a)]:
+  - @ultraviolet/icons@5.6.6
+
 ## 3.32.2
 
 ### Patch Changes
