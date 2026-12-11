@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.6.14
+
+### Patch Changes
+
+- [#7236](https://github.com/scaleway/ultraviolet/pull/7236) [`65584be`](https://github.com/scaleway/ultraviolet/commit/65584be364e5ebc12705b7353bd148826a9c8047) Thanks [@philibea](https://github.com/philibea)! - Rename KeyValueField into KeyValueInputField to follow naming convention of KeyValueInput from @ultraviolet/ui
+  KeyValueField is still exported as an alias of KeyValueInputField for backward compatibility
+- Updated dependencies [[`8ed42ba`](https://github.com/scaleway/ultraviolet/commit/8ed42ba520683cde4e22b9c0b2d328371b56360a), [`402c477`](https://github.com/scaleway/ultraviolet/commit/402c477365b645b8fabc6d11ce205aacf8ad0508), [`a980d11`](https://github.com/scaleway/ultraviolet/commit/a980d1174cb02cfcf45a2faa474d9518e4cd5a35), [`84fe497`](https://github.com/scaleway/ultraviolet/commit/84fe497acea51df2cac1056cf49890bf4c0e358c), [`0ec2774`](https://github.com/scaleway/ultraviolet/commit/0ec2774392dfbeef8cc356bec71429cc593c540a)]:
+  - @ultraviolet/icons@5.6.6
+  - @ultraviolet/ui@3.33.0
+
 ## 6.6.13
 
 ### Patch Changes
