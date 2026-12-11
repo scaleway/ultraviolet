@@ -19,7 +19,7 @@ function makeItemStyle(sentiment: keyof typeof theme.colors, disabled: boolean) 
       ...base,
       selectors: {
         "&:hover, &:focus-visible, &[data-active='true']": {
-          backgroundColor: color.backgroundHover,
+          backgroundColor: sentiment === 'neutral' ? theme.colors.neutral.backgroundWeakHover : color.backgroundHover,
           color: color.textHover,
         },
       },
