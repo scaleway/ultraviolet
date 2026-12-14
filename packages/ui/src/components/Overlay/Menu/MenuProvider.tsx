@@ -2,12 +2,14 @@
 
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { HTMLProps, ReactNode, RefObject } from 'react'
+import { DialogOriginContext } from '../DialogOriginContext'
 import { usePopupContext } from '../Popup/context'
 import { menuStyle } from './styles.css'
 
 type MenuContextProps = {
   isNested: boolean
   disclosureRef: RefObject<HTMLButtonElement | null>
+  rootDisclosureRef: RefObject<HTMLButtonElement | null>
   menuRef: RefObject<HTMLDivElement | null>
   closeMenu: () => boolean
   closeMenuTree: () => void
@@ -30,7 +32,7 @@ type MenuProviderProps = {
 }
 
 export const MenuProvider = ({ children }: MenuProviderProps) => {
-  const { setOpen } = usePopupContext()
+  const { setOpen, suspend } = usePopupContext()
   const disclosureRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const parentMenu = useContext(MenuContext)
@@ -39,6 +41,8 @@ export const MenuProvider = ({ children }: MenuProviderProps) => {
   useLayoutEffect(() => {
     setIsNested(!!disclosureRef.current?.closest(`.${menuStyle.list}`))
   }, [])
+
+  const rootDisclosureRef = parentMenu?.rootDisclosureRef ?? disclosureRef
 
   const closeMenu = useCallback(() => {
     setOpen(false)
@@ -61,11 +65,21 @@ export const MenuProvider = ({ children }: MenuProviderProps) => {
       isNested,
       menuRef,
       parentCloseMenu: parentMenu?.closeMenu,
+      rootDisclosureRef,
     }),
-    [closeMenu, closeMenuTree, isNested, parentMenu?.closeMenu],
+    [closeMenu, closeMenuTree, isNested, parentMenu?.closeMenu, rootDisclosureRef],
   )
 
-  return <MenuContext.Provider value={values}>{children}</MenuContext.Provider>
+  const dialogOrigin = useMemo(
+    () => ({ triggerRef: rootDisclosureRef, suspend, release: closeMenuTree }),
+    [rootDisclosureRef, suspend, closeMenuTree],
+  )
+
+  return (
+    <MenuContext.Provider value={values}>
+      <DialogOriginContext.Provider value={dialogOrigin}>{children}</DialogOriginContext.Provider>
+    </MenuContext.Provider>
+  )
 }
 export const DisclosureContext = createContext(false)
 export const useDisclosureContext = () => useContext(DisclosureContext)

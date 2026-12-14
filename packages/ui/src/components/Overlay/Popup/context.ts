@@ -11,6 +11,8 @@ export type PopupContextValue = UseFloatingReturn & {
   /** The popup is mounted but hidden, because a dialog opened from it is open or just closed. */
   suspended: boolean
   setOpen: (open: boolean) => void
+  /** Hide the popup without unmounting it while a dialog it rendered is open. */
+  suspend: () => void
   /** Close the popup once its dialog has closed. */
   release: () => void
   id: string
