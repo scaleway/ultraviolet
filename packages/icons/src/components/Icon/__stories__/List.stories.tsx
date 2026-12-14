@@ -52,3 +52,9 @@ List.decorators = [
     </Stack>
   ),
 ] as Decorator[]
+
+List.args = {
+  sentiment: 'neutral',
+  disabled: false,
+  prominence: 'default',
+}
