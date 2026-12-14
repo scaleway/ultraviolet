@@ -15,7 +15,7 @@ const cardWrapper = style({
       borderRadius: `${theme.radii.default} ${theme.radii.default} 0 0`,
     },
     '&:hover': {
-      background: theme.colors.neutral.backgroundHover,
+      background: theme.colors.neutral.backgroundWeakHover,
     },
     '&:last-child': {
       borderRadius: `0 0 ${theme.radii.default} ${theme.radii.default}`,

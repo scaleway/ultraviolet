@@ -80,7 +80,7 @@ const container = recipe({
       false: {
         selectors: {
           '&:hover': {
-            backgroundColor: theme.colors.neutral.backgroundHover,
+            backgroundColor: theme.colors.neutral.backgroundWeakHover,
             borderColor: theme.colors.neutral.borderStrongHover,
             color: theme.colors.neutral.textHover,
           },

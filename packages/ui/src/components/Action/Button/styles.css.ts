@@ -72,7 +72,7 @@ function getColorTokens(sentiment: ColorSentiment): SentimentTokens {
     },
     outlined: {
       background: 'none',
-      backgroundHover: colors.backgroundHover,
+      backgroundHover: isNeutral ? theme.colors.neutral.backgroundWeakHover : colors.backgroundHover,
       border: isNeutral ? colors.borderStrong : colors.border,
       borderDisabled: isNeutral ? colors.borderStrongDisabled : colors.borderDisabled,
       borderHover: isNeutral ? colors.borderStrongHover : colors.borderHover,
@@ -82,7 +82,7 @@ function getColorTokens(sentiment: ColorSentiment): SentimentTokens {
     },
     ghost: {
       background: 'none',
-      backgroundHover: colors.backgroundHover,
+      backgroundHover: isNeutral ? theme.colors.neutral.backgroundWeakHover : colors.backgroundHover,
       color: colors.text,
       colorDisabled: colors.textDisabled,
       colorHover: colors.textHover,
@@ -135,7 +135,7 @@ function getVariantStyle(variant: Variant, sentiment: Sentiment) {
     border: hasBorder ? `1px solid ${tokens.border}` : 'none',
     color: tokens.color,
     selectors: {
-      '&:hover, &:active': {
+      '&:hover, &:active, &[aria-expanded=true]': {
         background: tokens.backgroundHover,
         color: tokens.colorHover,
         borderColor: tokens.borderHover,
