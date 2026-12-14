@@ -29,6 +29,7 @@ export default defineConfig({
         '**/utils/*.{ts,tsx}',
         '.storybook/**/*.{ts,tsx}',
         'examples/**',
+        '.opencode/**/*.ts',
         'utils/stories/**/*.{ts,tsx}',
         'utils/scripts/*.ts',
         '**/icons/process-css.ts',

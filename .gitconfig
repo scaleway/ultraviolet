@@ -6,6 +6,10 @@
   event = pre-commit
   command = pnpm lint-staged
 
+[hook "pre-commit gitleaks"]
+  event = pre-commit
+  command = sh utils/scripts/gitleaks-guard.sh
+
 [hook "pre-push lint-staged"]
   event = pre-push
   command = pnpm lint-staged
