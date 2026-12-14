@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Popup } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
@@ -104,144 +104,6 @@ describe('popup', () => {
       expect(screen.getByRole('dialog')).toBeVisible()
     })
 
-    it('should suspend the popup while a Modal inside it is open', async () => {
-      renderWithTheme(
-        <Popup.Root>
-          <Popup.Trigger>
-            <button type="button">Open</button>
-          </Popup.Trigger>
-          <Popup.Panel>
-            <Modal disclosure={<button type="button">Open modal</button>}>
-              <button type="button">In Modal</button>
-            </Modal>
-          </Popup.Panel>
-        </Popup.Root>,
-      )
-
-      const trigger = screen.getByRole('button', { name: 'Open' })
-      await userEvent.click(trigger)
-      const panel = screen.getByRole('dialog')
-
-      await userEvent.click(await screen.findByRole('button', { name: 'Open modal' }))
-      const inModalButton = await screen.findByRole('button', { name: 'In Modal' })
-
-      expect(inModalButton).toHaveFocus()
-      expect(trigger).toHaveAttribute('aria-expanded', 'false')
-      // The panel stays mounted for the Modal but is hidden and inert.
-      expect(panel).toBeInTheDocument()
-      expect(panel).not.toBeVisible()
-      expect(panel).toHaveAttribute('inert')
-      expect(panel).toHaveAttribute('hidden')
-
-      await userEvent.keyboard('{Escape}')
-
-      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
-      await waitFor(() => expect(trigger).toHaveFocus())
-      expect(trigger).toHaveAttribute('aria-expanded', 'false')
-      await waitFor(() => expect(screen.queryByText('Open modal')).not.toBeInTheDocument())
-    })
-
-    it('should not release the popup when a Modal nested in another Modal closes', async () => {
-      renderWithTheme(
-        <Popup.Root>
-          <Popup.Trigger>
-            <button type="button">Open</button>
-          </Popup.Trigger>
-          <Popup.Panel>
-            <Modal disclosure={<button type="button">Open outer</button>}>
-              <button type="button">In outer</button>
-              <Modal disclosure={<button type="button">Open inner</button>}>
-                <button type="button">In inner</button>
-              </Modal>
-            </Modal>
-          </Popup.Panel>
-        </Popup.Root>,
-      )
-
-      await userEvent.click(screen.getByRole('button', { name: 'Open' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Open outer' }))
-      await userEvent.click(await screen.findByRole('button', { name: 'Open inner' }))
-      expect(screen.getByRole('button', { name: 'In inner' })).toHaveFocus()
-
-      await userEvent.keyboard('{Escape}')
-
-      await waitFor(() => expect(screen.queryByRole('button', { name: 'In inner' })).not.toBeInTheDocument())
-      // The parent Modal and the popup it keeps mounted must survive the nested Modal.
-      expect(screen.getByRole('button', { name: 'In outer' })).toBeVisible()
-      expect(screen.getByRole('button', { name: 'Open inner' })).toHaveFocus()
-    })
-
-    it('should keep the panel hidden while it exits after a Modal closes', async () => {
-      renderWithTheme(
-        <Popup.Root>
-          <Popup.Trigger>
-            <button type="button">Open</button>
-          </Popup.Trigger>
-          <Popup.Panel>
-            <Modal disclosure={<button type="button">Open modal</button>}>
-              <button type="button">In Modal</button>
-            </Modal>
-          </Popup.Panel>
-        </Popup.Root>,
-      )
-
-      await userEvent.click(screen.getByRole('button', { name: 'Open' }))
-      const panel = screen.getByRole('dialog')
-
-      await userEvent.click(screen.getByRole('button', { name: 'Open modal' }))
-      await waitFor(() => expect(panel).not.toBeVisible())
-
-      // The panel must never become visible again before it leaves the DOM:
-      // removing `hidden` during the exit animation is the flash we guard against.
-      let flashedVisible = false
-      const observer = new MutationObserver(() => {
-        if (panel.isConnected && !panel.hasAttribute('hidden')) {
-          flashedVisible = true
-        }
-      })
-      observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] })
-
-      await userEvent.click(screen.getByRole('button', { name: 'close' }))
-
-      await waitFor(() => expect(panel).not.toBeInTheDocument())
-      observer.disconnect()
-
-      expect(flashedVisible).toBe(false)
-
-      // Reopening after the suspension must show the panel again.
-      await userEvent.click(screen.getByRole('button', { name: 'Open' }))
-      await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())
-    })
-
-    it('should keep the trigger focused and not throw on a second Escape after the Modal closed', async () => {
-      renderWithTheme(
-        <Popup.Root>
-          <Popup.Trigger>
-            <button type="button">Open</button>
-          </Popup.Trigger>
-          <Popup.Panel>
-            <Modal disclosure={<button type="button">Open modal</button>}>
-              <button type="button">In Modal</button>
-            </Modal>
-          </Popup.Panel>
-        </Popup.Root>,
-      )
-
-      const trigger = screen.getByRole('button', { name: 'Open' })
-      await userEvent.click(trigger)
-
-      await userEvent.click(await screen.findByRole('button', { name: 'Open modal' }))
-      await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
-
-      await userEvent.keyboard('{Escape}')
-      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
-      await waitFor(() => expect(trigger).toHaveFocus())
-
-      await userEvent.keyboard('{Escape}')
-
-      expect(trigger).toHaveFocus()
-    })
-
     it('should call onOpenChange when dismissed by an outside click', async () => {
       const onOpenChange = vi.fn()
       renderPopup({ rootProps: { defaultVisible: true, onOpenChange } })
@@ -266,42 +128,6 @@ describe('popup', () => {
 
       expect(onOpenChange).toHaveBeenCalledWith(true)
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    })
-
-    it('should show the panel again when reopened through the visible prop after a Modal', async () => {
-      const ControlledPopup = () => {
-        const [visible, setVisible] = useState(false)
-
-        return (
-          <>
-            <button type="button" onClick={() => setVisible(true)}>
-              Reopen
-            </button>
-            <Popup.Root visible={visible} onOpenChange={setVisible}>
-              <Popup.Trigger>
-                <button type="button">Open</button>
-              </Popup.Trigger>
-              <Popup.Panel>
-                <Modal disclosure={<button type="button">Open modal</button>}>
-                  <button type="button">In Modal</button>
-                </Modal>
-              </Popup.Panel>
-            </Popup.Root>
-          </>
-        )
-      }
-
-      renderWithTheme(<ControlledPopup />)
-
-      await userEvent.click(screen.getByRole('button', { name: 'Open' }))
-      await userEvent.click(await screen.findByRole('button', { name: 'Open modal' }))
-      await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
-
-      await userEvent.click(screen.getByRole('button', { name: 'close' }))
-      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
-
-      await userEvent.click(screen.getByRole('button', { name: 'Reopen' }))
-      await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())
     })
   })
 

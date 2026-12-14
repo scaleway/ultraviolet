@@ -962,5 +962,24 @@ describe('menu', () => {
       await waitFor(() => expect(screen.queryByText('Popover content')).not.toBeInTheDocument())
       expect(screen.getByRole('menu')).toBeVisible()
     })
+
+    it('shows a controlled menu again after its modal closes', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure} visible>
+          <Modal disclosure={<Menu.Item>Open modal</Menu.Item>}>
+            <button type="button">In Modal</button>
+          </Modal>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open modal' }))
+      await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
+
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
+
+      await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'true')
+    })
   })
 })

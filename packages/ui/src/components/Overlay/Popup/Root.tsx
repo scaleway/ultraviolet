@@ -18,7 +18,6 @@ import { usePrefersReducedMotion } from '@ultraviolet/animations'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { isHeadlessTestEnvironment } from '../../../helpers/isHeadlessTestEnvironment'
-import { DialogOriginContext } from '../DialogOriginContext'
 import { PopupContext } from './context'
 import type { PopupRole } from './context'
 import { ANIMATION_DURATION } from './styles.css'
@@ -84,7 +83,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
 
   const setOpen = useCallback(
     (next: boolean) => {
-      if (next) {
+      // An uncontrolled popup stays hidden through its exit animation; a controlled
+      // popup cannot close itself, so it must become visible again.
+      if (next || isControlled) {
         setSuspended(false)
       }
       if (!isControlled) {
@@ -95,14 +96,7 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     [isControlled, onOpenChange],
   )
 
-  // Keep `release` stable so the dialog origin context does not change identity
-  // (and makes dialogs re-run their focus effect) when `onOpenChange` changes.
-  const setOpenRef = useRef(setOpen)
-  // oxlint-disable-next-line react/refs
-  setOpenRef.current = setOpen
-
   const suspend = useCallback(() => setSuspended(true), [])
-  const release = useCallback(() => setOpenRef.current(false), [])
 
   const floatingRef = useRef<UseFloatingReturn | null>(null)
   const handleOpenChange = useCallback(
@@ -184,7 +178,6 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
       suspended,
       setOpen,
       suspend,
-      release,
       id: nodeId,
       role,
       setRole,
@@ -201,7 +194,6 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
       suspended,
       setOpen,
       suspend,
-      release,
       nodeId,
       role,
       setRole,
@@ -214,16 +206,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     ],
   )
 
-  const dialogOrigin = useMemo(
-    () => ({ triggerRef: floating.refs.reference, suspend, release }),
-    [floating.refs.reference, suspend, release],
-  )
-
   return (
     <FloatingNode id={nodeId}>
-      <PopupContext.Provider value={value}>
-        <DialogOriginContext.Provider value={dialogOrigin}>{children}</DialogOriginContext.Provider>
-      </PopupContext.Provider>
+      <PopupContext.Provider value={value}>{children}</PopupContext.Provider>
     </FloatingNode>
   )
 }

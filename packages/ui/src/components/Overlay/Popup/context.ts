@@ -13,8 +13,6 @@ export type PopupContextValue = UseFloatingReturn & {
   setOpen: (open: boolean) => void
   /** Hide the popup without unmounting it while a dialog it rendered is open. */
   suspend: () => void
-  /** Close the popup once its dialog has closed. */
-  release: () => void
   id: string
   role: PopupRole
   setRole: (role: PopupRole) => void
