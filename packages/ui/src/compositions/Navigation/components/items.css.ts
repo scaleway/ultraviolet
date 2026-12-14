@@ -107,6 +107,19 @@ export const itemContainer = recipe({
         noExpand: false,
       },
     },
+    {
+      style: {
+        selectors: {
+          '&:hover, &:focus': {
+            backgroundColor: theme.colors.neutral.backgroundHover,
+          },
+        },
+      },
+      variants: {
+        disabled: false,
+        hasActive: true,
+      },
+    },
   ],
   defaultVariants: {
     disabled: false,
