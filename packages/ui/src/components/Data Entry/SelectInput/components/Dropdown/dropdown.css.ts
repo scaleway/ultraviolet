@@ -103,7 +103,7 @@ export const dropdownItem = recipe({
     {
       selectors: {
         '&:hover': {
-          backgroundColor: theme.colors.neutral.backgroundHover,
+          backgroundColor: theme.colors.neutral.backgroundWeakHover,
           cursor: 'pointer',
           color: theme.colors.neutral.textHover,
         },
@@ -195,7 +195,7 @@ export const comboboxCreate = style([
     marginBottom: theme.space[0.5],
     selectors: {
       '&:hover, &:focus': {
-        backgroundColor: theme.colors.neutral.backgroundHover,
+        backgroundColor: theme.colors.neutral.backgroundWeakHover,
         cursor: 'pointer',
       },
     },

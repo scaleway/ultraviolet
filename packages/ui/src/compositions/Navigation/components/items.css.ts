@@ -97,7 +97,7 @@ export const itemContainer = recipe({
       style: {
         selectors: {
           '&:hover, &:focus': {
-            backgroundColor: theme.colors.neutral.backgroundWeak,
+            backgroundColor: theme.colors.neutral.backgroundWeakHover,
           },
         },
       },
@@ -132,7 +132,7 @@ export const itemContainer = recipe({
     },
     hasActive: {
       true: {
-        backgroundColor: theme.colors.neutral.backgroundHover,
+        backgroundColor: theme.colors.neutral.backgroundWeakHover,
       },
     },
     isActive: {

@@ -116,7 +116,7 @@ const timeinput = recipe({
         outline: 0,
       },
       '&:not(:disabled):hover': {
-        backgroundColor: theme.colors.neutral.backgroundHover,
+        backgroundColor: theme.colors.neutral.backgroundWeakHover,
         color: theme.colors.neutral.textWeak,
       },
       '&:read-only': {
