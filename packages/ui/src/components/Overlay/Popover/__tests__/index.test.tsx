@@ -217,7 +217,7 @@ describe('popover', () => {
       })
     })
 
-    it('should open popover then modal within popover, hide the popover and keep the modal open while interacting with it', async () => {
+    it('should open popover then modal within popover, click on select, choose an option and fill text input without closing modal and popover', async () => {
       renderWithTheme(<AdvancedPopover />)
       const buttonControlsPopover = screen.getByTestId('button-popover')
 
@@ -229,37 +229,38 @@ describe('popover', () => {
       const modal = screen.getByTestId('modal')
       expect(modal).toBeVisible()
 
-      // The popover is hidden (but stays mounted) while its modal is open.
-      await waitFor(() => expect(popover).not.toBeVisible())
-      expect(buttonControlsPopover).toHaveAttribute('aria-expanded', 'false')
-
-      const modalSelect = screen.getByRole('combobox')
+      const modalSelect = screen.getAllByRole('combobox')[1]
       const modalTextInput = screen.getByTestId('modal-text-input')
 
       await userEvent.click(modalSelect)
       expect(modal).toBeVisible()
-      expect(popover).not.toBeVisible()
+      expect(popover).toBeVisible()
 
       const modalSelectOption = screen.getByTestId('option-option 1')
       await userEvent.click(modalSelectOption)
       expect(modal).toBeVisible()
-      expect(popover).not.toBeVisible()
+      expect(popover).toBeVisible()
 
       await userEvent.click(modalTextInput)
       expect(modal).toBeVisible()
-      expect(popover).not.toBeVisible()
+      expect(popover).toBeVisible()
 
       await userEvent.type(modalTextInput, 'test')
       expect(modal).toBeVisible()
-      expect(popover).not.toBeVisible()
+      expect(popover).toBeVisible()
 
-      // closes the modal; the popover is released and focus returns to its trigger
+      // closes modal
       await userEvent.keyboard('{Escape}')
       await waitFor(() => {
         expect(modal).not.toBeVisible()
       })
-      await waitFor(() => expect(popover).not.toBeVisible())
-      await waitFor(() => expect(buttonControlsPopover).toHaveFocus())
+      expect(popover).toBeVisible()
+
+      // closes popover
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => {
+        expect(popover).not.toBeVisible()
+      })
     })
   })
 })

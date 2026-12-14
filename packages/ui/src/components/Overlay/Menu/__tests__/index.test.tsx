@@ -4,6 +4,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Menu } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
 import { Modal } from '../../Modal'
+import { Popover } from '../../Popover'
 
 const disclosure = <button type="button">Menu</button>
 
@@ -939,5 +940,27 @@ describe('menu', () => {
       expect(item).toBeVisible()
     })
 
+    it('keeps the menu open when a menu item opens a popover', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Popover content={<div>Popover content</div>} title="Popover">
+            <Menu.Item>Open popover</Menu.Item>
+          </Popover>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open popover' }))
+
+      expect(await screen.findByText('Popover content')).toBeVisible()
+      // The popover focus trap hides the rest of the page from the accessibility
+      // tree, so query the menu directly in the DOM to prove it is still open.
+      const menu = document.querySelector('[role="menu"]')
+      expect(menu).toBeVisible()
+
+      await userEvent.click(screen.getByRole('button', { name: /close popover/i }))
+      await waitFor(() => expect(screen.queryByText('Popover content')).not.toBeInTheDocument())
+      expect(screen.getByRole('menu')).toBeVisible()
+    })
   })
 })

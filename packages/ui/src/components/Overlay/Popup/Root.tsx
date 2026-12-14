@@ -113,9 +113,7 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
       if (!shouldOpen && reason === 'focus-out') {
         const newlyFocusedElement = (event as FocusEvent | undefined)?.relatedTarget
         if (isInDialog(newlyFocusedElement, floatingElement)) {
-          // A dialog opened from a button in the floating element (i.e. Menu.Item) owns focus:
-          // hide the popup but keep it mounted so the dialog it renders stays alive.
-          setSuspended(true)
+          // a dialog opened from a button in the floating element (i.e. Menu.Item) should not close the Menu
           return
         }
       }
@@ -123,7 +121,6 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
       if (!shouldOpen && reason === 'escape-key') {
         // let an open Modal inside the popup close on Escape without closing the popup
         if (isInDialog(document.activeElement, floatingElement)) {
-          setSuspended(true)
           return
         }
         // Escape on an open Popup IN a Modal should not close the Modal
