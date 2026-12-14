@@ -18,17 +18,11 @@ const flag = style({
   },
 })
 
-const inputWrapperSizes = styleVariants(
-  Object.keys(INPUT_SIZE_HEIGHT).reduce<Record<keyof typeof INPUT_SIZE_HEIGHT, { height: string }>>(
-    (acc, size) => ({
-      ...acc,
-      [size]: {
-        height: theme.sizing[INPUT_SIZE_HEIGHT[size as keyof typeof INPUT_SIZE_HEIGHT]],
-      },
-    }),
-    {} as Record<keyof typeof INPUT_SIZE_HEIGHT, { height: string }>,
-  ),
-)
+const inputWrapperSizes = styleVariants({
+  large: { height: theme.sizing[INPUT_SIZE_HEIGHT.large] },
+  medium: { height: theme.sizing[INPUT_SIZE_HEIGHT.medium] },
+  small: { height: theme.sizing[INPUT_SIZE_HEIGHT.small] },
+})
 
 const inputWrapper = style({
   alignItems: 'center',
@@ -89,14 +83,12 @@ const input = style({
       cursor: 'not-allowed',
       pointerEvents: 'none',
       backgroundColor: 'inherit',
+      color: theme.colors.neutral.textDisabled,
     },
     '&:focus': {
       outline: 'none',
     },
-    [`${inputWrapper}[data-disabled='true'] > &`]: {
-      color: theme.colors.neutral.textDisabled,
-    },
-    [`${inputWrapper}[data-disabled='true'] > &::placeholder`]: {
+    '&:disabled::placeholder': {
       color: theme.colors.neutral.textWeakDisabled,
     },
   },

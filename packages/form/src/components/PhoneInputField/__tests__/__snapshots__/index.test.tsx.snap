@@ -27,7 +27,16 @@ exports[`form - PhoneInputField > should be disabled when disabled prop is true 
             class="uv_y109lc0 uv_xf61n40 uv_xf61n4d uv_xf61n42d"
             data-disabled="true"
           >
-            🇫🇷
+            <span
+              aria-hidden="true"
+            >
+              🇫🇷
+            </span>
+            <span
+              class="uv_ahdbou0"
+            >
+              France
+            </span>
           </div>
           <input
             aria-invalid="false"
@@ -74,7 +83,16 @@ exports[`form - PhoneInputField > should render correctly 1`] = `
             class="uv_y109lc0 uv_xf61n40 uv_xf61n4d uv_xf61n42d"
             data-disabled="false"
           >
-            🇫🇷
+            <span
+              aria-hidden="true"
+            >
+              🇫🇷
+            </span>
+            <span
+              class="uv_ahdbou0"
+            >
+              France
+            </span>
           </div>
           <input
             aria-invalid="false"
@@ -120,7 +138,16 @@ exports[`form - PhoneInputField > should work with default country 1`] = `
             class="uv_y109lc0 uv_xf61n40 uv_xf61n4d uv_xf61n42d"
             data-disabled="false"
           >
-            🇺🇸
+            <span
+              aria-hidden="true"
+            >
+              🇺🇸
+            </span>
+            <span
+              class="uv_ahdbou0"
+            >
+              United States
+            </span>
           </div>
           <input
             aria-invalid="false"
