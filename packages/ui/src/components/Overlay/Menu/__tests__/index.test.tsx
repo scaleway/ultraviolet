@@ -952,13 +952,13 @@ describe('menu', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
       await userEvent.click(screen.getByRole('menuitem', { name: 'Open popover' }))
 
-      expect(await screen.findByText('Popover content')).toBeVisible()
+      await waitFor(() => expect(screen.getByText('Popover content')).toBeVisible())
       // The popover focus trap hides the rest of the page from the accessibility
       // tree, so query the menu directly in the DOM to prove it is still open.
       const menu = document.querySelector('[role="menu"]')
       expect(menu).toBeVisible()
 
-      await userEvent.click(screen.getByRole('button', { name: /close popover/i }))
+      await userEvent.click(screen.getByRole('button', { name: 'close popover Popover' }))
       await waitFor(() => expect(screen.queryByText('Popover content')).not.toBeInTheDocument())
       expect(screen.getByRole('menu')).toBeVisible()
     })
