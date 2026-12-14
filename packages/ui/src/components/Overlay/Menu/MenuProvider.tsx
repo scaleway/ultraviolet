@@ -13,6 +13,8 @@ type MenuContextProps = {
   menuRef: RefObject<HTMLDivElement | null>
   closeMenu: () => boolean
   closeMenuTree: () => void
+  /** Hide this menu and every parent menu while a dialog opened from it is open. */
+  suspend: () => void
   parentCloseMenu?: () => boolean
 }
 
@@ -32,7 +34,7 @@ type MenuProviderProps = {
 }
 
 export const MenuProvider = ({ children }: MenuProviderProps) => {
-  const { setOpen, suspend } = usePopupContext()
+  const { setOpen, suspend: suspendPopup } = usePopupContext()
   const disclosureRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const parentMenu = useContext(MenuContext)
@@ -43,6 +45,12 @@ export const MenuProvider = ({ children }: MenuProviderProps) => {
   }, [])
 
   const rootDisclosureRef = parentMenu?.rootDisclosureRef ?? disclosureRef
+
+  const parentSuspend = parentMenu?.suspend
+  const suspend = useCallback(() => {
+    suspendPopup()
+    parentSuspend?.()
+  }, [suspendPopup, parentSuspend])
 
   const closeMenu = useCallback(() => {
     setOpen(false)
@@ -66,8 +74,9 @@ export const MenuProvider = ({ children }: MenuProviderProps) => {
       menuRef,
       parentCloseMenu: parentMenu?.closeMenu,
       rootDisclosureRef,
+      suspend,
     }),
-    [closeMenu, closeMenuTree, isNested, parentMenu?.closeMenu, rootDisclosureRef],
+    [closeMenu, closeMenuTree, isNested, parentMenu?.closeMenu, rootDisclosureRef, suspend],
   )
 
   const dialogOrigin = useMemo(

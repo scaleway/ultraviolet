@@ -255,6 +255,8 @@ describe('popover', () => {
         expect(modal).not.toBeVisible()
       })
       expect(popover).toBeVisible()
+      // oxlint-disable-next-line vitest/max-expects -- focus return is the last assertion of this interaction flow
+      expect(screen.getByTestId('button-modal')).toHaveFocus()
 
       // closes popover
       await userEvent.keyboard('{Escape}')

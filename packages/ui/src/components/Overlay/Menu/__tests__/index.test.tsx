@@ -765,8 +765,12 @@ describe('menu', () => {
 
       await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
       await userEvent.click(screen.getByRole('menuitem', { name: 'Submenu' }))
+      const parentPanel = screen.getByRole('menuitem', { name: 'Submenu' }).closest('[role="dialog"]')
       await userEvent.click(await screen.findByRole('menuitem', { name: 'Open modal' }))
       await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
+      // The whole menu tree, not only the submenu, is hidden while the dialog is open.
+      expect(parentPanel).toHaveAttribute('hidden')
+      expect(parentPanel).toHaveAttribute('inert')
 
       await userEvent.keyboard('{Escape}')
 

@@ -5,9 +5,9 @@ import { createContext, useContext } from 'react'
 import type { RefObject } from 'react'
 
 /**
- * A Popup provides this to the dialogs it renders so that a dialog opened from
- * one of its items can restore focus to the popup trigger and release the popup
- * once it has closed.
+ * A popup return path (`Menu`) provides this to the dialogs rendered inside it,
+ * so a dialog opened from one of its items can restore focus to the popup
+ * trigger and close the popup once the dialog has closed.
  */
 export type DialogOriginContextValue = {
   /** Focusable element of the popup trigger. */
