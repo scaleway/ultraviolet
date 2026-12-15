@@ -36,6 +36,7 @@ export type MetaField = {
   maxDate?: Date
   label?: string
   value?: string | number
+  accessibleLabel?: string
 }
 
 export type RequiredErrors = Record<FieldError['type'], (params: MetaField) => string>

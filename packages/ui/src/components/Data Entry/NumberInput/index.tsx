@@ -121,7 +121,11 @@ export const NumberInput = forwardRef(
             {label}
           </Label>
         ) : null}
-        {accessibleLabel ? <VisuallyHidden htmlFor={localId}>{accessibleLabel}</VisuallyHidden> : null}
+        {accessibleLabel ? (
+          <VisuallyHidden as="label" htmlFor={localId}>
+            {accessibleLabel}
+          </VisuallyHidden>
+        ) : null}
         <div>
           <Tooltip text={tooltip}>
             <div
