@@ -3,4 +3,4 @@
 
 ---
 
-`Slider`, `SliderField`: fix accessibility issues, add prop `accessibleLabel` and deprecate `aria-label`
+`Slider`: fix accessibility issues, add prop `accessibleLabel` and deprecate `aria-label`
