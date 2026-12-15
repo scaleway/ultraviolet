@@ -64,11 +64,30 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
   const nodeId = useFloatingNodeId() ?? ''
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultVisible)
+  // A dialog opened from inside the popup takes focus out of it. The popup must
+  // stay mounted but hidden, otherwise the dialog it renders would be unmounted.
+  // It also stays hidden while it exits after the dialog closes.
+  const [suspended, setSuspended] = useState(false)
   const isControlled = visible !== undefined
   const open = isControlled ? visible : uncontrolledOpen
 
+  // Clear the suspension when the popup is reopened from outside (controlled mode).
+  // In uncontrolled mode `setOpen` already clears it.
+  const [previousOpen, setPreviousOpen] = useState(open)
+  if (open !== previousOpen) {
+    setPreviousOpen(open)
+    if (open) {
+      setSuspended(false)
+    }
+  }
+
   const setOpen = useCallback(
     (next: boolean) => {
+      // An uncontrolled popup stays hidden through its exit animation; a controlled
+      // popup cannot close itself, so it must become visible again.
+      if (next || isControlled) {
+        setSuspended(false)
+      }
       if (!isControlled) {
         setUncontrolledOpen(next)
       }
@@ -76,6 +95,8 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     },
     [isControlled, onOpenChange],
   )
+
+  const suspend = useCallback(() => setSuspended(true), [])
 
   const floatingRef = useRef<UseFloatingReturn | null>(null)
   const handleOpenChange = useCallback(
@@ -137,7 +158,11 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
   // Escape is handled by Floating UI's useDismiss, which skips ancestors of an
   // open nested popup (only the innermost one closes) and stops the keydown from
   // reaching an enclosing Modal.
-  const dismiss = useDismiss(floating.context, { capture: { escapeKey: true } })
+  // While a dialog owns the focus, it also owns Escape and outside clicks.
+  const dismiss = useDismiss(floating.context, {
+    enabled: !(open && suspended),
+    capture: { escapeKey: true },
+  })
   const { getFloatingProps } = useInteractions([dismiss])
 
   const prefersReducedMotion = usePrefersReducedMotion()
@@ -150,7 +175,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     () => ({
       ...floating,
       open,
+      suspended,
       setOpen,
+      suspend,
       id: nodeId,
       role,
       setRole,
@@ -164,7 +191,9 @@ const PopupRoot = ({ children, defaultVisible = false, onOpenChange, visible }: 
     [
       floating,
       open,
+      suspended,
       setOpen,
+      suspend,
       nodeId,
       role,
       setRole,

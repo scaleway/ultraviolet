@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useContext, useId, useRef, useState } from 'react'
 import type { CSSProperties, ReactElement, ReactNode, RefObject } from 'react'
+import { DialogOriginContext, useDialogOrigin } from '../DialogOriginContext'
 import { Disclosure } from './components/Disclosure'
 import { ModalContent } from './ModalContent'
 import { ModalContext, ModalProvider } from './ModalProvider'
@@ -89,14 +90,13 @@ export const Modal = ({
   const [visible, setVisible] = useState(false)
   const controlId = useId()
   const disclosureRef = useRef<HTMLDivElement>(null)
+  const dialogOrigin = useDialogOrigin()
   const handleOpen = useCallback(() => {
     setVisible(true)
     onOpen?.()
   }, [onOpen])
 
   const handleClose = useCallback(() => {
-    disclosureRef.current?.focus()
-
     if (onClose) {
       onClose()
     } else {
@@ -135,34 +135,37 @@ export const Modal = ({
         />
       ) : null}
       <Container>
-        <ModalContent
-          ariaLabel={ariaLabel}
-          accessibleLabel={accessibleLabel}
-          ariaLabelledBy={ariaLabelledBy}
-          ariaDescribedBy={ariaDescribedBy}
-          backdropClassName={backdropClassName}
-          className={className}
-          dataTestId={dataTestId}
-          finalId={finalId}
-          finalSize={size}
-          handleClose={handleClose}
-          handleOpen={handleOpen}
-          handleToggle={handleToggle}
-          hideOnClickOutside={hideOnClickOutside}
-          hideOnEsc={hideOnEsc}
-          image={image}
-          imageAlt={imageAlt}
-          closeButtonSentiment={closeButtonSentiment}
-          isClosable={isClosable}
-          isDrawer={isDrawer}
-          open={visible || open}
-          placement={placement}
-          preventBodyScroll={preventBodyScroll}
-          ref={ref}
-          style={style}
-        >
-          {children}
-        </ModalContent>
+        {/* Reset the DialogOriginContext in nested modals. */}
+        <DialogOriginContext.Provider value={context ? null : dialogOrigin}>
+          <ModalContent
+            ariaLabel={ariaLabel}
+            accessibleLabel={accessibleLabel}
+            ariaLabelledBy={ariaLabelledBy}
+            ariaDescribedBy={ariaDescribedBy}
+            backdropClassName={backdropClassName}
+            className={className}
+            dataTestId={dataTestId}
+            finalId={finalId}
+            finalSize={size}
+            handleClose={handleClose}
+            handleOpen={handleOpen}
+            handleToggle={handleToggle}
+            hideOnClickOutside={hideOnClickOutside}
+            hideOnEsc={hideOnEsc}
+            image={image}
+            imageAlt={imageAlt}
+            closeButtonSentiment={closeButtonSentiment}
+            isClosable={isClosable}
+            isDrawer={isDrawer}
+            open={visible || open}
+            placement={placement}
+            preventBodyScroll={preventBodyScroll}
+            ref={ref}
+            style={style}
+          >
+            {children}
+          </ModalContent>
+        </DialogOriginContext.Provider>
       </Container>
     </>
   )

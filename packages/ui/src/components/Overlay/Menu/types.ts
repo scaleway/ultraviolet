@@ -42,7 +42,7 @@ export type MenuProps = {
    */
   searchable?: boolean
   /**
-   * When set to true the menu will automatically close when a `Menu.Item` is clicked.
+   * @deprecated menu items always close the menu on click.
    */
   hideOnClickItem?: boolean
   footer?: ReactNode

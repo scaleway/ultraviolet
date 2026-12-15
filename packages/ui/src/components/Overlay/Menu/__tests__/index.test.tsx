@@ -4,6 +4,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Menu } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
 import { Modal } from '../../Modal'
+import { Popover } from '../../Popover'
 
 const disclosure = <button type="button">Menu</button>
 
@@ -77,7 +78,60 @@ describe('menu', () => {
       await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
     })
 
-    it('keeps the menu open when a modal opened from an item takes focus', async () => {
+    it('closes the menu when a modal opened from an item takes focus', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Modal disclosure={<Menu.Item>Open modal</Menu.Item>}>
+            <button type="button">In Modal</button>
+          </Modal>
+        </Menu>,
+      )
+
+      const trigger = screen.getByRole('button', { name: 'Menu' })
+      await userEvent.click(trigger)
+      const menu = screen.getByRole('menu')
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open modal' }))
+
+      expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus()
+      expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      // Still mounted (so the Modal it renders stays alive) but hidden and inert.
+      expect(menu).toBeInTheDocument()
+      expect(menu).not.toBeVisible()
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+
+      await userEvent.keyboard('{Escape}')
+
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
+      await waitFor(() => expect(trigger).toHaveFocus())
+      expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
+    })
+
+    it('does not release the menu when a modal nested in another modal closes', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Modal disclosure={<Menu.Item>Open outer</Menu.Item>}>
+            <button type="button">In outer</button>
+            <Modal disclosure={<button type="button">Open inner</button>}>
+              <button type="button">In inner</button>
+            </Modal>
+          </Modal>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open outer' }))
+      await userEvent.click(await screen.findByRole('button', { name: 'Open inner' }))
+      expect(screen.getByRole('button', { name: 'In inner' })).toHaveFocus()
+
+      await userEvent.keyboard('{Escape}')
+
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'In inner' })).not.toBeInTheDocument())
+      expect(screen.getByRole('button', { name: 'In outer' })).toBeVisible()
+      expect(screen.getByRole('button', { name: 'Open inner' })).toHaveFocus()
+    })
+
+    it('keeps the menu hidden while it exits after a modal closes', async () => {
       renderWithTheme(
         <Menu disclosure={() => disclosure}>
           <Modal disclosure={<Menu.Item>Open modal</Menu.Item>}>
@@ -87,10 +141,23 @@ describe('menu', () => {
       )
 
       await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      const panel = screen.getByRole('dialog')
       await userEvent.click(screen.getByRole('menuitem', { name: 'Open modal' }))
+      await waitFor(() => expect(panel).not.toBeVisible())
 
-      expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus()
-      expect(screen.getByRole('menu')).toBeVisible()
+      let flashedVisible = false
+      const observer = new MutationObserver(() => {
+        if (panel.isConnected && !panel.hasAttribute('hidden')) {
+          flashedVisible = true
+        }
+      })
+      observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] })
+
+      await userEvent.click(screen.getByRole('button', { name: 'close' }))
+      await waitFor(() => expect(panel).not.toBeInTheDocument())
+      observer.disconnect()
+
+      expect(flashedVisible).toBe(false)
     })
 
     it('does not steal the focus back from a modal opened by the item', async () => {
@@ -233,9 +300,9 @@ describe('menu', () => {
     })
   })
 
-  it('should hideOnClickItem', async () => {
+  it('closes the menu when an item is clicked', async () => {
     renderWithTheme(
-      <Menu disclosure={() => disclosure} hideOnClickItem>
+      <Menu disclosure={() => disclosure}>
         <Menu.Item>Test</Menu.Item>
       </Menu>,
     )
@@ -355,7 +422,7 @@ describe('menu', () => {
     const onClick = vi.fn()
     const onClickMenu = vi.fn()
     const { asFragment } = renderWithTheme(
-      <Menu disclosure={() => disclosure} footer="Footer" hideOnClickItem visible>
+      <Menu disclosure={() => disclosure} footer="Footer" visible>
         <Menu.Item
           onClick={onClickMenu}
           rightComponent={
@@ -388,7 +455,7 @@ describe('menu', () => {
     const onClick = vi.fn()
     const onClickMenu = vi.fn()
     const { asFragment } = renderWithTheme(
-      <Menu disclosure={() => disclosure} footer="Footer" hideOnClickItem visible>
+      <Menu disclosure={() => disclosure} footer="Footer" visible>
         <Menu.Item
           href="exemple.com"
           onClick={onClickMenu}
@@ -423,7 +490,7 @@ describe('menu', () => {
       const onKeyDown = vi.fn()
       const onClickMenu = vi.fn()
       const { asFragment } = renderWithTheme(
-        <Menu disclosure={() => disclosure} footer="Footer" hideOnClickItem visible>
+        <Menu disclosure={() => disclosure} footer="Footer" visible>
           <Menu.Item
             href="exemple.com"
             onClick={onClickMenu}
@@ -463,7 +530,7 @@ describe('menu', () => {
       const onKeyDown = vi.fn()
       const onClickMenu = vi.fn()
       const { asFragment } = renderWithTheme(
-        <Menu disclosure={() => disclosure} footer="Footer" hideOnClickItem visible>
+        <Menu disclosure={() => disclosure} footer="Footer" visible>
           <Menu.Item
             onClick={onClickMenu}
             rightComponent={
@@ -684,6 +751,33 @@ describe('menu', () => {
       const innerItem = await screen.findByRole('menuitem', { name: 'Inner item' })
       expect(innerItem).toBeVisible()
     })
+
+    it('closes the whole menu tree when a modal opened from a nested item closes', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Menu disclosure={<Menu.Item>Submenu</Menu.Item>} triggerMethod="click">
+            <Modal disclosure={<Menu.Item>Open modal</Menu.Item>}>
+              <button type="button">In Modal</button>
+            </Modal>
+          </Menu>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Submenu' }))
+      const parentPanel = screen.getByRole('menuitem', { name: 'Submenu' }).closest('[role="dialog"]')
+      await userEvent.click(await screen.findByRole('menuitem', { name: 'Open modal' }))
+      await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
+      // The whole menu tree, not only the submenu, is hidden while the dialog is open.
+      expect(parentPanel).toHaveAttribute('hidden')
+      expect(parentPanel).toHaveAttribute('inert')
+
+      await userEvent.keyboard('{Escape}')
+
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
+      await waitFor(() => expect(screen.queryAllByRole('menu')).toHaveLength(0))
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus()
+    })
   })
 
   describe('placement', () => {
@@ -779,11 +873,10 @@ describe('menu', () => {
       expect(asFragment()).toMatchSnapshot()
     })
 
-    it('should hideOnClick for specific item', async () => {
+    it('ignores the deprecated hideOnClick prop', async () => {
       renderWithTheme(
         <Menu disclosure={() => disclosure}>
           <Menu.Item hideOnClick>Should Hide</Menu.Item>
-          <Menu.Item>Should not Hide</Menu.Item>
         </Menu>,
       )
       const menuButton = screen.getByRole<HTMLButtonElement>('button')
@@ -795,23 +888,102 @@ describe('menu', () => {
         expect(menu).toBeVisible()
       })
 
-      // Click item that should NOT close the menu
-      const itemNoHide = screen.getByRole<HTMLLinkElement>('menuitem', {
-        name: 'Should not Hide',
-      })
-      await userEvent.click(itemNoHide)
-      await waitFor(() => {
-        expect(menu).toBeVisible()
-      })
-
-      // Click item that SHOULD close the menu
-      const itemHide = screen.getByRole<HTMLLinkElement>('menuitem', {
-        name: 'Should Hide',
-      })
-      await userEvent.click(itemHide)
+      await userEvent.click(screen.getByRole<HTMLLinkElement>('menuitem', { name: 'Should Hide' }))
       await waitFor(() => {
         expect(menu).not.toBeVisible()
       })
+    })
+  })
+
+  describe('item click', () => {
+    it('keeps the parent menu open when clicking a submenu trigger', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Menu disclosure={<Menu.Item>Submenu</Menu.Item>} triggerMethod="click">
+            <Menu.Item>Nested item</Menu.Item>
+          </Menu>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Submenu' }))
+
+      const nestedItem = await screen.findByRole('menuitem', { name: 'Nested item' })
+      expect(nestedItem).toBeVisible()
+      // The parent menu stays open.
+      expect(screen.getByRole('menuitem', { name: 'Submenu' })).toBeVisible()
+    })
+
+    it('closes every menu level when clicking a leaf item inside a nested menu', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Menu disclosure={<Menu.Item>Submenu</Menu.Item>} triggerMethod="click">
+            <Menu.Item>Nested item</Menu.Item>
+          </Menu>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Submenu' }))
+      await userEvent.click(await screen.findByRole('menuitem', { name: 'Nested item' }))
+
+      await waitFor(() => expect(screen.queryAllByRole('menu')).toHaveLength(0))
+      expect(screen.queryByRole('menuitem', { name: 'Submenu' })).not.toBeInTheDocument()
+    })
+
+    it('keeps a controlled menu open when an item is clicked', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure} visible>
+          <Menu.Item>Controlled item</Menu.Item>
+        </Menu>,
+      )
+
+      const item = screen.getByRole('menuitem', { name: 'Controlled item' })
+      await userEvent.click(item)
+
+      expect(item).toBeVisible()
+    })
+
+    it('keeps the menu open when a menu item opens a popover', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure}>
+          <Popover content={<div>Popover content</div>} title="Popover">
+            <Menu.Item>Open popover</Menu.Item>
+          </Popover>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open popover' }))
+
+      await waitFor(() => expect(screen.getByText('Popover content')).toBeVisible())
+      // The popover focus trap hides the rest of the page from the accessibility
+      // tree, so query the menu directly in the DOM to prove it is still open.
+      const menu = document.querySelector('[role="menu"]')
+      expect(menu).toBeVisible()
+
+      await userEvent.click(screen.getByRole('button', { name: 'close popover Popover' }))
+      await waitFor(() => expect(screen.queryByText('Popover content')).not.toBeInTheDocument())
+      expect(screen.getByRole('menu')).toBeVisible()
+    })
+
+    it('shows a controlled menu again after its modal closes', async () => {
+      renderWithTheme(
+        <Menu disclosure={() => disclosure} visible>
+          <Modal disclosure={<Menu.Item>Open modal</Menu.Item>}>
+            <button type="button">In Modal</button>
+          </Modal>
+        </Menu>,
+      )
+
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open modal' }))
+      await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
+
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
+
+      await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'true')
     })
   })
 })

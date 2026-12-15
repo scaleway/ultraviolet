@@ -3,6 +3,7 @@
 import { cn } from '@ultraviolet/utils'
 import { forwardRef, useId } from 'react'
 import type { Ref } from 'react'
+import { DialogDisclosureContext, DialogOriginContext } from '../DialogOriginContext'
 import { Popup } from '../Popup'
 import { ContentWrapper } from './ContentWrapper'
 import type { NewPopoverPlacement, PopoverProps } from './types'
@@ -43,7 +44,9 @@ export const Popover = forwardRef(
 
     return (
       <Popup.Root visible={visible} onOpenChange={handleOpenChange}>
-        <Popup.Trigger>{children}</Popup.Trigger>
+        <Popup.Trigger>
+          <DialogDisclosureContext.Provider value>{children}</DialogDisclosureContext.Provider>
+        </Popup.Trigger>
         <Popup.Panel
           role="dialog"
           aria-labelledby={titleId}
@@ -57,9 +60,11 @@ export const Popover = forwardRef(
           arrow
           style={style}
         >
-          <ContentWrapper titleId={titleId} sentiment={sentiment} title={title}>
-            {content}
-          </ContentWrapper>
+          <DialogOriginContext.Provider value={null}>
+            <ContentWrapper titleId={titleId} sentiment={sentiment} title={title}>
+              {content}
+            </ContentWrapper>
+          </DialogOriginContext.Provider>
         </Popup.Panel>
       </Popup.Root>
     )

@@ -46,7 +46,6 @@ export const AdvancedUsage: StoryFn<ComponentProps<typeof Breadcrumbs>> = props 
               <ArrowDownIcon />
             </Button>
           }
-          hideOnClickItem
           searchable
           placement="bottom-start"
         >

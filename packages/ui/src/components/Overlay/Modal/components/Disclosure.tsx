@@ -1,6 +1,7 @@
 'use client'
 
 import { cloneElement, isValidElement, useEffect, useMemo } from 'react'
+import { DialogDisclosureContext } from '../../DialogOriginContext'
 import type { DisclosureProps } from '../types'
 
 export const Disclosure = ({ disclosure, handleOpen, visible, handleClose, toggle, id, ref }: DisclosureProps) => {
@@ -31,9 +32,13 @@ export const Disclosure = ({ disclosure, handleOpen, visible, handleClose, toggl
     return null
   }
 
-  return cloneElement(finalDisclosure, {
-    'aria-controls': id,
-    'aria-haspopup': 'dialog',
-    ref,
-  } as unknown as typeof disclosure)
+  return (
+    <DialogDisclosureContext.Provider value>
+      {cloneElement(finalDisclosure, {
+        'aria-controls': id,
+        'aria-haspopup': 'dialog',
+        ref,
+      } as unknown as typeof disclosure)}
+    </DialogDisclosureContext.Provider>
+  )
 }
