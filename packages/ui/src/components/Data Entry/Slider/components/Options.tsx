@@ -18,7 +18,7 @@ export type OptionsProps = {
 }
 
 export const Options = ({ ticks, min, max, value, step, defaultScale }: OptionsProps) => (
-  <datalist className={sliderStyle.datalist({ double: Array.isArray(value) })} data-double={Array.isArray(value)}>
+  <div className={sliderStyle.datalist({ double: Array.isArray(value) })}>
     {ticks.map((element, index, { length }) => {
       const elementValue = defaultScale ? element.value : index * step
       const progress = ((elementValue - min) * 100) / (max - min)
@@ -40,9 +40,6 @@ export const Options = ({ ticks, min, max, value, step, defaultScale }: OptionsP
             left: index === 0,
             right: defaultScale ? element.value === max : index === length - 1,
           })}
-          data-element-left={index === 0}
-          data-element-right={index === length - 1}
-          data-value={element.value}
           key={element.value}
           style={assignInlineVars({
             [leftOption]: `calc(${progress}% - ${(THUMB_SIZE * progress) / 100}px + ${THUMB_SIZE / 2}px)`,
@@ -58,5 +55,5 @@ export const Options = ({ ticks, min, max, value, step, defaultScale }: OptionsP
         </span>
       )
     })}
-  </datalist>
+  </div>
 )
