@@ -1,5 +1,17 @@
 # Change Log
 
+## 6.6.14
+
+### Patch Changes
+
+- [#7236](https://github.com/scaleway/ultraviolet/pull/7236) [`65584be`](https://github.com/scaleway/ultraviolet/commit/65584be364e5ebc12705b7353bd148826a9c8047) Thanks [@philibea](https://github.com/philibea)! - Rename KeyValueField into KeyValueInputField to follow naming convention of KeyValueInput from @ultraviolet/ui
+  KeyValueField is still exported as an alias of KeyValueInputField for backward compatibility
+
+- [#7255](https://github.com/scaleway/ultraviolet/pull/7255) [`01067e1`](https://github.com/scaleway/ultraviolet/commit/01067e15fc80c469cbfa87eac8898c2b2f0dbe45) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `react-hook-form` to `7.93.0`.
+- Updated dependencies [[`8ed42ba`](https://github.com/scaleway/ultraviolet/commit/8ed42ba520683cde4e22b9c0b2d328371b56360a), [`402c477`](https://github.com/scaleway/ultraviolet/commit/402c477365b645b8fabc6d11ce205aacf8ad0508), [`dd11820`](https://github.com/scaleway/ultraviolet/commit/dd1182011d7b69f50aa56962e376502ab07f5a91), [`33fed68`](https://github.com/scaleway/ultraviolet/commit/33fed68351aeda1d541ee547d8bc4beb900c70f4), [`a39c7ff`](https://github.com/scaleway/ultraviolet/commit/a39c7ffdf1e3984f03a95700e137f7d07beeeaf3), [`a980d11`](https://github.com/scaleway/ultraviolet/commit/a980d1174cb02cfcf45a2faa474d9518e4cd5a35), [`7097a93`](https://github.com/scaleway/ultraviolet/commit/7097a93b4a6ae692610a7741f7b4599a5098f867), [`dd11820`](https://github.com/scaleway/ultraviolet/commit/dd1182011d7b69f50aa56962e376502ab07f5a91), [`84fe497`](https://github.com/scaleway/ultraviolet/commit/84fe497acea51df2cac1056cf49890bf4c0e358c), [`0ec2774`](https://github.com/scaleway/ultraviolet/commit/0ec2774392dfbeef8cc356bec71429cc593c540a)]:
+  - @ultraviolet/icons@5.6.6
+  - @ultraviolet/ui@3.33.0
+
 ## 6.6.13
 
 ### Patch Changes

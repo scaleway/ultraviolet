@@ -1,5 +1,13 @@
 # Change Log
 
+## 5.6.6
+
+### Patch Changes
+
+- [#7241](https://github.com/scaleway/ultraviolet/pull/7241) [`8ed42ba`](https://github.com/scaleway/ultraviolet/commit/8ed42ba520683cde4e22b9c0b2d328371b56360a) Thanks [@jsulpis](https://github.com/jsulpis)! - new ProductIcons `httpCall`, `failoverLoadBalancer` and `repository`
+
+- [#7260](https://github.com/scaleway/ultraviolet/pull/7260) [`33fed68`](https://github.com/scaleway/ultraviolet/commit/33fed68351aeda1d541ee547d8bc4beb900c70f4) Thanks [@lisalupi](https://github.com/lisalupi)! - New icons `BoltIcon`, `BoltOutlineIcon`, `CartIcon`, `CartOutlineIcon`, `ChartBar1Icon`, `ChartBar2Icon`, `ChartBar3Icon`, `CubeIcon`, `GlobeIcon`, and `SplitIcon`
+
 ## 5.6.5
 
 ### Patch Changes
