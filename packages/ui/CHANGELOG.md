@@ -1,5 +1,31 @@
 # Change Log
 
+## 3.33.0
+
+### Minor Changes
+
+- [#7245](https://github.com/scaleway/ultraviolet/pull/7245) [`402c477`](https://github.com/scaleway/ultraviolet/commit/402c477365b645b8fabc6d11ce205aacf8ad0508) Thanks [@lisalupi](https://github.com/lisalupi)! - `Text`: add `overflow-wrap: "break-word"`
+
+- [#7258](https://github.com/scaleway/ultraviolet/pull/7258) [`a39c7ff`](https://github.com/scaleway/ultraviolet/commit/a39c7ffdf1e3984f03a95700e137f7d07beeeaf3) Thanks [@jsulpis](https://github.com/jsulpis)! - `Menu`: clicking an item closes the menu in uncontrolled usage (a controlled `visible` menu stays under the app's control). `Menu.Item`'s `hideOnClick` and `Menu`'s `hideOnClickItem` props are deprecated and ignored.
+  
+  A `Menu.Item` that opens a `Modal` or `Dialog` keeps the menu mounted but hidden while the dialog is open, then closes the whole menu tree when the dialog closes. A `Menu.Item` that opens a `Popover` leaves the menu open. `Popover` and `SelectInput` behavior is unchanged.
+
+### Patch Changes
+
+- [#7250](https://github.com/scaleway/ultraviolet/pull/7250) [`dd11820`](https://github.com/scaleway/ultraviolet/commit/dd1182011d7b69f50aa56962e376502ab07f5a91) Thanks [@jsulpis](https://github.com/jsulpis)! - `Menu`: change the background of the trigger button when the menu is open
+
+- [#7223](https://github.com/scaleway/ultraviolet/pull/7223) [`a980d11`](https://github.com/scaleway/ultraviolet/commit/a980d1174cb02cfcf45a2faa474d9518e4cd5a35) Thanks [@lisalupi](https://github.com/lisalupi)! - `SelectableCard`: hover style on checkbox/radio when hovering the card's children
+
+- [#7252](https://github.com/scaleway/ultraviolet/pull/7252) [`7097a93`](https://github.com/scaleway/ultraviolet/commit/7097a93b4a6ae692610a7741f7b4599a5098f867) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `sugar-high` to `2.7.1`.
+
+- [#7250](https://github.com/scaleway/ultraviolet/pull/7250) [`dd11820`](https://github.com/scaleway/ultraviolet/commit/dd1182011d7b69f50aa56962e376502ab07f5a91) Thanks [@jsulpis](https://github.com/jsulpis)! - Update the neutral background on hover on several components: `Button`, `Tabs`, `Menu`, `Chip`, `Dropdown`, `ContentCardGroup`, `Navigation`.
+
+- [#7247](https://github.com/scaleway/ultraviolet/pull/7247) [`84fe497`](https://github.com/scaleway/ultraviolet/commit/84fe497acea51df2cac1056cf49890bf4c0e358c) Thanks [@jsulpis](https://github.com/jsulpis)! - `Menu`: remove `width: fit-content` on the div around the trigger button
+
+- [#7246](https://github.com/scaleway/ultraviolet/pull/7246) [`0ec2774`](https://github.com/scaleway/ultraviolet/commit/0ec2774392dfbeef8cc356bec71429cc593c540a) Thanks [@jsulpis](https://github.com/jsulpis)! - `TextInput`: fix clear button sending an object instead of an empty string in `TextInputField`
+- Updated dependencies [[`8ed42ba`](https://github.com/scaleway/ultraviolet/commit/8ed42ba520683cde4e22b9c0b2d328371b56360a), [`33fed68`](https://github.com/scaleway/ultraviolet/commit/33fed68351aeda1d541ee547d8bc4beb900c70f4)]:
+  - @ultraviolet/icons@5.6.6
+
 ## 3.32.2
 
 ### Patch Changes
