@@ -1,9 +1,35 @@
 import { consoleLightTheme } from '@ultraviolet/themes'
 import { style } from '@vanilla-extract/css'
 import { createSprinkles, defineProperties } from '@vanilla-extract/sprinkles'
-import { flexVar, maxWidthVar, minWidthVar, widthVar } from './variables.css'
+import { alignItemsValues, justifyContentValues } from './helpers'
+import { flexVar, maxWidthVar, minWidthVar, paddings, widthVar } from './variables.css'
 
 const stack = style({
+  '@media': {
+    [`screen and (min-width: ${consoleLightTheme.breakpoints.xlarge})`]: {
+      padding: paddings.xlarge,
+    },
+    [`screen and (min-width: ${consoleLightTheme.breakpoints.large}) and (max-width: ${consoleLightTheme.breakpoints.xlarge})`]:
+      {
+        padding: paddings.large,
+      },
+    [`screen and (min-width: ${consoleLightTheme.breakpoints.medium}) and (max-width: ${consoleLightTheme.breakpoints.large})`]:
+      {
+        padding: paddings.medium,
+      },
+    [`screen and (min-width: ${consoleLightTheme.breakpoints.small}) and (max-width: ${consoleLightTheme.breakpoints.medium})`]:
+      {
+        padding: paddings.small,
+      },
+    [`screen and (min-width: ${consoleLightTheme.breakpoints.xsmall}) and (max-width: ${consoleLightTheme.breakpoints.small})`]:
+      {
+        padding: paddings.xsmall,
+      },
+    [`screen and (min-width: ${consoleLightTheme.breakpoints.xxsmall}) and (max-width: ${consoleLightTheme.breakpoints.xsmall})`]:
+      {
+        padding: paddings.xxsmall,
+      },
+  },
   display: 'flex',
   flex: flexVar,
   maxWidth: maxWidthVar,
@@ -29,42 +55,6 @@ const themeBreakpoints = orderedBreakpointKeys.reduce(
 )
 
 const themeSpace = Object.values(consoleLightTheme.space)
-
-const alignItemsValues = [
-  'normal',
-  'stretch',
-  'center',
-  'start',
-  'end',
-  'flex-start',
-  'flex-end',
-  'self-start',
-  'self-end',
-  'baseline',
-  'first baseline',
-  'last baseline',
-  'safe center',
-  'unsafe center',
-] as const
-
-export type AlignItemsType = (typeof alignItemsValues)[number]
-
-const justifyContentValues = [
-  'normal',
-  'center',
-  'start',
-  'end',
-  'flex-start',
-  'flex-end',
-  'left',
-  'right',
-  'space-between',
-  'space-around',
-  'space-evenly',
-  'stretch',
-] as const
-
-export type JustifyContentType = (typeof justifyContentValues)[number]
 
 export const responsiveProperties = defineProperties({
   conditions: themeBreakpoints,

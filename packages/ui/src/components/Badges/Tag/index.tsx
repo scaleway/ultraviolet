@@ -105,7 +105,7 @@ export const Tag = ({
             {...(copiable ? { type: 'button', disabled } : { 'aria-disabled': disabled ? true : undefined })}
           >
             {keyValue ? (
-              <Row templateColumns="minmax(0, auto) 1px minmax(0, auto)" gap={1} className={tagStyle.text}>
+              <Row templateColumns="minmax(0, auto) 1px minmax(0, auto)" gap={1} maxWidth="14.5rem">
                 <Text {...textProps}>{keyValue.key}</Text>
                 <Separator
                   sentiment={disabled ? 'neutral' : sentiment}

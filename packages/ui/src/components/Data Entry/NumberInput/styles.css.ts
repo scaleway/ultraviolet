@@ -24,7 +24,6 @@ const inputContainer = recipe({
     borderColor: 'inherit',
     borderStyle: 'solid',
     borderWidth: '0 1px 0 1px',
-    width: '100%',
   },
   defaultVariants: {
     controls: true,

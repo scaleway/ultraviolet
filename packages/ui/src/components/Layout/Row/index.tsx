@@ -1,50 +1,18 @@
 'use client'
 
 import { consoleLightTheme } from '@ultraviolet/themes'
-import type { UltravioletUITheme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { mapRepsonsiveGap } from '../Stack/helpers'
+import type { CommonPropsLayout, ResponsiveProp } from '../Stack/types'
 import { rowStyle, sprinkles } from './styles.css'
-import type { AlignItemsType, JustifyContentType } from './styles.css'
-import { paddings, templateColumn } from './variables.css'
-
-type ResponsiveProp<T> = T | Partial<Record<keyof UltravioletUITheme['breakpoints'], T>>
-
-// convert union type string into same union type in number
-type ToNumber<T extends string> = T extends `${infer N extends number}` ? N : never
+import { maxWidthVar, minWidthVar, paddings, templateColumn, widthVar } from './variables.css'
 
 type RowProps = {
-  className?: string
-  'data-testid'?: string
   children: ReactNode
   templateColumns: ResponsiveProp<string>
-  gap?: ResponsiveProp<keyof UltravioletUITheme['space'] | ToNumber<keyof UltravioletUITheme['space']>>
-  alignItems?: ResponsiveProp<AlignItemsType>
-  justifyContent?: ResponsiveProp<JustifyContentType>
-  padding?: ResponsiveProp<CSSProperties['padding']>
-  style?: CSSProperties
-}
-
-// It will give a rem value for each breakpoint key
-// Ex: gap={{ small: 2, xsmall: 1 }} => { small: '0.5rem', xsmall: '0.25rem' }
-const mapRepsonsiveGap = (
-  object?: Partial<
-    Record<
-      keyof typeof consoleLightTheme.breakpoints,
-      keyof typeof consoleLightTheme.space | ToNumber<keyof typeof consoleLightTheme.space>
-    >
-  >,
-) =>
-  object
-    ? Object.keys(object).reduce(
-        (acc, key) => ({
-          ...acc,
-          [key]: consoleLightTheme.space[object[key as keyof typeof object] as keyof typeof consoleLightTheme.space],
-        }),
-        {},
-      )
-    : {}
+} & CommonPropsLayout
 
 /**
  * Row component is a wrapper for grid layout.
@@ -58,7 +26,11 @@ export const Row = ({
   justifyContent,
   gap,
   padding,
+  width,
+  minWidth,
+  maxWidth,
   style,
+  id,
 }: RowProps) => (
   <div
     className={cn(
@@ -72,8 +44,12 @@ export const Row = ({
       }),
     )}
     data-testid={dataTestId}
+    id={id}
     style={{
       ...assignInlineVars({
+        [widthVar]: width?.toString(),
+        [maxWidthVar]: maxWidth?.toString(),
+        [minWidthVar]: minWidth?.toString(),
         ...Object.keys(templateColumn).reduce(
           (acc, column) => ({
             ...acc,
@@ -87,8 +63,8 @@ export const Row = ({
         ...Object.keys(paddings).reduce(
           (acc, localPadding) => ({
             ...acc,
-            [paddings[localPadding as keyof typeof padding]]:
-              typeof padding === 'object' ? padding[localPadding as keyof typeof templateColumns] || '' : padding,
+            [paddings[localPadding as keyof typeof paddings]]:
+              typeof padding === 'object' ? padding[localPadding as keyof typeof paddings] || '' : padding,
           }),
           {},
         ),

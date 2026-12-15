@@ -34,3 +34,7 @@ export const thirdChild = style({
   border: `1px solid ${theme.colors.warning.border}`,
   color: theme.colors.warning.text,
 })
+
+export const cell = style({
+  border: `1px solid ${theme.colors.neutral.border}`,
+})

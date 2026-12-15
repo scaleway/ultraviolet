@@ -1,8 +1,8 @@
 import { consoleLightTheme } from '@ultraviolet/themes'
 import { style } from '@vanilla-extract/css'
 import { createSprinkles, defineProperties } from '@vanilla-extract/sprinkles'
-import type { CSSProperties } from 'react'
-import { paddings, templateColumn } from './variables.css'
+import { alignItemsValues, justifyContentValues } from '../Stack/helpers'
+import { maxWidthVar, minWidthVar, paddings, templateColumn, widthVar } from './variables.css'
 
 const row = style({
   '@media': {
@@ -37,6 +37,9 @@ const row = style({
       },
   },
   display: 'grid',
+  width: widthVar,
+  minWidth: minWidthVar,
+  maxWidth: maxWidthVar,
 })
 
 const breakpoints = Object.keys(consoleLightTheme.breakpoints) as (keyof typeof consoleLightTheme.breakpoints)[]
@@ -58,42 +61,6 @@ const themeBreakpoints = orderedBreakpointKeys.reduce(
 )
 
 const themeSpace = Object.values(consoleLightTheme.space)
-
-const alignItemsValues: CSSProperties['alignItems'][] = [
-  'normal',
-  'stretch',
-  'center',
-  'start',
-  'end',
-  'flex-start',
-  'flex-end',
-  'self-start',
-  'self-end',
-  'baseline',
-  'first baseline',
-  'last baseline',
-  'safe center',
-  'unsafe center',
-] as const
-
-export type AlignItemsType = (typeof alignItemsValues)[number]
-
-const justifyContentValues: CSSProperties['justifyContent'][] = [
-  'normal',
-  'center',
-  'start',
-  'end',
-  'flex-start',
-  'flex-end',
-  'left',
-  'right',
-  'space-between',
-  'space-around',
-  'space-evenly',
-  'stretch',
-] as const
-
-export type JustifyContentType = (typeof justifyContentValues)[number]
 
 export const responsiveProperties = defineProperties({
   conditions: themeBreakpoints,

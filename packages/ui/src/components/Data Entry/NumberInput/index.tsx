@@ -146,6 +146,7 @@ export const NumberInput = forwardRef(
                 className={numberInputStyle.inputContainer({ controls })}
                 justifyContent="space-between"
                 templateColumns="1fr auto"
+                width="100%"
               >
                 <input
                   aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
