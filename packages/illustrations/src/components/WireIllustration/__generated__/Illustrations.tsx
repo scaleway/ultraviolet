@@ -8,6 +8,7 @@
 export const ILLUSTRATIONS = {
   accountExperience: 'https://assets.scaleway.com/illustrations/products/accountExperience/account-experience-wire.svg',
   annotations: 'https://assets.scaleway.com/illustrations/products/annotations/annotations-wire.svg',
+  antiDdos: 'https://assets.scaleway.com/illustrations/products/antiDdos/anti-ddos-wire.svg',
   apiGateway: 'https://assets.scaleway.com/illustrations/products/apiGateway/api-gateway-wire.svg',
   appleSiliconM2: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-m2-wire.svg',
   appleSiliconM4: 'https://assets.scaleway.com/illustrations/products/appleSilicon/apple-silicon-m4-wire.svg',
