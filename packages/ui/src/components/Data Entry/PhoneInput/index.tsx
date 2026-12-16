@@ -8,10 +8,12 @@ import { forwardRef, useCallback, useId, useImperativeHandle, useLayoutEffect, u
 import type { ChangeEvent, ComponentType, ForwardedRef, InputHTMLAttributes, Ref } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
 import { Stack } from '../../Layout/Stack'
+import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Description } from '../../Typography/Description'
 import type { DescriptionProps } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
+import { getCountryName } from './constants'
 import { phoneInputStyle } from './styles.css'
 
 type PhoneInputLabelProps = {
@@ -23,10 +25,10 @@ type PhoneInputLabelProps = {
 type InputProps = Partial<
   Pick<
     InputHTMLAttributes<HTMLInputElement>,
-    | 'aria-label'
     | 'aria-labelledby'
     | 'aria-live'
     | 'aria-describedby'
+    | 'autoComplete'
     | 'disabled'
     | 'id'
     | 'name'
@@ -42,8 +44,17 @@ type PhoneInputProps = PhoneInputLabelProps & {
   'data-testid'?: string | null
   value?: string
   label?: string
+  accessibleLabel?: string
   required?: boolean
+  /**
+   * @deprecated use `tooltipDescription` instead
+   */
   tooltip?: string
+  /**
+   * @deprecated use `accessibleLabel` instead
+   */
+  'aria-label'?: string
+  tooltipDescription?: string
   className?: string
   defaultCountry?: string
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void
@@ -69,6 +80,8 @@ export const PhoneInput: PhoneInputType = forwardRef(
       'aria-labelledby': ariaLabelledBy,
       'aria-describedby': ariaDescribedBy,
       'aria-label': ariaLabel,
+      autoComplete,
+      accessibleLabel,
       className,
       defaultCountry = 'FR',
       disableAutoFormat = false,
@@ -80,6 +93,7 @@ export const PhoneInput: PhoneInputType = forwardRef(
       error,
       helper,
       tooltip,
+      tooltipDescription,
       name,
       size = 'large',
       onBlur,
@@ -106,30 +120,29 @@ export const PhoneInput: PhoneInputType = forwardRef(
         }
 
         try {
-          // This first parsing is here to guess the RegionCode
           const { regionCode = defaultCountry } = parsePhoneNumber(inputValue)
           const { valid, number } = parsePhoneNumber(inputValue, { regionCode })
 
           const isValid = inputValue.length > 4 && valid
 
-          const formattedNumber = isValid ? number?.international : inputValue
+          const formattedNumber = isValid ? number.international : inputValue
 
           const result = {
             inputValue,
-            formatted: isValid ? number?.international : inputValue,
+            formatted: isValid ? number.international : inputValue,
             country: regionCode,
             valid: isValid,
-            e164: isValid ? number?.e164 : null,
-            international: formattedNumber ?? null,
+            e164: isValid ? number.e164 : null,
+            international: formattedNumber,
           }
           setCountryFlag(regionCode)
           onValueChange?.(result)
 
           return formattedNumber
-        } catch (error: unknown) {
-          if (error instanceof Error) {
+        } catch (parseError: unknown) {
+          if (parseError instanceof Error) {
             onParsingError?.({
-              error,
+              error: parseError,
               inputValue,
             })
           }
@@ -146,10 +159,9 @@ export const PhoneInput: PhoneInputType = forwardRef(
           return
         }
 
-        const formatted =
-          formatPhoneNumber({
-            inputValue,
-          }) ?? ''
+        const formatted = formatPhoneNumber({
+          inputValue,
+        })
 
         localRef.current.value = formatted
       },
@@ -165,6 +177,8 @@ export const PhoneInput: PhoneInputType = forwardRef(
     const uniqueId = useId()
     const helperId = useId()
     const localId = id || `phone-${uniqueId}`
+    const accessibleLabelComputed = accessibleLabel ?? ariaLabel
+    const tooltipText = tooltipDescription ?? tooltip
 
     return (
       <Stack className={className} gap={0.5}>
@@ -173,7 +187,12 @@ export const PhoneInput: PhoneInputType = forwardRef(
             {label}
           </Label>
         ) : null}
-        <Tooltip text={tooltip}>
+        {!label && accessibleLabelComputed ? (
+          <VisuallyHidden as="label" htmlFor={localId}>
+            {accessibleLabelComputed}
+          </VisuallyHidden>
+        ) : null}
+        <Tooltip text={tooltipText} relation="description">
           <div
             className={cn(className, phoneInputStyle.inputWrapper, phoneInputStyle.inputWrapperSizes[size])}
             data-disabled={disabled}
@@ -182,13 +201,14 @@ export const PhoneInput: PhoneInputType = forwardRef(
             data-error={!!customError}
           >
             <Stack alignItems="center" className={phoneInputStyle.flag} data-disabled={disabled}>
-              {getPhoneCountryFlag(countryFlag)}
+              <span aria-hidden="true">{getPhoneCountryFlag(countryFlag)}</span>
+              <VisuallyHidden>{getCountryName(countryFlag)}</VisuallyHidden>
             </Stack>
             <input
               aria-invalid={!!error}
-              aria-label={label ? undefined : ariaLabel}
               aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
               aria-labelledby={ariaLabelledBy}
+              autoComplete={autoComplete}
               className={phoneInputStyle.input}
               data-testid={dataTestId}
               data-size={size}

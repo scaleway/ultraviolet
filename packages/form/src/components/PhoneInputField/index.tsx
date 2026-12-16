@@ -26,6 +26,7 @@ export const PhoneInputField = <
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
   'aria-label': ariaLabel,
+  accessibleLabel,
   className,
   control,
   defaultCountry,
@@ -74,7 +75,7 @@ export const PhoneInputField = <
 
   const internalError = getError(
     {
-      label: errorLabel ?? label ?? ariaLabel ?? name,
+      label: errorLabel ?? label ?? accessibleLabel ?? ariaLabel ?? name,
       value: field.value,
     },
     fieldError,
@@ -82,6 +83,8 @@ export const PhoneInputField = <
   return (
     <PhoneInput
       {...props}
+      accessibleLabel={accessibleLabel}
+      aria-label={ariaLabel}
       className={className}
       data-testid={dataTestId}
       defaultCountry={defaultCountry}
