@@ -12,13 +12,15 @@ export const ShowHidePassword = ({
   'data-testid': dataTestId,
   setIsPasswordVisible,
   isPasswordVisible,
-}: Pick<TextInputProps, 'size' | 'disabled' | 'data-testid'> & {
+  label,
+}: Pick<TextInputProps, 'size' | 'disabled' | 'data-testid' | 'label'> & {
   setIsPasswordVisible: Dispatch<SetStateAction<boolean>>
   isPasswordVisible: boolean
 }) => (
   <Stack alignItems="center" className={textInputStyle.ctaSuffix} direction="row">
     <Button
-      accessibleLabel={isPasswordVisible ? 'hide' : 'show'}
+      accessibleLabel={isPasswordVisible ? `Hide ${label}` : `Show ${label}`}
+      aria-pressed={isPasswordVisible}
       data-testid={dataTestId ? `${dataTestId}-visibility-button` : undefined}
       disabled={disabled}
       onClick={() => {

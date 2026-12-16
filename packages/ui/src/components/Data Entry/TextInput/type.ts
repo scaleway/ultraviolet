@@ -22,6 +22,14 @@ export type TextInputProps = {
   value?: string
   defaultValue?: string
   onChangeValue?: (value: string) => void
+  /**
+   * @deprecated use `accessibleLabel` instead.
+   */
+  'aria-label'?: string
+  /**
+   * Accessible label rendered in a visually hidden element when no visible `label` is provided.
+   */
+  accessibleLabel?: string
 } & Pick<
   InputHTMLAttributes<HTMLInputElement>,
   | 'onFocus'
@@ -29,7 +37,6 @@ export type TextInputProps = {
   | 'name'
   | 'id'
   | 'placeholder'
-  | 'aria-label'
   | 'aria-labelledby'
   | 'disabled'
   | 'readOnly'
