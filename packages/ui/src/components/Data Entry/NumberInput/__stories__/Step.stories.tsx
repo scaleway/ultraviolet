@@ -3,7 +3,6 @@ import { Template } from './Template.stories'
 export const Step = Template.bind({})
 
 Step.args = {
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},

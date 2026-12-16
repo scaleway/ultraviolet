@@ -41,9 +41,9 @@ export const NumberInput = forwardRef(
       id,
       label,
       labelDescription,
-      max = Number.MAX_SAFE_INTEGER,
-      min = 0,
       name,
+      min,
+      max,
       onBlur,
       onChange,
       onFocus,
@@ -165,6 +165,9 @@ export const NumberInput = forwardRef(
                   aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
                   aria-invalid={error ? true : undefined}
                   aria-label={ariaLabel}
+                  // Force screen readers to say raw value instead of percentage
+                  // oxlint-disable-next-line jsx-a11y/role-supports-aria-props
+                  aria-valuetext={isNullOrUndefined(value) || Number.isNaN(value) ? undefined : String(value)}
                   autoFocus={autoFocus}
                   className={numberInputStyle.numberinput({
                     controls,
@@ -181,10 +184,10 @@ export const NumberInput = forwardRef(
                   onBlur={event => {
                     const { valueAsNumber } = event.target
                     if (valueAsNumber && localRef.current) {
-                      if (!isNullOrUndefined(max) && valueAsNumber > max) {
+                      if (max && !isNullOrUndefined(max) && valueAsNumber > max) {
                         localRef.current.valueAsNumber = max
                       }
-                      if (!isNullOrUndefined(min) && valueAsNumber < min) {
+                      if (min && !isNullOrUndefined(min) && valueAsNumber < min) {
                         localRef.current.valueAsNumber = min
                       }
                       localRef.current.dispatchEvent(new Event('input', { bubbles: true, cancelable: false }))

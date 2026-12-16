@@ -3,7 +3,6 @@ import { Template } from './Template.stories'
 export const Success = Template.bind({})
 
 Success.args = {
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},

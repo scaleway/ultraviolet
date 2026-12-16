@@ -12,7 +12,6 @@ export const Sizes: StoryFn = (args: ComponentProps<typeof NumberInput>) => (
 )
 
 Sizes.args = {
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},
