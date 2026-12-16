@@ -135,7 +135,8 @@ const bannerStack = recipe({
 const badge = style({
   left: theme.space[5],
   position: 'absolute',
-  transform: 'translateY(-160%)',
+  top: 0,
+  transform: 'translateY(-50%)',
 })
 
 const noPaddingCell = style({
