@@ -17,6 +17,7 @@ export const useRegisterField = <
   name,
   label,
   'aria-label': ariaLabel,
+  accessibleLabel,
   required,
   minLength,
   maxLength,
@@ -35,14 +36,14 @@ export const useRegisterField = <
 
   const errorMeta = useMemo(
     () => ({
-      label: errorLabel ?? label ?? ariaLabel ?? name,
+      label: errorLabel ?? label ?? accessibleLabel ?? ariaLabel ?? name,
       minLength,
       maxLength,
       min,
       max,
       regex,
     }),
-    [errorLabel, label, ariaLabel, name, maxLength, minLength, min, max, regex],
+    [errorLabel, label, accessibleLabel, ariaLabel, name, maxLength, minLength, min, max, regex],
   )
 
   useEffect(() => {

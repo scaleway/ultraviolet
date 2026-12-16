@@ -43,7 +43,7 @@ describe('textInputField', () => {
       defaultValues: { test: 'hello' },
     })
 
-    await userEvent.click(screen.getByRole('button', { name: 'clear value' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clear Test' }))
 
     await waitFor(() => {
       expect(resultForm.current.getValues('test')).toBe('')

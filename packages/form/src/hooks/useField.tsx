@@ -8,7 +8,7 @@ import { useRegisterField } from './useRegisterField'
 export type UseFieldProps<
   TFieldValues extends FieldValues,
   TFieldName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> = BaseFieldProps<TFieldValues, TFieldName> & MetaField
+> = BaseFieldProps<TFieldValues, TFieldName> & MetaField & { accessibleLabel?: string }
 
 export type FieldProps<
   TFieldValues extends FieldValues,

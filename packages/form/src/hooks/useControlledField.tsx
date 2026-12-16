@@ -13,6 +13,7 @@ export const useControlledField = <
   name,
   label,
   'aria-label': ariaLabel,
+  accessibleLabel,
   required,
   minLength,
   maxLength,
@@ -64,7 +65,7 @@ export const useControlledField = <
     ref: field.ref,
     error: getError(
       {
-        label: errorLabel ?? label ?? ariaLabel ?? name,
+        label: errorLabel ?? label ?? accessibleLabel ?? ariaLabel ?? name,
         minLength,
         maxLength,
         min,
