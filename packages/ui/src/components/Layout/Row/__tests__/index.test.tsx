@@ -49,10 +49,9 @@ describe('row', () => {
           medium: 'center',
           small: 'flex-start',
         }}
-        padding={{ large: 2, medium: 1, small: 0 }}
+        padding={{ large: 2, small: 0 }}
         templateColumns={{
           large: '2fr 1fr',
-          medium: '1fr 1fr',
           small: '1fr 2fr',
         }}
       >

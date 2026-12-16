@@ -14,6 +14,7 @@ export type PolymorphicComponentProps<E extends ElementType, P> = P &
   Omit<ComponentPropsWithoutRef<E>, PropsToOmit<E, P>>
 
 export type Breakpoint = keyof UltravioletUITheme['breakpoints']
+export type Space = keyof UltravioletUITheme['space']
 
 export type ResponsiveProp<T> = T | Partial<Record<Breakpoint, T>>
 
@@ -24,7 +25,7 @@ export type AlignItemsType = (typeof alignItemsValues)[number]
 
 export type JustifyContentType = (typeof justifyContentValues)[number]
 
-export type CommonPropsLayout = {
+export type CommonLayoutProps = {
   gap?: ResponsiveProp<keyof UltravioletUITheme['space'] | ToNumber<keyof UltravioletUITheme['space']>>
   alignItems?: ResponsiveProp<AlignItemsType>
   justifyContent?: ResponsiveProp<JustifyContentType>

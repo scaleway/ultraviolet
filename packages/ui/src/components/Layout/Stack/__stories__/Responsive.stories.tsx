@@ -6,6 +6,7 @@ export const Responsive: StoryFn = props => (
   <Stack
     {...props}
     direction={{ small: 'row', xsmall: 'row', xxsmall: 'column' }}
+    padding={{ xxsmall: '16px', xsmall: '0', small: '8px' }}
     gap={{ small: 3, xsmall: 2, xxsmall: 1 }}
   >
     <div className={child} data-width-full>

@@ -4,15 +4,15 @@ import { consoleLightTheme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import type { ReactNode } from 'react'
-import { mapRepsonsiveGap } from '../Stack/helpers'
-import type { CommonPropsLayout, ResponsiveProp } from '../Stack/types'
+import { mapResponsiveBreakpointKeys, mapResponsiveGap } from '../Stack/helpers'
+import type { CommonLayoutProps, ResponsiveProp } from '../Stack/types'
 import { rowStyle, sprinkles } from './styles.css'
 import { maxWidthVar, minWidthVar, paddings, templateColumn, widthVar } from './variables.css'
 
 type RowProps = {
   children: ReactNode
   templateColumns: ResponsiveProp<string>
-} & CommonPropsLayout
+} & CommonLayoutProps
 
 /**
  * Row component is a wrapper for grid layout.
@@ -39,8 +39,10 @@ export const Row = ({
       sprinkles({
         alignItems: typeof alignItems === 'object' ? alignItems : { xxsmall: alignItems },
         gap:
-          typeof gap === 'object' ? mapRepsonsiveGap(gap) : { xxsmall: gap ? consoleLightTheme.space[gap] : undefined },
+          typeof gap === 'object' ? mapResponsiveGap(gap) : { xxsmall: gap ? consoleLightTheme.space[gap] : undefined },
+        gridTemplateColumns: mapResponsiveBreakpointKeys(templateColumns),
         justifyContent: typeof justifyContent === 'object' ? justifyContent : { xxsmall: justifyContent },
+        padding: mapResponsiveBreakpointKeys(padding),
       }),
     )}
     data-testid={dataTestId}

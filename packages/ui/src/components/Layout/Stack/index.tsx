@@ -5,8 +5,8 @@ import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { forwardRef, useMemo } from 'react'
 import type { CSSProperties, ElementType, PropsWithChildren, ReactElement } from 'react'
-import { mapRepsonsiveGap } from './helpers'
-import type { CommonPropsLayout, PolymorphicComponentProps, ResponsiveProp } from './types'
+import { mapResponsiveBreakpointKeys, mapResponsiveGap } from './helpers'
+import type { CommonLayoutProps, PolymorphicComponentProps, ResponsiveProp } from './types'
 import { sprinkles, stackStyle } from './styles.css'
 import { flexVar, maxWidthVar, minWidthVar, paddings, widthVar } from './variables.css'
 
@@ -14,7 +14,7 @@ type OwnStackProps = {
   direction?: ResponsiveProp<'row' | 'column' | 'row-reverse' | 'column-reverse'>
   wrap?: ResponsiveProp<boolean | CSSProperties['flexWrap']>
   flex?: CSSProperties['flex']
-} & CommonPropsLayout
+} & CommonLayoutProps
 
 export type StackProps<T extends ElementType = 'div'> = PolymorphicComponentProps<T, OwnStackProps>
 
@@ -72,8 +72,9 @@ const IStack = forwardRef<any, PropsWithChildren<StackProps>>(
       flexDirection: typeof direction === 'object' ? direction : { xxsmall: direction },
       flexWrap: typeof wrapValue === 'object' ? wrapValue : { xxsmall: wrapValue },
       gap:
-        typeof gap === 'object' ? mapRepsonsiveGap(gap) : { xxsmall: gap ? consoleLightTheme.space[gap] : undefined },
+        typeof gap === 'object' ? mapResponsiveGap(gap) : { xxsmall: gap ? consoleLightTheme.space[gap] : undefined },
       justifyContent: typeof justifyContent === 'object' ? justifyContent : { xxsmall: justifyContent },
+      padding: mapResponsiveBreakpointKeys(padding),
     })
 
     return (
