@@ -42,7 +42,7 @@ export const NumberInput = forwardRef(
       label,
       labelDescription,
       name,
-      min,
+      min = 0,
       max,
       onBlur,
       onChange,
@@ -184,10 +184,10 @@ export const NumberInput = forwardRef(
                   onBlur={event => {
                     const { valueAsNumber } = event.target
                     if (valueAsNumber && localRef.current) {
-                      if (max && !isNullOrUndefined(max) && valueAsNumber > max) {
+                      if (!isNullOrUndefined(max) && valueAsNumber > max) {
                         localRef.current.valueAsNumber = max
                       }
-                      if (min && !isNullOrUndefined(min) && valueAsNumber < min) {
+                      if (!isNullOrUndefined(min) && valueAsNumber < min) {
                         localRef.current.valueAsNumber = min
                       }
                       localRef.current.dispatchEvent(new Event('input', { bubbles: true, cancelable: false }))
