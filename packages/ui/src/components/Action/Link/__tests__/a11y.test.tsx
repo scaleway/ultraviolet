@@ -72,7 +72,7 @@ describe('link - A11y', { tags: ['a11y'] }, () => {
           Scaleway
         </Link>,
       )
-      expect(screen.getByRole('link')).toHaveAccessibleName('Scaleway Opens in a new tab')
+      expect(screen.getByRole('link')).toHaveAccessibleName('Scaleway (Opens in a new tab)')
     })
   })
 
