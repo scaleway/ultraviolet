@@ -27,15 +27,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python environment
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.15.3'
-
-      - name: Install aws CLI
-        run: |
-          pip3 install awscli_plugin_endpoint && pip3 show awscli_plugin_endpoint
-
       - name: AWS CLI configuration
         run: |
           mkdir ~/.aws
@@ -50,8 +41,9 @@ jobs:
           for pattern in $INCLUDE; do
             args+=(--include "$pattern")
           done
-          aws s3 sync "$SOURCE" "s3://${BUCKET_NAME}/${DESTINATION}" "${args[@]}" --acl public-read --cache-control max-age=2592000,public
-          aws s3api put-bucket-cors --bucket "${BUCKET_NAME}" --cors-configuration file://.aws/cors.json
+          endpoint="https://s3.${BUCKET_REGION}.scw.cloud"
+          aws s3 sync "$SOURCE" "s3://${BUCKET_NAME}/${DESTINATION}" "${args[@]}" --endpoint-url "$endpoint" --acl public-read --cache-control max-age=2592000,public
+          aws s3api put-bucket-cors --bucket "${BUCKET_NAME}" --cors-configuration file://.aws/cors.json --endpoint-url "$endpoint"
         env:
           SOURCE: ${{ inputs.source }}
           DESTINATION: ${{ inputs.destination }}
