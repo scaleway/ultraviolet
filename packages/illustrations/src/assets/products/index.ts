@@ -5,6 +5,7 @@
 
 import * as accountExperience from './accountExperience'
 import * as annotations from './annotations'
+import * as antiDdos from './antiDdos'
 import * as apiGateway from './apiGateway'
 import * as appleSilicon from './appleSilicon'
 import * as artifactRegistry from './artifactRegistry'
@@ -76,6 +77,7 @@ import * as webPlatform from './webPlatform'
 export {
   accountExperience,
   annotations,
+  antiDdos,
   apiGateway,
   appleSilicon,
   artifactRegistry,
