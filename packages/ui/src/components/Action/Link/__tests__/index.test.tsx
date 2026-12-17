@@ -3,8 +3,8 @@ import { userEvent } from '@testing-library/user-event'
 import { forwardRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Link } from '..'
-import { renderWithTheme, shouldMatchSnapshot } from '../../../../__tests__/helpers'
-import { PROMINENCES } from '../constants'
+import { renderWithTheme } from '../../../../__tests__/helpers'
+import { PROMINENCES, SENTIMENTS } from '../constants'
 
 // Mock component simulating Next.js Link
 const MockNextLink = forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>(
@@ -17,44 +17,58 @@ const MockNextLink = forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HT
 MockNextLink.displayName = 'MockNextLink'
 
 describe('link', () => {
-  it('render correctly with no sentiment', () => shouldMatchSnapshot(<Link href="/">Hello</Link>))
+  it('render correctly with no sentiment', () => {
+    const { asFragment } = renderWithTheme(<Link href="/">Hello</Link>)
+
+    expect(asFragment()).toMatchSnapshot()
+  })
 
   describe('sentiment', () => {
-    it.each(['primary', 'info'].map(sentiment => [`render ${sentiment}`, sentiment]))('%s', (_, sentiment) =>
-      shouldMatchSnapshot(
-        <Link href="/" sentiment={sentiment as 'primary' | 'info'}>
+    it.each(SENTIMENTS.map(sentiment => [`render ${sentiment}`, sentiment]))('%s', (_, sentiment) => {
+      const { asFragment } = renderWithTheme(
+        <Link href="/" sentiment={sentiment}>
           Hello
         </Link>,
-      ),
-    )
+      )
+
+      expect(asFragment()).toMatchSnapshot()
+    })
   })
 
   describe('prominence', () => {
-    it.each(PROMINENCES.map(prominence => [`render prominence ${prominence}`, prominence]))('%s', (_, prominence) =>
-      shouldMatchSnapshot(
+    it.each(PROMINENCES.map(prominence => [`render prominence ${prominence}`, prominence]))('%s', (_, prominence) => {
+      const { asFragment } = renderWithTheme(
         <Link href="/" prominence={prominence}>
           Hello
         </Link>,
-      ),
-    )
+      )
+
+      expect(asFragment()).toMatchSnapshot()
+    })
   })
 
-  it('render correctly with target blank', () =>
-    shouldMatchSnapshot(
+  it('render correctly with target blank', () => {
+    const { asFragment } = renderWithTheme(
       <Link href="/" target="_blank">
         Hello
       </Link>,
-    ))
+    )
 
-  it('render correctly prop primary', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('render correctly prop primary', () => {
+    const { asFragment } = renderWithTheme(
       <Link href="/" sentiment="primary">
         Hello
       </Link>,
-    ))
+    )
 
-  it('render correctly with href props', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('render correctly with href props', () => {
+    const { asFragment } = renderWithTheme(
       <>
         <Link href="/" iconPosition="left">
           Hello
@@ -69,18 +83,24 @@ describe('link', () => {
           Hello
         </Link>
       </>,
-    ))
+    )
 
-  it('render correctly with bad sentiment', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('render correctly with bad sentiment', () => {
+    const { asFragment } = renderWithTheme(
       // @ts-expect-error Use a wrong sentiment
       <Link href="/" sentiment="wrong">
         Hello
       </Link>,
-    ))
+    )
 
-  it('render correctly with sizes', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('render correctly with sizes', () => {
+    const { asFragment } = renderWithTheme(
       <>
         <Link href="/" size="large">
           Hello
@@ -94,28 +114,37 @@ describe('link', () => {
           Hello
         </Link>
       </>,
-    ))
+    )
 
-  it('render correctly with oneLine', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('render correctly with oneLine', () => {
+    const { asFragment } = renderWithTheme(
       <div style={{ marginBottom: 16, marginTop: 8, width: 200 }}>
         <Link href="/" oneLine>
           Hello this is a very long text that should be truncated
         </Link>
       </div>,
-    ))
+    )
+
+    expect(asFragment()).toMatchSnapshot()
+  })
 
   describe('render prop', () => {
     describe('element form', () => {
-      it('render correctly with render prop', () =>
-        shouldMatchSnapshot(
+      it('render correctly with render prop', () => {
+        const { asFragment } = renderWithTheme(
           <Link render={<MockNextLink href="/about" />} sentiment="primary">
             About
           </Link>,
-        ))
+        )
 
-      it('render correctly with render prop and different sentiments', () =>
-        shouldMatchSnapshot(
+        expect(asFragment()).toMatchSnapshot()
+      })
+
+      it('render correctly with render prop and different sentiments', () => {
+        const { asFragment } = renderWithTheme(
           <>
             <Link render={<MockNextLink href="/about" />} sentiment="primary">
               Primary
@@ -124,10 +153,13 @@ describe('link', () => {
               Info
             </Link>
           </>,
-        ))
+        )
 
-      it('render correctly with render prop and sizes', () =>
-        shouldMatchSnapshot(
+        expect(asFragment()).toMatchSnapshot()
+      })
+
+      it('render correctly with render prop and sizes', () => {
+        const { asFragment } = renderWithTheme(
           <>
             <Link render={<MockNextLink href="/about" />} size="large">
               Large
@@ -139,7 +171,10 @@ describe('link', () => {
               XSmall
             </Link>
           </>,
-        ))
+        )
+
+        expect(asFragment()).toMatchSnapshot()
+      })
 
       it('merges className correctly with render prop', () => {
         renderWithTheme(
@@ -185,12 +220,15 @@ describe('link', () => {
     })
 
     describe('function form', () => {
-      it('render correctly with render function', () =>
-        shouldMatchSnapshot(
+      it('render correctly with render function', () => {
+        const { asFragment } = renderWithTheme(
           <Link render={props => <MockNextLink {...props} href="/about" />} sentiment="primary">
             About
           </Link>,
-        ))
+        )
+
+        expect(asFragment()).toMatchSnapshot()
+      })
 
       it('passes props to render function', () => {
         renderWithTheme(

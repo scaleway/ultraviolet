@@ -17,6 +17,10 @@ Size.parameters = {
   },
 }
 
+Size.args = {
+  href: '#',
+}
+
 Size.decorators = [
   Story => (
     <Stack direction="row" alignItems="end" gap={2}>
