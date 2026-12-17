@@ -175,7 +175,7 @@ describe('keyValueField', () => {
       },
     )
 
-    const addButton = screen.getByRole('button', { name: /add/i })
+    const addButton = screen.getByRole('button', { name: /add/iv })
     await userEvent.click(addButton)
 
     const keyInput = screen.getByRole('textbox', { name: 'key' })
