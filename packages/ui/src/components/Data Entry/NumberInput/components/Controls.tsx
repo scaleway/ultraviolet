@@ -1,53 +1,46 @@
 import { MinusIcon } from '@ultraviolet/icons/MinusIcon'
 import { PlusIcon } from '@ultraviolet/icons/PlusIcon'
-import { useCallback } from 'react'
+import { isNullOrUndefined } from '@ultraviolet/utils'
+import { useCallback, useMemo } from 'react'
 import { Button } from '../../../Action/Button'
 import { Stack } from '../../../Layout/Stack'
 import type { ControlsProps } from '../types'
 import { numberInputStyle } from '../styles.css'
 
-export const Controls = ({ controls, direction, size, localRef, max, min, isDisabledOrReadOnly }: ControlsProps) => {
+export const Controls = ({
+  controls,
+  direction,
+  size,
+  localRef,
+  inputId,
+  max,
+  min,
+  isDisabledOrReadOnly,
+  value,
+  label,
+}: ControlsProps) => {
   const isUp = direction === 'up'
-  const isPlusDisabled = useCallback(() => {
-    if (!localRef?.current?.value || localRef?.current?.value === '') {
+
+  const isDisabled = useMemo(() => {
+    if (isNullOrUndefined(value) || Number.isNaN(value)) {
       return false
     }
 
-    const numericValue = Number(localRef?.current?.value)
-    if (Number.isNaN(numericValue)) {
-      return false
-    }
+    const bound = isUp ? max : min
+    const boundValue = typeof bound === 'number' ? bound : Number(bound)
 
-    const maxValue = typeof max === 'number' ? max : Number(max)
-
-    return numericValue >= maxValue
-  }, [localRef?.current?.value, max])
-
-  const isMinusDisabled = useCallback(() => {
-    if (!localRef?.current?.value || localRef?.current?.value === '') {
-      return false
-    }
-
-    const numericValue = Number(localRef?.current?.value)
-    if (Number.isNaN(numericValue)) {
-      return false
-    }
-
-    const minValue = typeof min === 'number' ? min : Number(min)
-
-    return Number.isNaN(numericValue) || numericValue <= minValue
-  }, [localRef?.current?.value, min])
+    return isUp ? value >= boundValue : value <= boundValue
+  }, [isUp, value, max, min])
 
   const onClickSideButton = useCallback(() => {
     if (direction === 'up') {
       localRef.current?.stepUp()
-    } else if (direction === 'down') {
+    } else {
       localRef.current?.stepDown()
     }
     localRef.current?.dispatchEvent(new Event('input', { bubbles: true, cancelable: false }))
+    localRef.current?.focus()
   }, [localRef, direction])
-
-  const isDisabled = isUp ? isPlusDisabled() : isMinusDisabled()
 
   return controls ? (
     <Stack
@@ -57,7 +50,8 @@ export const Controls = ({ controls, direction, size, localRef, max, min, isDisa
       justifyContent="center"
     >
       <Button
-        accessibleLabel={isUp ? 'plus' : 'minus'}
+        accessibleLabel={isUp ? `Increase ${label}` : `Decrease ${label}`}
+        aria-controls={inputId}
         disabled={isDisabledOrReadOnly || isDisabled}
         onClick={onClickSideButton}
         sentiment="neutral"

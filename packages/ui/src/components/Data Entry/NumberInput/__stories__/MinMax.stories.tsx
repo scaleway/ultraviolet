@@ -16,7 +16,6 @@ const max = 100
 
 MinMax.args = {
   helper: `You should enter a number between ${min} and ${max}`,
-  id: 'number-input',
   label: 'Number Input',
   max,
   min,

@@ -13,7 +13,7 @@ A form control for entering numeric values with optional increment/decrement but
 1. ✅ **Perceivable**: labels and error/helper text properly associated with input
 2. ✅ **Operable**: native arrow key support from type="number"
 3. ✅ **Understandable**: labels, error/success states, and helper text provide clear instructions
-4. ⚠️ **Robust**: missing aria-invalid for error state; icons should follow RFC #6585 (aria-hidden with accessible name on parent)
+4. ✅ **Robust**: invalid state and control relationships are exposed through ARIA
 
 ## ARIA Pattern
 
@@ -23,12 +23,12 @@ A form control for entering numeric values with optional increment/decrement but
 
 Enforced by the component:
 
-- ⚠️ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html): Icons in controls have aria-label on buttons, but per RFC #6585 should be aria-hidden="true" with label on parent via `VisuallyHidden`
+- ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html): Decorative control and status icons are hidden from assistive technology; control buttons use `VisuallyHidden` accessible names
 - ✅ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html): Label associated via htmlFor/id; error/helper linked via aria-describedby
 - ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html): Native type="number" provides arrow key increment/decrement so the associated buttons don't need to be focusable.
 - ✅ [WCAG 3.3.1 - Error Identification (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html): Error state communicated via error prop and linked description
 - ✅ [WCAG 3.3.2 - Labels or Instructions (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html): Labels provided via label prop with optional helper text
-- ⚠️ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html): Native input provides role/value but missing aria-invalid for error state; icons should follow RFC #6585; buttons should have aria-controls pointing to input
+- ✅ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html): Native input exposes role/value, error state via `aria-invalid`, and control relationships via `aria-controls`
 
 To apply when using the component:
 
@@ -38,18 +38,23 @@ To apply when using the component:
 
 ## Accessibility issues
 
-**High:**
+<details>
+  <summary>Past accessibility issues</summary>
 
-- When increment/decrement buttons are clicked, focus remains on the button rather than returning to the input, which can be disorienting for keyboard users.
-- When the `error` prop is set, the input should have `aria-invalid="true"` to inform assistive technologies of the invalid state. Currently the error is only communicated visually and via `aria-describedby`, but not programmatically as invalid.
-- Icons in Controls should be aria-hidden. The accessible name should be provided on the interactive parent (Button).
-- The increment/decrement buttons should have `aria-controls` pointing to the input's ID to explicitly indicate which element they control, following ARIA best practices for spinbutton patterns.
+- ✅ Control clicks could leave focus on the increment/decrement button:
+  - The control action now returns focus to the native number input after stepping.
+- ✅ Error state could lack a programmatic invalid value:
+  - The input now exposes `aria-invalid="true"` whenever the `error` prop is set.
+- ✅ Control icons may not follow the decorative-icon pattern:
+  - Plus/minus SVG icons are hidden from assistive technology and their buttons retain `VisuallyHidden` accessible names.
+- ✅ Increment/decrement buttons did not identify their controlled input:
+  - Both controls now expose `aria-controls` pointing to the input ID.
+- ✅ Boolean error/success states relied on color alone:
+  - Alert and check-circle icons now provide non-color visual indicators for boolean states.
 
-**Medium:**
-
-- Error/success states rely on color alone - When `error` or `success` is set to `true` without a descriptive string, the state is communicated through color only. Color should not be the only visual means of conveying information. Adding icons (e.g., error icon, checkmark) would provide a non-color visual indicator. **Note:** When `error="message"` or `success="message"` includes text, the text description satisfies this requirement.
+</details>
 
 ## Dependencies
 
-- The `VisuallyHidden` component or global `sr-only` CSS class must be available for hidden labels on increment/decrement buttons
+- The `VisuallyHidden` component for hidden labels (on increment/decrement buttons for instance)
 - Tooltip

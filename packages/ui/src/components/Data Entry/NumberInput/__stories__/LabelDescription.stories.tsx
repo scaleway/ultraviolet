@@ -23,7 +23,6 @@ export const LabelDescription: StoryFn = (args: ComponentProps<typeof NumberInpu
 )
 
 LabelDescription.args = {
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},

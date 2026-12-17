@@ -5,7 +5,6 @@ export const Controls = Template.bind({})
 Controls.args = {
   controls: false,
   disabled: false,
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},

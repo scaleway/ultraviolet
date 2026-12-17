@@ -4,7 +4,7 @@ import type { SIZES } from './constant'
 
 type Sizes = keyof typeof SIZES
 
-export type NumberInputProps = BaseFormComponentProps<HTMLInputElement> & {
+export type NumberInputProps = Omit<BaseFormComponentProps, 'aria-label'> & {
   size?: Sizes
   /**
    * Text displayed into component at the right of number value.
@@ -25,6 +25,11 @@ export type NumberInputProps = BaseFormComponentProps<HTMLInputElement> & {
   onChange?: (newValue: number | null) => void
   min?: number
   max?: number
+  accessibleLabel?: string
+  /**
+   * @deprecated use prop `accessibleLabel` instead
+   */
+  'aria-label'?: string
 } & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'step' | 'readOnly'>
 
 export type ControlsProps = {
@@ -32,10 +37,13 @@ export type ControlsProps = {
   direction: 'up' | 'down'
   size: keyof typeof SIZES
   localRef: RefObject<HTMLInputElement | null>
+  inputId: string
   max?: NumberInputProps['max']
   min?: NumberInputProps['min']
   isDisabledOrReadOnly?: boolean
   onChange?: NumberInputProps['onChange']
+  value?: NumberInputProps['value']
+  label: string
 }
 
 export type UnitProps = {

@@ -4,7 +4,6 @@ export const Disabled = Template.bind({})
 
 Disabled.args = {
   disabled: true,
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},
