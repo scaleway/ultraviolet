@@ -7,9 +7,9 @@ export default {
   parameters: {
     a11yStatus: {
       perceivable: true,
-      operable: false,
+      operable: true,
       understandable: true,
-      robust: false,
+      robust: true,
     },
   },
 } as Meta
@@ -21,4 +21,5 @@ export { Target } from './Target.stories'
 export { Size } from './Size.stories'
 export { OneLine } from './OneLine.stories'
 export { Prominence } from './Prominence.stories'
+export { AccessibleLabel } from './AccessibleLabel.stories'
 export { Render } from './Render.stories'

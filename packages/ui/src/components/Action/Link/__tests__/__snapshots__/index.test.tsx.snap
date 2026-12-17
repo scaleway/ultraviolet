@@ -139,6 +139,11 @@ exports[`link > render correctly with href props 1`] = `
           d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25z"
         />
       </svg>
+      <span
+        class="styles__ahdbou0"
+      >
+        (Opens in a new tab)
+      </span>
     </a>
     <a
       class="styles__1pc546m3 styles_prominence_default__1pc546ma styles_oneLine_false__1pc546mf styles_size_large__1pc546mi styles_large__1pc546m2 styles_sentiment_info__1pc546m9 styles_undefined_compound_3__1pc546mm styles__1pc546m11"
@@ -161,6 +166,11 @@ exports[`link > render correctly with href props 1`] = `
           d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25z"
         />
       </svg>
+      <span
+        class="styles__ahdbou0"
+      >
+        (Opens in a new tab)
+      </span>
     </a>
   </div>
 </DocumentFragment>
@@ -255,6 +265,11 @@ exports[`link > render correctly with target blank 1`] = `
           d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25z"
         />
       </svg>
+      <span
+        class="styles__ahdbou0"
+      >
+        (Opens in a new tab)
+      </span>
     </a>
   </div>
 </DocumentFragment>
@@ -338,6 +353,21 @@ exports[`link > render prop > function form > render correctly with render funct
 </DocumentFragment>
 `;
 
+exports[`link > sentiment > render danger 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <a
+      class="styles__1pc546m3 styles_prominence_default__1pc546ma styles_oneLine_false__1pc546mf styles_size_large__1pc546mi styles_large__1pc546m2 styles_sentiment_danger__1pc546m7 styles_undefined_compound_12__1pc546mv styles__1pc546m11"
+      href="/"
+    >
+      Hello
+    </a>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`link > sentiment > render info 1`] = `
 <DocumentFragment>
   <div
@@ -353,6 +383,21 @@ exports[`link > sentiment > render info 1`] = `
 </DocumentFragment>
 `;
 
+exports[`link > sentiment > render neutral 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <a
+      class="styles__1pc546m3 styles_prominence_default__1pc546ma styles_oneLine_false__1pc546mf styles_size_large__1pc546mi styles_large__1pc546m2 styles_sentiment_neutral__1pc546m8 styles_undefined_compound_15__1pc546my styles__1pc546m11"
+      href="/"
+    >
+      Hello
+    </a>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`link > sentiment > render primary 1`] = `
 <DocumentFragment>
   <div
@@ -360,6 +405,36 @@ exports[`link > sentiment > render primary 1`] = `
   >
     <a
       class="styles__1pc546m3 styles_prominence_default__1pc546ma styles_oneLine_false__1pc546mf styles_size_large__1pc546mi styles_large__1pc546m2 styles_sentiment_primary__1pc546m4 styles_undefined_compound_0__1pc546mj styles__1pc546m11"
+      href="/"
+    >
+      Hello
+    </a>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`link > sentiment > render success 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <a
+      class="styles__1pc546m3 styles_prominence_default__1pc546ma styles_oneLine_false__1pc546mf styles_size_large__1pc546mi styles_large__1pc546m2 styles_sentiment_success__1pc546m5 styles_undefined_compound_6__1pc546mp styles__1pc546m11"
+      href="/"
+    >
+      Hello
+    </a>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`link > sentiment > render warning 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <a
+      class="styles__1pc546m3 styles_prominence_default__1pc546ma styles_oneLine_false__1pc546mf styles_size_large__1pc546mi styles_large__1pc546m2 styles_sentiment_warning__1pc546m6 styles_undefined_compound_9__1pc546ms styles__1pc546m11"
       href="/"
     >
       Hello

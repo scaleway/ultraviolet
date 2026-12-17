@@ -132,5 +132,19 @@ describe('tooltip - A11y', { tags: ['a11y'] }, () => {
 
       expect(children).toHaveAccessibleDescription('description')
     })
+
+    it('should not link the tooltip to the trigger when relation is none', async () => {
+      renderWithTheme(
+        <Tooltip delay={{ open: 0 }} relation="none" text="The full text">
+          <button type="button">The full text</button>
+        </Tooltip>,
+      )
+
+      const trigger = screen.getByRole('button', { name: 'The full text' })
+      expect(trigger).not.toHaveAccessibleDescription()
+
+      await userEvent.hover(trigger)
+      expect(trigger).not.toHaveAccessibleDescription()
+    })
   })
 })

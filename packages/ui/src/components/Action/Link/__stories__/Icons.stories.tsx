@@ -28,6 +28,10 @@ export const Icons = (props: ComponentProps<typeof Link>) => (
   </Stack>
 )
 
+Icons.args = {
+  href: '#',
+}
+
 Icons.parameters = {
   docs: {
     description: { story: 'Add an arrow icon on the left or right with the `iconPosition` property.' },
