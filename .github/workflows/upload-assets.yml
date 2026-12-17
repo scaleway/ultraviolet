@@ -1,0 +1,60 @@
+name: Upload Assets
+
+on:
+  workflow_call:
+    inputs:
+      source:
+        description: Local directory to upload
+        required: true
+        type: string
+      destination:
+        description: Bucket prefix to upload to (with trailing slash)
+        required: true
+        type: string
+      include:
+        description: Space-separated glob patterns of files to upload
+        required: false
+        default: '*'
+        type: string
+
+env:
+  BUCKET_NAME: scaleway-assets
+  BUCKET_REGION: fr-par
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python environment
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.3'
+
+      - name: Install aws CLI
+        run: |
+          pip3 install awscli_plugin_endpoint && pip3 show awscli_plugin_endpoint
+
+      - name: AWS CLI configuration
+        run: |
+          mkdir ~/.aws
+          cp ./.aws/* ~/.aws/
+          sed -i -e 's/${BUCKET_REGION}/${{ env.BUCKET_REGION }}/g' ~/.aws/config
+
+      - name: Synchronize assets on bucket
+        run: |
+          # patterns are aws filters, keep them literal
+          set -f
+          args=(--exclude "*")
+          for pattern in $INCLUDE; do
+            args+=(--include "$pattern")
+          done
+          aws s3 sync "$SOURCE" "s3://${BUCKET_NAME}/${DESTINATION}" "${args[@]}" --acl public-read --cache-control max-age=2592000,public
+          aws s3api put-bucket-cors --bucket "${BUCKET_NAME}" --cors-configuration file://.aws/cors.json
+        env:
+          SOURCE: ${{ inputs.source }}
+          DESTINATION: ${{ inputs.destination }}
+          INCLUDE: ${{ inputs.include }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_KEY }}

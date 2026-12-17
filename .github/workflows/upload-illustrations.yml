@@ -1,0 +1,21 @@
+name: Upload Illustrations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - packages/illustrations/src/assets/**
+
+permissions:
+  contents: read
+
+jobs:
+  ## Synchronize assets on bucket
+  upload-illustrations:
+    uses: ./.github/workflows/upload-assets.yml
+    with:
+      source: packages/illustrations/src/assets
+      destination: illustrations/
+      include: '*.webp *.svg'
+    secrets: inherit

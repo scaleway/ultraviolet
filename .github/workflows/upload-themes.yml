@@ -1,0 +1,20 @@
+name: Upload Themes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - packages/themes/public/style/**
+
+permissions:
+  contents: read
+
+jobs:
+  ## Synchronize assets on bucket
+  upload-themes:
+    uses: ./.github/workflows/upload-assets.yml
+    with:
+      source: packages/themes/public/style
+      destination: themes/
+    secrets: inherit
