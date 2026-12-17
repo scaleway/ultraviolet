@@ -1,55 +1,20 @@
 'use client'
 
 import { consoleLightTheme } from '@ultraviolet/themes'
-import type { UltravioletUITheme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { forwardRef, useMemo } from 'react'
 import type { CSSProperties, ElementType, PropsWithChildren, ReactElement } from 'react'
-import type { PolymorphicComponentProps } from './types'
+import { mapResponsiveBreakpointKeys, mapResponsiveGap } from './helpers'
+import type { CommonLayoutProps, PolymorphicComponentProps, ResponsiveProp } from './types'
 import { sprinkles, stackStyle } from './styles.css'
-import type { AlignItemsType, JustifyContentType } from './styles.css'
-import { flexVar, maxWidthVar, minWidthVar, widthVar } from './variables.css'
-
-type ResponsiveProp<T> = T | Partial<Record<keyof UltravioletUITheme['breakpoints'], T>>
-
-// convert union type string into same union type in number
-type ToNumber<T extends string> = T extends `${infer N extends number}` ? N : never
-
-// It will give a rem value for each breakpoint key
-// Ex: gap={{ small: 2, xsmall: 1 }} => { small: '0.5rem', xsmall: '0.25rem' }
-const mapRepsonsiveGap = (
-  object?: Partial<
-    Record<
-      keyof typeof consoleLightTheme.breakpoints,
-      keyof typeof consoleLightTheme.space | ToNumber<keyof typeof consoleLightTheme.space>
-    >
-  >,
-) =>
-  object
-    ? Object.keys(object).reduce(
-        (acc, key) => ({
-          ...acc,
-          [key]: consoleLightTheme.space[object[key as keyof typeof object] as keyof typeof consoleLightTheme.space],
-        }),
-        {},
-      )
-    : {}
+import { flexVar, maxWidthVar, minWidthVar, paddings, widthVar } from './variables.css'
 
 type OwnStackProps = {
-  gap?: ResponsiveProp<keyof UltravioletUITheme['space'] | ToNumber<keyof UltravioletUITheme['space']>>
   direction?: ResponsiveProp<'row' | 'column' | 'row-reverse' | 'column-reverse'>
-  alignItems?: ResponsiveProp<AlignItemsType>
-  justifyContent?: ResponsiveProp<JustifyContentType>
   wrap?: ResponsiveProp<boolean | CSSProperties['flexWrap']>
-  width?: CSSProperties['width']
-  maxWidth?: CSSProperties['maxWidth']
-  minWidth?: CSSProperties['minWidth']
   flex?: CSSProperties['flex']
-  className?: string
-  'data-testid'?: string
-  id?: string
-}
+} & CommonLayoutProps
 
 export type StackProps<T extends ElementType = 'div'> = PolymorphicComponentProps<T, OwnStackProps>
 
@@ -70,6 +35,7 @@ const IStack = forwardRef<any, PropsWithChildren<StackProps>>(
       className,
       children,
       id,
+      padding,
       'data-testid': dataTestId,
       width,
       maxWidth,
@@ -106,8 +72,9 @@ const IStack = forwardRef<any, PropsWithChildren<StackProps>>(
       flexDirection: typeof direction === 'object' ? direction : { xxsmall: direction },
       flexWrap: typeof wrapValue === 'object' ? wrapValue : { xxsmall: wrapValue },
       gap:
-        typeof gap === 'object' ? mapRepsonsiveGap(gap) : { xxsmall: gap ? consoleLightTheme.space[gap] : undefined },
+        typeof gap === 'object' ? mapResponsiveGap(gap) : { xxsmall: gap ? consoleLightTheme.space[gap] : undefined },
       justifyContent: typeof justifyContent === 'object' ? justifyContent : { xxsmall: justifyContent },
+      padding: mapResponsiveBreakpointKeys(padding),
     })
 
     return (
@@ -122,6 +89,14 @@ const IStack = forwardRef<any, PropsWithChildren<StackProps>>(
             [maxWidthVar]: maxWidth?.toString(),
             [minWidthVar]: minWidth?.toString(),
             [flexVar]: flex?.toString(),
+            ...Object.keys(paddings).reduce(
+              (acc, localPadding) => ({
+                ...acc,
+                [paddings[localPadding as keyof typeof paddings]]:
+                  typeof padding === 'object' ? padding[localPadding as keyof typeof paddings] || '' : padding,
+              }),
+              {},
+            ),
           }),
           ...style,
         }}

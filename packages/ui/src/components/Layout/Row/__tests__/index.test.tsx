@@ -1,42 +1,54 @@
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { Row } from '..'
-import { shouldMatchSnapshot } from '../../../../__tests__/helpers'
+import { renderWithTheme } from '../../../../__tests__/helpers'
 
 describe('row', () => {
-  it('renders correctly with default props', () =>
-    shouldMatchSnapshot(
+  it('renders correctly with default props', () => {
+    const { asFragment } = renderWithTheme(
       <Row templateColumns="repeat(2, 1fr)">
         <div>First col</div>
         <div>Second col</div>
       </Row>,
-    ))
+    )
 
-  it('renders correctly with specific gap', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('renders correctly with specific gap', () => {
+    const { asFragment } = renderWithTheme(
       <Row gap={1} templateColumns="repeat(2, 1fr)">
         <div>First col</div>
         <div>Second col</div>
       </Row>,
-    ))
+    )
 
-  it('renders correctly with specific align', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('renders correctly with specific align', () => {
+    const { asFragment } = renderWithTheme(
       <Row alignItems="center" gap={1} templateColumns="repeat(2, 1fr)">
         <div>First col</div>
         <div>Second col</div>
       </Row>,
-    ))
+    )
 
-  it('renders correctly with specific padding', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('renders correctly with specific padding', () => {
+    const { asFragment } = renderWithTheme(
       <Row gap={1} padding="10px" templateColumns="repeat(2, 1fr)">
         <div>First col</div>
         <div>Second col</div>
       </Row>,
-    ))
+    )
 
-  it('renders correctly with responsive values', () =>
-    shouldMatchSnapshot(
+    expect(asFragment()).toMatchSnapshot()
+  })
+
+  it('renders correctly with responsive values', () => {
+    const { asFragment } = renderWithTheme(
       <Row
         alignItems={{
           large: 'flex-end',
@@ -49,15 +61,17 @@ describe('row', () => {
           medium: 'center',
           small: 'flex-start',
         }}
-        padding={{ large: 2, medium: 1, small: 0 }}
+        padding={{ large: 2, small: 0 }}
         templateColumns={{
           large: '2fr 1fr',
-          medium: '1fr 1fr',
           small: '1fr 2fr',
         }}
       >
         <div>First col</div>
         <div>Second col</div>
       </Row>,
-    ))
+    )
+
+    expect(asFragment()).toMatchSnapshot()
+  })
 })

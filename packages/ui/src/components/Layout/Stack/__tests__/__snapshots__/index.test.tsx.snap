@@ -81,6 +81,26 @@ exports[`stack > should render correctly with default props 1`] = `
 </DocumentFragment>
 `;
 
+exports[`stack > should render correctly with responsive padding 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <div
+      class="styles__xf61n40 styles_flexDirection_column_xxsmall__xf61n42d styles_padding_large_large__xf61n47z styles_padding_medium_medium__xf61n484 styles_padding_small_small__xf61n489"
+      style="--_1d8tbmb4: 3; --_1d8tbmb5: 2; --_1d8tbmb6: 1;"
+    >
+      <div>
+        first child
+      </div>
+      <div>
+        second child
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`stack > should render correctly with row direction 1`] = `
 <DocumentFragment>
   <div
@@ -97,6 +117,26 @@ exports[`stack > should render correctly with row direction 1`] = `
       </div>
       <div>
         third child
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`stack > should render correctly with specific padding 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <div
+      class="styles__xf61n40 styles_flexDirection_column_xxsmall__xf61n42d styles_padding_xxsmall_xxsmall__xf61n48p"
+      style="--_1d8tbmb4: 10px; --_1d8tbmb5: 10px; --_1d8tbmb6: 10px; --_1d8tbmb7: 10px; --_1d8tbmb8: 10px; --_1d8tbmb9: 10px;"
+    >
+      <div>
+        first child
+      </div>
+      <div>
+        second child
       </div>
     </div>
   </div>

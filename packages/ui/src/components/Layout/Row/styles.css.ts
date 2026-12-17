@@ -1,45 +1,18 @@
 import { consoleLightTheme } from '@ultraviolet/themes'
 import { style } from '@vanilla-extract/css'
 import { createSprinkles, defineProperties } from '@vanilla-extract/sprinkles'
-import type { CSSProperties } from 'react'
-import { paddings, templateColumn } from './variables.css'
+import { alignItemsValues, justifyContentValues } from '../Stack/helpers'
+import type { Breakpoint } from '../Stack/types'
+import { maxWidthVar, minWidthVar, paddings, templateColumn, widthVar } from './variables.css'
 
 const row = style({
-  '@media': {
-    [`screen and (min-width: ${consoleLightTheme.breakpoints.xlarge})`]: {
-      gridTemplateColumns: templateColumn.xlarge,
-      padding: paddings.xlarge,
-    },
-    [`screen and (min-width: ${consoleLightTheme.breakpoints.large}) and (max-width: ${consoleLightTheme.breakpoints.xlarge})`]:
-      {
-        gridTemplateColumns: templateColumn.xlarge,
-        padding: paddings.large,
-      },
-    [`screen and (min-width: ${consoleLightTheme.breakpoints.medium}) and (max-width: ${consoleLightTheme.breakpoints.large})`]:
-      {
-        gridTemplateColumns: templateColumn.medium,
-        padding: paddings.medium,
-      },
-    [`screen and (min-width: ${consoleLightTheme.breakpoints.small}) and (max-width: ${consoleLightTheme.breakpoints.medium})`]:
-      {
-        gridTemplateColumns: templateColumn.small,
-        padding: paddings.small,
-      },
-    [`screen and (min-width: ${consoleLightTheme.breakpoints.xsmall}) and (max-width: ${consoleLightTheme.breakpoints.small})`]:
-      {
-        gridTemplateColumns: templateColumn.xsmall,
-        padding: paddings.xsmall,
-      },
-    [`screen and (min-width: ${consoleLightTheme.breakpoints.xxsmall}) and (max-width: ${consoleLightTheme.breakpoints.xsmall})`]:
-      {
-        gridTemplateColumns: templateColumn.xxsmall,
-        padding: paddings.xxsmall,
-      },
-  },
   display: 'grid',
+  width: widthVar,
+  minWidth: minWidthVar,
+  maxWidth: maxWidthVar,
 })
 
-const breakpoints = Object.keys(consoleLightTheme.breakpoints) as (keyof typeof consoleLightTheme.breakpoints)[]
+const breakpoints = Object.keys(consoleLightTheme.breakpoints) as Breakpoint[]
 
 // Get the keys and sort them by their pixel value. It's important to define breakpoints priority
 const orderedBreakpointKeys = breakpoints.toSorted(
@@ -54,46 +27,10 @@ const themeBreakpoints = orderedBreakpointKeys.reduce(
       '@media': `screen and (min-width: ${consoleLightTheme.breakpoints[key]})`,
     },
   }),
-  {} as Record<keyof typeof consoleLightTheme.breakpoints, { '@media': string }>,
+  {} as Record<Breakpoint, { '@media': string }>,
 )
 
 const themeSpace = Object.values(consoleLightTheme.space)
-
-const alignItemsValues: CSSProperties['alignItems'][] = [
-  'normal',
-  'stretch',
-  'center',
-  'start',
-  'end',
-  'flex-start',
-  'flex-end',
-  'self-start',
-  'self-end',
-  'baseline',
-  'first baseline',
-  'last baseline',
-  'safe center',
-  'unsafe center',
-] as const
-
-export type AlignItemsType = (typeof alignItemsValues)[number]
-
-const justifyContentValues: CSSProperties['justifyContent'][] = [
-  'normal',
-  'center',
-  'start',
-  'end',
-  'flex-start',
-  'flex-end',
-  'left',
-  'right',
-  'space-between',
-  'space-around',
-  'space-evenly',
-  'stretch',
-] as const
-
-export type JustifyContentType = (typeof justifyContentValues)[number]
 
 export const responsiveProperties = defineProperties({
   conditions: themeBreakpoints,
@@ -101,7 +38,9 @@ export const responsiveProperties = defineProperties({
   properties: {
     alignItems: alignItemsValues,
     gap: themeSpace,
+    gridTemplateColumns: templateColumn,
     justifyContent: justifyContentValues,
+    padding: paddings,
   },
   responsiveArray: ['xxsmall', 'xsmall', 'small', 'medium', 'large'],
 })

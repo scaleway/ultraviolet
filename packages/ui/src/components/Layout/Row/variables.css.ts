@@ -66,3 +66,21 @@ export const paddings: Record<keyof typeof theme.breakpoints, ReturnType<typeof 
     syntax: '*',
   }),
 }
+
+export const maxWidthVar = createVar({
+  inherits: false,
+  initialValue: 'none',
+  syntax: '*',
+})
+
+export const minWidthVar = createVar({
+  inherits: false,
+  initialValue: 'none',
+  syntax: '*',
+})
+
+export const widthVar = createVar({
+  inherits: false,
+  initialValue: 'auto',
+  syntax: '*',
+})
