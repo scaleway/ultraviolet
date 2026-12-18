@@ -89,7 +89,7 @@ export const Text = ({
   )
 
   return (
-    <Tooltip text={isOverflowing ? finalStringChildren : ''}>
+    <Tooltip relation="none" text={isOverflowing ? finalStringChildren : ''}>
       {tooltipProps => {
         tooltipRef.current = tooltipProps.ref
 
