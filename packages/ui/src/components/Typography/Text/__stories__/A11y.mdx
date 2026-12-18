@@ -13,7 +13,7 @@ A typography component that renders text with a chosen `variant` (font size/weig
 1. ✅ **Perceivable**: text scales with user settings and is spacing-safe (1.4.4, 1.4.12). All intended `sentiment`/`prominence` text-on-background combinations pass WCAG 1.4.3 (verified via the [Color Contrast Checker](https://storybook.ultraviolet.scaleway.com/?path=/docs/customization-color-contrast--docs)).
 2. ✅ **Operable**: not an interactive widget; no keyboard handling required. The `oneLine` overflow Tooltip is keyboard-accessible (wrapper becomes focusable, Escape dismisses, focus ring is visible).
 3. ✅ **Understandable**: text content is readable, `dir` correctly handles RTL/LTR/auto reading direction, and no unexpected context changes occur.
-4. ⚠️ **Robust**: `role` (status/alert), `htmlFor` label association, and Tooltip `aria-describedby` are correctly wired. Minor robustness gaps: the overflow Tooltip description duplicates the element's own text content (double announcement), and `htmlFor` is rendered on any element, not only `<label>`.
+4. ✅ **Robust**: `role` (status/alert), `htmlFor` label association, and the overflow Tooltip (`relation="none"`, purely visual) are correctly wired. Minor remaining gap: `htmlFor` is rendered on any element, not only `<label>`.
 
 ## ARIA Pattern
 
@@ -48,12 +48,12 @@ To apply when using the component:
 
 - ✅ Contrast failures (WCAG 1.4.3) - Several intended text-on-background pairings exposed by the [Color Contrast Checker](https://storybook.ultraviolet.scaleway.com/?path=/docs/customization-color-contrast--docs) failed WCAG 1.4.3: `neutral` `weak` prominence failed on `backgroundWeak` in **all three themes**, `secondary` on its own background failed in light, and `textStrong` on `backgroundStrong` failed in dark/darker for `danger` and `info`/`success` in darker.
   - **Resolved** by the theme tokens update; all combinations now pass the 4.5:1 threshold.
+- ✅ Redundant overflow Tooltip description (`oneLine`) - When the text overflowed, the Tooltip set `aria-describedby` on the wrapper to a tooltip whose content was the full children string (via `recursivelyGetChildrenString`). The Text element itself still contains the full untruncated text in the DOM (the ellipsis is CSS-only), so screen readers announced the full text twice.
+  - **Resolved** by passing `relation="none"` to the overflow `Tooltip`, so it is purely visual and no `aria-describedby` is attached; the element keeps its `tabIndex` so keyboard users still get the visual tooltip.
 
 </details>
 
 **Medium:**
-
-- Redundant overflow Tooltip description (`oneLine`). When the text overflows, the Tooltip sets `aria-describedby` on the wrapper to a tooltip whose content is the full children string (via `recursivelyGetChildrenString`). But the Text element itself still contains the full untruncated text in the DOM (the ellipsis is CSS-only). Screen readers therefore announce the full text twice. Sighted users benefit from the tooltip, but assistive-technology users get pure redundancy. Fix: use `Tooltip` with `relation="none"` so the overflow tooltip is purely visual (no `aria-describedby`, `aria-hidden` on the tooltip) — see Dependencies.
 
 - `disabled` is purely visual and not exposed to assistive technology. The prop only changes the text color; it sets no `aria-disabled` and has no effect on interactive semantics. If a consumer combines `disabled` with an interactive `as` (e.g. `as="button"`), the native control would not be disabled. If `disabled` text conveys that a related control is inactive, the control itself should carry the disabled state.
 
@@ -65,5 +65,5 @@ To apply when using the component:
 
 ## Dependencies
 
-- `Tooltip` - The `oneLine` overflow mechanism relies on the Tooltip component for hover/focus display, keyboard access (wrapper `tabIndex`), Escape dismissal, and `aria-describedby` association. To fix the redundant overflow description (double announcement), add a `relation="none"` value to the Tooltip `relation` prop (currently `'description' | 'label'`): it skips setting `aria-describedby`/`aria-labelledby` on the trigger and adds `aria-hidden` on the tooltip element, making the tooltip purely visual. `Text` would set it when `oneLine`, since the full text is already the element's accessible name — the wrapper keeps `tabIndex` so keyboard users still see the visual tooltip.
+- `Tooltip` - The `oneLine` overflow mechanism relies on the Tooltip component for hover/focus display, keyboard access (wrapper `tabIndex`), and Escape dismissal. It uses `relation="none"`, so the tooltip is purely visual and does not attach `aria-describedby`/`aria-labelledby` to the trigger, since the full text is already the element's accessible name; the wrapper keeps `tabIndex` so keyboard users still see the visual tooltip.
 - `Theme` (typography/colors) - Text sizes, line-heights and `sentiment`/`disabled` colors come from the theme tokens. The contrast issue was resolved by the theme tokens update; all intended pairings now meet WCAG 1.4.3 (tracked in the [Color Contrast Checker](https://storybook.ultraviolet.scaleway.com/?path=/docs/customization-color-contrast--docs)).
