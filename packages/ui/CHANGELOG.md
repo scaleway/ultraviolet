@@ -1,5 +1,25 @@
 # Change Log
 
+## 3.34.0
+
+### Minor Changes
+
+- [#7259](https://github.com/scaleway/ultraviolet/pull/7259) [`0fa72c0`](https://github.com/scaleway/ultraviolet/commit/0fa72c06a2a957fb04ac1120dd4e1596bf4ce4dd) Thanks [@lisalupi](https://github.com/lisalupi)! - `PhoneInput`: fix accessibility. Deprecate prop `aria-label`, use `accessibleLabel` instead. Some changes might break snapshots and tests
+
+- [#7240](https://github.com/scaleway/ultraviolet/pull/7240) [`666973c`](https://github.com/scaleway/ultraviolet/commit/666973c8465049edd68fee764205dca5cd079f37) Thanks [@lisalupi](https://github.com/lisalupi)! - `TextInput`: Fix accessibility. Changes in the accessible label of the clear, show-hide, and randomize buttons might break some tests. Prop `aria-label` deprecated, use `accessibleLabel` instead
+  
+  `Description`: fix role
+
+### Patch Changes
+
+- [#7261](https://github.com/scaleway/ultraviolet/pull/7261) [`cbfc733`](https://github.com/scaleway/ultraviolet/commit/cbfc73385cde70f42dfac09e1b67f3b1cad0a56a) Thanks [@lisalupi](https://github.com/lisalupi)! - - `Stack`, `Row`: use common props.
+  - `Row`: new props `id`, `ref`, `width`, `minWidth`, and `maxWidth`
+  - `Stack`: new prop `padding`
+
+- [#7242](https://github.com/scaleway/ultraviolet/pull/7242) [`7d82c09`](https://github.com/scaleway/ultraviolet/commit/7d82c091853550acbda30e278b6a2915a397b24c) Thanks [@jsulpis](https://github.com/jsulpis)! - `Slider`: fix accessibility issues, add prop `accessibleLabel` and deprecate `aria-label`
+
+- [#7262](https://github.com/scaleway/ultraviolet/pull/7262) [`01c188d`](https://github.com/scaleway/ultraviolet/commit/01c188d6bd272d93b25f29a9c57643b19309e17c) Thanks [@lisalupi](https://github.com/lisalupi)! - `OfferList`: fix badge placement
+
 ## 3.33.0
 
 ### Minor Changes
