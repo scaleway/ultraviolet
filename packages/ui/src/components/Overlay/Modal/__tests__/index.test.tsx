@@ -310,7 +310,7 @@ describe('modal', () => {
 
     await userEvent.click(screen.getByTestId('test-backdrop'))
 
-    expect(dialog).not.toBeInTheDocument()
+    await waitFor(() => expect(dialog).not.toBeInTheDocument())
     expect(mockOnBeforeClose).toHaveBeenCalledOnce()
   })
 
