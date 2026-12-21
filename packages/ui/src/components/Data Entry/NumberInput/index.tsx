@@ -165,9 +165,11 @@ export const NumberInput = forwardRef(
                   aria-describedby={ariaDescribedBy || (hasHelperText(helper, error, success) ? helperId : undefined)}
                   aria-invalid={error ? true : undefined}
                   aria-label={ariaLabel}
-                  // Force screen readers to say raw value instead of percentage
+                  // Force screen readers to say raw value instead of percentage - works only on controlled inputs
                   // oxlint-disable-next-line jsx-a11y/role-supports-aria-props
-                  aria-valuetext={isNullOrUndefined(value) || Number.isNaN(value) ? undefined : String(value)}
+                  aria-valuetext={
+                    isNullOrUndefined(value) || Number.isNaN(value) ? undefined : `${value}${unit ? ` ${unit}` : ''}`
+                  }
                   autoFocus={autoFocus}
                   className={numberInputStyle.numberinput({
                     controls,
