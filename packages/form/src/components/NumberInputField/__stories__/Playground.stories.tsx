@@ -7,4 +7,5 @@ Playground.args = {
   max: 10,
   step: 1,
   name: 'value',
+  accessibleLabel: 'NumberInput',
 }

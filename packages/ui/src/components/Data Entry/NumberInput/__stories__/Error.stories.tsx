@@ -4,7 +4,6 @@ export const Error = Template.bind({})
 
 Error.args = {
   error: 'Your input is invalid',
-  id: 'number-input',
   label: 'Number Input',
   name: 'number-input',
   onChange: () => {},
