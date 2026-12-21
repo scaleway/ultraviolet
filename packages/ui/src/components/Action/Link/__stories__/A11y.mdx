@@ -26,7 +26,7 @@ Enforced by the component:
 - ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - Arrow and "open in new" icons are correctly marked decorative (`aria-hidden`) when no accessible label is provided.
 - ✅ [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - Links have a dotted underline by default, so color is never the only indicator.
 - ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - Native links with `href` are keyboard accessible (Tab + Enter).
-- ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - The default browser focus outline is preserved (no `outline: none`), styled further by underline/color change on `:focus`.
+- ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - Custom focus outline with sufficient contrast.
 - ⚠️ [WCAG 2.4.4 - Link Purpose (In Context) (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) - The purpose of `target="_blank"` links (opening a new tab) is only conveyed visually through the icon; no text alternative announces it.
 - ⚠️ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - Correct when using the default anchor, but `aria-label`/`aria-current` are dropped when the `render` prop is used.
 

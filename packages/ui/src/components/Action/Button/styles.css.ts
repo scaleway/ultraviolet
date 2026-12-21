@@ -53,6 +53,7 @@ type StyleTokens = {
   color: string
   colorDisabled: string
   colorHover: string
+  outline: string
 }
 
 type SentimentTokens = Record<Variant, StyleTokens>
@@ -69,6 +70,7 @@ function getColorTokens(sentiment: ColorSentiment): SentimentTokens {
       color: colors.textStrong,
       colorDisabled: colors.textStrongDisabled,
       colorHover: colors.textStrongHover,
+      outline: isNeutral ? theme.colors.neutral.borderStronger : colors.border,
     },
     outlined: {
       background: 'none',
@@ -79,6 +81,7 @@ function getColorTokens(sentiment: ColorSentiment): SentimentTokens {
       color: colors.text,
       colorDisabled: colors.textDisabled,
       colorHover: colors.textHover,
+      outline: isNeutral ? theme.colors.neutral.borderStronger : colors.border,
     },
     ghost: {
       background: 'none',
@@ -86,6 +89,7 @@ function getColorTokens(sentiment: ColorSentiment): SentimentTokens {
       color: colors.text,
       colorDisabled: colors.textDisabled,
       colorHover: colors.textHover,
+      outline: isNeutral ? theme.colors.neutral.borderStronger : colors.border,
     },
   }
 }
@@ -102,6 +106,7 @@ function getMonochromeTokens(sentiment: 'black' | 'white'): SentimentTokens {
       color: foreground.text,
       colorDisabled: background.textDisabled,
       colorHover: foreground.textHover,
+      outline: background.border,
     },
     outlined: {
       background: 'none',
@@ -112,6 +117,7 @@ function getMonochromeTokens(sentiment: 'black' | 'white'): SentimentTokens {
       color: background.text,
       colorDisabled: background.textDisabled,
       colorHover: foreground.textHover,
+      outline: background.border,
     },
     ghost: {
       background: 'none',
@@ -119,6 +125,7 @@ function getMonochromeTokens(sentiment: 'black' | 'white'): SentimentTokens {
       color: background.text,
       colorDisabled: background.textDisabled,
       colorHover: foreground.textHover,
+      outline: background.border,
     },
   }
 }
@@ -147,6 +154,11 @@ function getVariantStyle(variant: Variant, sentiment: Sentiment) {
       },
       '&:active:not(:disabled)': {
         boxShadow: theme.shadows[FOCUS_RING_KEY[sentiment]],
+      },
+      '&:focus-visible': {
+        outline: `2px solid ${tokens.outline}`,
+        borderRadius: theme.radii.default,
+        outlineOffset: theme.space['0.25'],
       },
     },
   }
