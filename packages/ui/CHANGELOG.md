@@ -1,5 +1,36 @@
 # Change Log
 
+## 3.34.0
+
+### Minor Changes
+
+- [#7259](https://github.com/scaleway/ultraviolet/pull/7259) [`0fa72c0`](https://github.com/scaleway/ultraviolet/commit/0fa72c06a2a957fb04ac1120dd4e1596bf4ce4dd) Thanks [@lisalupi](https://github.com/lisalupi)! - `PhoneInput`: fix accessibility. Deprecate prop `aria-label`, use `accessibleLabel` instead. Some changes might break snapshots and tests
+
+- [#7248](https://github.com/scaleway/ultraviolet/pull/7248) [`56158ee`](https://github.com/scaleway/ultraviolet/commit/56158ee5d5095d19eba5d5db7f5b926cb502d0c4) Thanks [@lisalupi](https://github.com/lisalupi)! - `NumberInput`: fix accessibility issues :
+  - `aria-label` deprecated, use `accessibleLabel` instead
+  - accessible label of controls changed from min/plus to `Decrease ${label}`/`Increase ${label}`
+  - `aria-invalid` added when error is set to a truthy value
+  - controls return focus to input after click
+  - add icons for error and success states
+  
+  Those changes might break some tests.
+
+- [#7240](https://github.com/scaleway/ultraviolet/pull/7240) [`666973c`](https://github.com/scaleway/ultraviolet/commit/666973c8465049edd68fee764205dca5cd079f37) Thanks [@lisalupi](https://github.com/lisalupi)! - `TextInput`: Fix accessibility. Changes in the accessible label of the clear, show-hide, and randomize buttons might break some tests. Prop `aria-label` deprecated, use `accessibleLabel` instead
+  
+  `Description`: fix role
+
+### Patch Changes
+
+- [#7261](https://github.com/scaleway/ultraviolet/pull/7261) [`cbfc733`](https://github.com/scaleway/ultraviolet/commit/cbfc73385cde70f42dfac09e1b67f3b1cad0a56a) Thanks [@lisalupi](https://github.com/lisalupi)! - - `Stack`, `Row`: use common props.
+  - `Row`: new props `id`, `ref`, `width`, `minWidth`, and `maxWidth`
+  - `Stack`: new prop `padding`
+
+- [#7242](https://github.com/scaleway/ultraviolet/pull/7242) [`7d82c09`](https://github.com/scaleway/ultraviolet/commit/7d82c091853550acbda30e278b6a2915a397b24c) Thanks [@jsulpis](https://github.com/jsulpis)! - `Slider`: fix accessibility issues, add prop `accessibleLabel` and deprecate `aria-label`
+
+- [#7274](https://github.com/scaleway/ultraviolet/pull/7274) [`1790a6e`](https://github.com/scaleway/ultraviolet/commit/1790a6e8d3a2ec0b4769ab8579a3855507ded77a) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `sugar-high` to `2.8.0`.
+
+- [#7262](https://github.com/scaleway/ultraviolet/pull/7262) [`01c188d`](https://github.com/scaleway/ultraviolet/commit/01c188d6bd272d93b25f29a9c57643b19309e17c) Thanks [@lisalupi](https://github.com/lisalupi)! - `OfferList`: fix badge placement
+
 ## 3.33.0
 
 ### Minor Changes

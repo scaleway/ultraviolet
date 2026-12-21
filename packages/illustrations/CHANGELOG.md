@@ -1,5 +1,11 @@
 # @ultraviolet/illustrations
 
+## 6.0.33
+
+### Patch Changes
+
+- [#7263](https://github.com/scaleway/ultraviolet/pull/7263) [`b19936b`](https://github.com/scaleway/ultraviolet/commit/b19936bfca664b0311bd8d2d03d1ba0440272ffd) Thanks [@lisalupi](https://github.com/lisalupi)! - New illustrations `antiDdos`
+
 ## 6.0.32
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # Change Log
 
+## 6.6.15
+
+### Patch Changes
+
+- [#7242](https://github.com/scaleway/ultraviolet/pull/7242) [`7d82c09`](https://github.com/scaleway/ultraviolet/commit/7d82c091853550acbda30e278b6a2915a397b24c) Thanks [@jsulpis](https://github.com/jsulpis)! - `SliderField`: add prop `accessibleLabel` and deprecate `aria-label`
+
+- [#7259](https://github.com/scaleway/ultraviolet/pull/7259) [`0fa72c0`](https://github.com/scaleway/ultraviolet/commit/0fa72c06a2a957fb04ac1120dd4e1596bf4ce4dd) Thanks [@lisalupi](https://github.com/lisalupi)! - `PhoneInputField`: prop `aria-label` deprecated, use `accessibleLabel` instead
+
+- [#7248](https://github.com/scaleway/ultraviolet/pull/7248) [`56158ee`](https://github.com/scaleway/ultraviolet/commit/56158ee5d5095d19eba5d5db7f5b926cb502d0c4) Thanks [@lisalupi](https://github.com/lisalupi)! - `NumberInputField`: deprecate `aria-label`, use `accessibleLabel` instead
+
+- [#7240](https://github.com/scaleway/ultraviolet/pull/7240) [`666973c`](https://github.com/scaleway/ultraviolet/commit/666973c8465049edd68fee764205dca5cd079f37) Thanks [@lisalupi](https://github.com/lisalupi)! - `TextInputField`: prop `aria-label` deprecated, use `accessibleLabel` instead
+- Updated dependencies [[`0fa72c0`](https://github.com/scaleway/ultraviolet/commit/0fa72c06a2a957fb04ac1120dd4e1596bf4ce4dd), [`56158ee`](https://github.com/scaleway/ultraviolet/commit/56158ee5d5095d19eba5d5db7f5b926cb502d0c4), [`cbfc733`](https://github.com/scaleway/ultraviolet/commit/cbfc73385cde70f42dfac09e1b67f3b1cad0a56a), [`7d82c09`](https://github.com/scaleway/ultraviolet/commit/7d82c091853550acbda30e278b6a2915a397b24c), [`666973c`](https://github.com/scaleway/ultraviolet/commit/666973c8465049edd68fee764205dca5cd079f37), [`1790a6e`](https://github.com/scaleway/ultraviolet/commit/1790a6e8d3a2ec0b4769ab8579a3855507ded77a), [`01c188d`](https://github.com/scaleway/ultraviolet/commit/01c188d6bd272d93b25f29a9c57643b19309e17c)]:
+  - @ultraviolet/ui@3.34.0
+
 ## 6.6.14
 
 ### Patch Changes
