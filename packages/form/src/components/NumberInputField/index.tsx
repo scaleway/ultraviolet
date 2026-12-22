@@ -5,9 +5,20 @@ import { isNullOrUndefined } from '@ultraviolet/utils'
 import type { ComponentProps } from 'react'
 import type { FieldPath, FieldValues } from 'react-hook-form'
 import { useField } from '../../hooks/useField'
-import type { BaseFieldProps } from '../../types'
+import type { BaseFieldProps, DistributiveOmit } from '../../types'
 
 type NumberInputComponentProps = ComponentProps<typeof NumberInput>
+
+type NumberInputFieldProps<
+  TFieldValues extends FieldValues,
+  TFieldName extends FieldPath<TFieldValues>,
+> = DistributiveOmit<BaseFieldProps<TFieldValues, TFieldName>, 'aria-label'> &
+  DistributiveOmit<NumberInputComponentProps, 'aria-label'> & {
+    /**
+     * @deprecated use `accessibleLabel` instead.
+     */
+    'aria-label'?: string
+  }
 
 export const NumberInputField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -18,7 +29,7 @@ export const NumberInputField = <
   min = 0,
   validate,
   ...props
-}: BaseFieldProps<TFieldValues, TFieldName> & NumberInputComponentProps) => {
+}: NumberInputFieldProps<TFieldValues, TFieldName>) => {
   const { fieldProps } = useField({
     ...props,
     min,
