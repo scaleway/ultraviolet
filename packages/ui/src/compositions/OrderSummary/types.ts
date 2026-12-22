@@ -1,4 +1,5 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { NumberInput } from '../../components/Data Entry/NumberInput'
 import type { UnitInput } from '../../components/Data Entry/UnitInput'
 import type orderSummaryLocales from './locales/en'
 
@@ -44,10 +45,14 @@ type NumberInputType = {
   /**
    * Display a number input instead of the price
    */
-  numberInput?: boolean
+  numberInput?: boolean | Omit<ComponentProps<typeof NumberInput>, 'size' | 'label' | 'autoFocus'>
+  /** @deprecated use prop `numberInput.value` instead */
   numberInputValue?: number | null
+  /** @deprecated use prop `numberInput.unit` instead */
   numberInputUnit?: string
+  /** @deprecated use prop `numberInput.controls` instead */
   numberInputControls?: boolean
+  /** @deprecated use prop `numberInput.onChange` instead */
   onChangeInput?: (value: number | null) => void
 }
 

@@ -2,6 +2,7 @@ import type { StoryFn } from '@storybook/react-vite'
 import { useState } from 'react'
 import type { ComponentProps } from 'react'
 import { OrderSummary } from '..'
+import type { ItemsType } from '../types'
 
 const mockItems = (
   requestsAmount: number,
@@ -10,7 +11,7 @@ const mockItems = (
   setRequestsAmount2: (value: number | null) => void,
 ) => {
   const categoryNumberOfRequests = {
-    category: 'Numers of requests',
+    category: 'Number of requests',
     numberInput: true,
     numberInputValue: requestsAmount,
     onChangeInput: setRequestsAmount,
@@ -21,28 +22,31 @@ const mockItems = (
       {
         amount: requestsAmount,
         fixedPrice: true,
-        price: 0.000_000_15,
+        price: 0.00000015,
         priceUnit: 'request',
         title: `${requestsAmount} requests`,
       },
     ],
   }
 
-  const categoryDuration = {
+  const categoryDuration: ItemsType = {
     category: 'Duration',
     subCategories: [
       {
         hidePrice: true,
-        numberInput: true,
-        numberInputControls: false,
-        numberInputUnit: 'ms',
-        numberInputValue: requestsAmount2,
-        onChangeInput: setRequestsAmount2,
+        numberInput: {
+          controls: false,
+          value: requestsAmount2,
+          unit: 'ms',
+          onChange: setRequestsAmount2,
+          max: 200,
+          min: 10,
+        },
         title: 'Choose a duration',
       },
       {
         amount: requestsAmount2,
-        fixePrice: true,
+        fixedPrice: true,
         price: 100,
         title: `Duration: ${requestsAmount2}ms`,
       },

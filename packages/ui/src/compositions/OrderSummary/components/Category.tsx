@@ -59,6 +59,7 @@ export const CategoryName = ({ category }: { category: ItemsType }) => {
           size="small"
           unit={category.numberInputUnit}
           value={category.numberInputValue}
+          {...(typeof category.numberInput === 'object' ? category.numberInput : null)}
         />
       ) : null}
       {!(category.customContent || category.numberInput) &&
