@@ -38,6 +38,31 @@ const main = defineMain({
     '../utils/stories/src/**/*.mdx',
     '../utils/stories/src/**/*.stories.tsx',
   ],
+  storySorts: [
+    {
+      order: [
+        'Get started',
+        'Components state',
+        'Testing',
+        'Changelog',
+        'Guidelines',
+        'Customization',
+        ['Understand Tokens'],
+        ['Dark mode', 'Colors', 'Color Contrast', 'Typography', 'Shadows', 'Spaces and Radii'],
+        'Tools',
+        'State',
+        'Guides',
+        ['Components state', 'Properties'],
+        'UI',
+        'Compositions',
+        'Icons',
+        'Form',
+        ['Introduction', 'Changelog', 'Components'],
+        'Migrations',
+      ],
+    },
+    { method: 'alphabetical' },
+  ],
 })
 
 export default main
