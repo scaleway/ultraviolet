@@ -52,6 +52,7 @@ export const SubCategory = ({ subCategory }: { subCategory: SubCategoryType }) =
           size="small"
           unit={subCategory.numberInputUnit}
           value={subCategory.numberInputValue}
+          {...(typeof subCategory.numberInput === 'object' ? subCategory.numberInput : null)}
         />
       ) : null}
       <SubCategoryPrice subCategory={subCategory} />
