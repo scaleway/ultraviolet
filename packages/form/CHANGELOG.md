@@ -1,5 +1,11 @@
 # Change Log
 
+## 6.6.16
+
+### Patch Changes
+
+- [#7279](https://github.com/scaleway/ultraviolet/pull/7279) [`b30308d`](https://github.com/scaleway/ultraviolet/commit/b30308dc883945874b9b06eb08cfef45ab7af36b) Thanks [@lisalupi](https://github.com/lisalupi)! - `TextInputField`, `NumberInputField`: fix deprecation message on `aria-label`
+
 ## 6.6.15
 
 ### Patch Changes
