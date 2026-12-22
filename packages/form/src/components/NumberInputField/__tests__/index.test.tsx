@@ -11,7 +11,7 @@ describe('numberInputField', () => {
   })
 
   it('should render correctly disabled', () => {
-    const { asFragment } = renderWithForm(<NumberInputField aria-label="Value" disabled name="test" value={10} />)
+    const { asFragment } = renderWithForm(<NumberInputField label="Value" disabled name="test" value={10} />)
     const input = screen.getByRole('spinbutton', { name: 'Value' })
     expect(input).toBeDisabled()
 
@@ -220,7 +220,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Test" name="test" />
+          <NumberInputField label="Test" name="test" />
           <Submit>Submit</Submit>
         </>,
         { defaultValues: { test: 0 }, mode: 'onChange' },
@@ -242,7 +242,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
+          <NumberInputField label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
           <Submit>Submit</Submit>
         </>,
         {
@@ -268,7 +268,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
+          <NumberInputField label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
           <Submit>Submit</Submit>
         </>,
         {
@@ -294,7 +294,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
+          <NumberInputField label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
           <Submit>Submit</Submit>
         </>,
         {
@@ -319,7 +319,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
+          <NumberInputField label="Number Input" name="test" required min={Number.MIN_SAFE_INTEGER} />
           <Submit>Submit</Submit>
         </>,
         {
@@ -344,7 +344,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Test" name="test" step={0.1} />
+          <NumberInputField label="Test" name="test" step={0.1} />
           <Submit>Submit</Submit>
         </>,
         { defaultValues: { test: 0 }, mode: 'onChange' },
@@ -367,7 +367,7 @@ describe('numberInputField', () => {
       const onChange = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Test" name="test" onChange={onChange} step="2" min={0} />
+          <NumberInputField label="Test" name="test" onChange={onChange} step="2" min={0} />
           <Submit>Submit</Submit>
         </>,
         { defaultValues: { test: 0 }, mode: 'onChange' },
@@ -399,7 +399,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Test" name="numberInput" />
+          <NumberInputField label="Test" name="numberInput" />
           <Submit>Submit</Submit>
         </>,
         { mode: 'onChange' },
@@ -433,7 +433,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       renderWithForm(
         <>
-          <NumberInputField aria-label="Test" name="test" step="1" />
+          <NumberInputField label="Test" name="test" step="1" />
           <Submit>Submit</Submit>
         </>,
         {
@@ -459,7 +459,7 @@ describe('numberInputField', () => {
       const onSubmit = vi.fn()
       const { resultForm } = renderWithForm(
         <>
-          <NumberInputField aria-label="Test" name="test" />
+          <NumberInputField label="Test" name="test" />
           <Submit>Submit</Submit>
         </>,
         { defaultValues: { test: 0 }, mode: 'onChange' },
@@ -486,7 +486,7 @@ describe('numberInputField', () => {
 
     it('should allow pasting scientific notation like 1e2', async () => {
       const onChange = vi.fn()
-      renderWithForm(<NumberInputField aria-label="Test" name="test" onChange={onChange} />, {
+      renderWithForm(<NumberInputField label="Test" name="test" onChange={onChange} />, {
         defaultValues: { test: 0 },
       })
 
