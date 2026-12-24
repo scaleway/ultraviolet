@@ -59,12 +59,27 @@ export const ModalContent = ({
 
   // Once the dialog has fully closed, release the popup that kept it mounted.
   const wasOpen = useRef(false)
+  const dialogOriginRef = useRef(dialogOrigin)
   useEffect(() => {
+    dialogOriginRef.current = dialogOrigin
     if (!shouldRender && wasOpen.current) {
       dialogOrigin?.release()
     }
     wasOpen.current = Boolean(shouldRender)
   }, [shouldRender, dialogOrigin])
+
+  // A dialog unmounted while shown (e.g. swapped for another element by its
+  // own submit) never reaches the transition above, so the popup would stay
+  // suspended: its trigger reads aria-expanded=false while the popup stays
+  // open internally, swallowing the first reopen click. Release on unmount.
+  useEffect(
+    () => () => {
+      if (wasOpen.current) {
+        dialogOriginRef.current?.release()
+      }
+    },
+    [],
+  )
 
   if (!shouldRender) {
     return null
