@@ -7,6 +7,8 @@ import { Modal } from '..'
 import { renderWithTheme, THEMES } from '../../../../__tests__/helpers'
 import { Button } from '../../../Action/Button'
 import { Text } from '../../../Typography/Text'
+import { Dialog } from '../../Dialog'
+import { Menu } from '../../Menu'
 import illustration from '../__stories__/assets/illustration.webp'
 
 const ProgrammaticModal = () => {
@@ -23,6 +25,44 @@ const ProgrammaticModal = () => {
     </>
   )
 }
+
+// Mirrors the console's "row menu swaps its dialog on submit" pattern: the
+// menu item is the dialog's disclosure, and submitting the dialog unmounts it
+// in the same tick as close() — while it is still shown.
+const SwappedDialogMenu = () => {
+  const [locked, setLocked] = useState(false)
+
+  return (
+    <Menu disclosure={<Button>Open menu</Button>}>
+      {locked ? (
+        <Menu.Item>Organization locked</Menu.Item>
+      ) : (
+        <Dialog disclosure={<Menu.Item>Lock organization</Menu.Item>} sentiment="danger" title="Lock organization">
+          {({ close }) => (
+            <Button
+              sentiment="danger"
+              onClick={() => {
+                close()
+                setLocked(true)
+              }}
+            >
+              Lock
+            </Button>
+          )}
+        </Dialog>
+      )}
+    </Menu>
+  )
+}
+
+// Control case: the same dialog, closed while staying mounted.
+const StableDialogMenu = () => (
+  <Menu disclosure={<Button>Open stable menu</Button>}>
+    <Dialog disclosure={<Menu.Item>Open dialog</Menu.Item>} sentiment="primary" title="Stable dialog">
+      {({ close }) => <Button onClick={close}>Close dialog</Button>}
+    </Dialog>
+  </Menu>
+)
 
 describe('modal - A11y', { tags: ['a11y'] }, () => {
   describe('axe checks', () => {
@@ -150,6 +190,40 @@ describe('modal - A11y', { tags: ['a11y'] }, () => {
 
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
       expect(trigger).toHaveFocus()
+    })
+  })
+
+  describe('dialog opened from a menu item', () => {
+    it('should reopen the menu on the first disclosure click when the dialog closed while staying mounted', async () => {
+      renderWithTheme(<StableDialogMenu />)
+      const disclosure = screen.getByRole('button', { name: 'Open stable menu' })
+
+      await userEvent.click(disclosure)
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Open dialog' }))
+      expect(screen.getByRole('dialog')).toBeVisible()
+
+      await userEvent.click(screen.getByRole('button', { name: 'Close dialog' }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
+      await userEvent.click(disclosure)
+      expect(disclosure).toHaveAttribute('aria-expanded', 'true')
+      expect(screen.getByRole('menuitem', { name: 'Open dialog' })).toBeVisible()
+    })
+
+    it('should reopen the menu on the first disclosure click when the dialog was unmounted while shown', async () => {
+      renderWithTheme(<SwappedDialogMenu />)
+      const disclosure = screen.getByRole('button', { name: 'Open menu' })
+
+      await userEvent.click(disclosure)
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Lock organization' }))
+      expect(screen.getByRole('dialog')).toBeVisible()
+
+      await userEvent.click(screen.getByRole('button', { name: 'Lock' }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
+      await userEvent.click(disclosure)
+      expect(disclosure).toHaveAttribute('aria-expanded', 'true')
+      expect(screen.getByRole('menuitem', { name: 'Organization locked' })).toBeVisible()
     })
   })
 
