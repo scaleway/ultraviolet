@@ -26,9 +26,6 @@ const ProgrammaticModal = () => {
   )
 }
 
-// Mirrors the console's "row menu swaps its dialog on submit" pattern: the
-// menu item is the dialog's disclosure, and submitting the dialog unmounts it
-// in the same tick as close() — while it is still shown.
 const SwappedDialogMenu = () => {
   const [locked, setLocked] = useState(false)
 

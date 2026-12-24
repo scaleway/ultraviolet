@@ -59,11 +59,19 @@ export const ModalContent = ({
 
   // Once the dialog has fully closed, release the popup that kept it mounted.
   const wasOpen = useRef(false)
+  const dialogOriginRef = useRef(dialogOrigin)
   useEffect(() => {
+    dialogOriginRef.current = dialogOrigin
     if (!shouldRender && wasOpen.current) {
       dialogOrigin?.release()
     }
     wasOpen.current = Boolean(shouldRender)
+
+    return () => {
+      if (wasOpen.current) {
+        dialogOriginRef.current?.release()
+      }
+    }
   }, [shouldRender, dialogOrigin])
 
   if (!shouldRender) {
