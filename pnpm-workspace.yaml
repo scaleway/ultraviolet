@@ -39,16 +39,14 @@ overrides:
   vite: 'catalog:'
   vitest: 'catalog:'
   axe-core: 'catalog:'
+  # moved from deprecated peerDependencyRules.allowedVersions
+  '@types/react:peer': 18 || 19
 
 catalog:
   vite: 8.4.5
   vitest: 5.1.2
   typescript: 7.1.2
   axe-core: 4.14.1
-
-peerDependencyRules:
-  allowedVersions:
-    '@types/react': 18 || 19
 
 supportedArchitectures:
   cpu: [arm64, current]

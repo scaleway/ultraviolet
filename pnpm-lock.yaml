@@ -191,6 +191,7 @@ overrides:
   vite: 8.4.5
   vitest: 5.1.2
   axe-core: 4.14.1
+  '@types/react:peer': 18 || 19
 
 importers:
 
@@ -233,48 +234,26 @@ importers:
         specifier: 14.3.0
         version: 14.3.0(bare-buffer@3.7.4)(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(size-limit@14.3.0)(supports-color@8.1.1)(svgo@4.1.0)
       '@storybook/addon-a11y':
-<<<<<<< HEAD
         specifier: 11.1.0
-        version: 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 11.1.0
-        version: 11.1.0(@types/react@19.3.3)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(@types/react@19.3.4)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-links':
         specifier: 11.1.0
-        version: 11.1.0(@types/react@19.3.3)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(@types/react@19.3.4)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-themes':
         specifier: 11.1.0
-        version: 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/builder-vite':
         specifier: 11.1.0
-        version: 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-=======
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/addon-docs':
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/addon-links':
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/addon-themes':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/builder-vite':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@storybook/mdx2-csf':
         specifier: 1.1.0
         version: 1.1.0
       '@storybook/react-vite':
-<<<<<<< HEAD
         specifier: 11.1.0
-        version: 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-=======
-        specifier: 11.0.7
-        version: 11.0.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+        version: 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@svgr/rollup':
         specifier: 8.1.0
         version: 8.1.0(rollup@4.69.2)(supports-color@8.1.1)(typescript@7.1.2)
@@ -381,19 +360,11 @@ importers:
         specifier: 14.3.0
         version: 14.3.0
       storybook:
-<<<<<<< HEAD
         specifier: 11.1.0
-        version: 11.1.0(@types/react@19.3.3)(react@19.3.1)
+        version: 11.1.0(@types/react@19.3.4)(react@19.3.1)
       storybook-addon-tag-badges:
         specifier: 4.1.2
-        version: 4.1.2(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
-=======
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(react@19.3.1)
-      storybook-addon-tag-badges:
-        specifier: 4.1.2
-        version: 4.1.2(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+        version: 4.1.2(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       svgo:
         specifier: 4.1.0
         version: 4.1.0
@@ -1054,48 +1025,26 @@ importers:
         specifier: workspace:*
         version: link:../config
       '@storybook/addon-a11y':
-<<<<<<< HEAD
         specifier: 11.1.0
-        version: 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 11.1.0
-        version: 11.1.0(@types/react@19.3.3)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(@types/react@19.3.4)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-links':
         specifier: 11.1.0
-        version: 11.1.0(@types/react@19.3.3)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(@types/react@19.3.4)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-themes':
         specifier: 11.1.0
-        version: 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))
       '@storybook/builder-vite':
         specifier: 11.1.0
-        version: 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-=======
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/addon-docs':
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/addon-links':
-        specifier: 11.0.7
-        version: 11.0.7(@types/react@19.3.4)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/addon-themes':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
-      '@storybook/builder-vite':
-        specifier: 11.0.7
-        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@storybook/mdx2-csf':
         specifier: 1.1.0
         version: 1.1.0
       '@storybook/react-vite':
-<<<<<<< HEAD
         specifier: 11.1.0
-        version: 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-=======
-        specifier: 11.0.7
-        version: 11.0.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+        version: 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -2605,7 +2554,7 @@ packages:
   '@mdx-js/react@3.1.1':
     resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
     peerDependencies:
-      '@types/react': '>=16'
+      '@types/react': 18 || 19
       react: '>=16'
 
   '@modelcontextprotocol/sdk@1.32.2':
@@ -3894,9 +3843,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rolldown/pluginutils@1.1.1':
-    resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
-
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
@@ -4203,7 +4149,7 @@ packages:
   '@storybook/addon-docs@11.1.0':
     resolution: {integrity: sha512-JAJOv800HYBJRjWVu+/RfGMFcypWn2uK4LBWMb03c51f1Q1/rvHJN4/zZeyJ18IuEJY3qHnvOmO3r8rOEkkyiA==}
     peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react': 18 || 19
       storybook: ^11.1.0
     peerDependenciesMeta:
       '@types/react':
@@ -4212,7 +4158,7 @@ packages:
   '@storybook/addon-links@11.1.0':
     resolution: {integrity: sha512-VmNRyTIe9LUTiFShSzntzihBPr7AIAe7AsRBY7yrqO/r4/XWYj0tgvZwqa2c6ypKPqjpq+UxcYNlaw05S9aBXQ==}
     peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react': 18 || 19
       react: ^18.0.0 || ^19.0.0
       storybook: ^11.1.0
     peerDependenciesMeta:
@@ -4265,7 +4211,7 @@ packages:
   '@storybook/react@11.1.0':
     resolution: {integrity: sha512-ygLSCHiYKtp3YKfyKvA9ogW4K0iT6Mcv0BzbwZO7sASHAofcMiYtRxd9GPMdzybXd+z7Lj3ZEe6Du5QBJ7QQtA==}
     peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react': 18 || 19
       '@types/react-dom': ^18.0.0 || ^19.0.0
       react: ^18.0.0 || ^19.0.0
       react-docgen: ^8.0.2
@@ -4383,7 +4329,7 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       '@testing-library/dom': ^10.0.0
-      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react': 18 || 19
       '@types/react-dom': ^18.0.0 || ^19.0.0
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -4565,15 +4511,10 @@ packages:
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
-      '@types/react': ^19.3.0
+      '@types/react': 18 || 19
 
-<<<<<<< HEAD
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
-=======
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -5107,11 +5048,6 @@ packages:
   base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
 
-  baseline-browser-mapping@2.11.41:
-    resolution: {integrity: sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==}
-    engines: {node: '>=6.0.0'}
-    hasBin: true
-
   baseline-browser-mapping@2.11.46:
     resolution: {integrity: sha512-Jk24mGVzPSBapc3c6BQYCfVl0utM/TSF2m45rv7N751py9N6Xyfu+gDyAXEUxxREstjLmpCgHq4ucYuQaP9BQQ==}
     engines: {node: '>=6.0.0'}
@@ -5205,9 +5141,6 @@ packages:
   camelcase@6.3.0:
     resolution: {integrity: sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA==}
     engines: {node: '>=10'}
-
-  caniuse-lite@1.0.30001829:
-    resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
 
   caniuse-lite@1.0.30001835:
     resolution: {integrity: sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==}
@@ -7372,7 +7305,7 @@ packages:
     resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      '@types/react': '*'
+      '@types/react': 18 || 19
       react: ^16.8.0 || ^17 || ^18 || ^19
     peerDependenciesMeta:
       '@types/react':
@@ -7407,7 +7340,7 @@ packages:
     resolution: {integrity: sha512-LnPnMZTy6gMR7HWjFAC30coppvwdLOfLgjG0qCkagWg5lc6mwlZngf1UxIW4iONj/DM91q+uttSr4w298Jytsw==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
-      '@types/react': '>=18'
+      '@types/react': 18 || 19
       react: '>=18'
       react-dom: '>=18'
     peerDependenciesMeta:
@@ -7754,7 +7687,7 @@ packages:
     resolution: {integrity: sha512-uQBtP89iLSgt19M29nQKYcBltWRjmmqIlxB0MwV4hoiqscyMNBoamHQl9Fp0CkGURIc0Vg8KEb7S8qkCOtBrlg==}
     hasBin: true
     peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react': 18 || 19
       prettier: ^2 || ^3
     peerDependenciesMeta:
       '@types/react':
@@ -11157,8 +11090,6 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.5.1':
     optional: true
 
-  '@rolldown/pluginutils@1.1.1': {}
-
   '@rolldown/pluginutils@1.1.2': {}
 
   '@rollup/pluginutils@5.5.1(rollup@4.69.2)':
@@ -11426,68 +11357,37 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-<<<<<<< HEAD
-  '@storybook/addon-a11y@11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))':
+  '@storybook/addon-a11y@11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))':
     dependencies:
       axe-core: 4.14.1
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
 
-  '@storybook/addon-docs@11.1.0(@types/react@19.3.3)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))':
-=======
-  '@storybook/addon-a11y@11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))':
-    dependencies:
-      axe-core: 4.14.1
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
-
-  '@storybook/addon-docs@11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))':
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+  '@storybook/addon-docs@11.1.0(@types/react@19.3.4)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-<<<<<<< HEAD
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
-=======
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 19.3.4
 
-<<<<<<< HEAD
-  '@storybook/addon-links@11.1.0(@types/react@19.3.3)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))':
+  '@storybook/addon-links@11.1.0(@types/react@19.3.4)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))':
     dependencies:
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
-=======
-  '@storybook/addon-links@11.0.7(@types/react@19.3.4)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))':
-    dependencies:
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.4
       react: 19.3.1
 
-<<<<<<< HEAD
-  '@storybook/addon-themes@11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))':
+  '@storybook/addon-themes@11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))':
     dependencies:
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
 
-  '@storybook/builder-vite@11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@storybook/builder-vite@11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
-      vite: 8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
-=======
-  '@storybook/addon-themes@11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))':
-    dependencies:
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
-      ts-dedent: 2.3.0
-
-  '@storybook/builder-vite@11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
-    dependencies:
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
 
   '@storybook/global@5.0.0': {}
 
@@ -11497,52 +11397,28 @@ snapshots:
 
   '@storybook/mdx2-csf@1.1.0': {}
 
-<<<<<<< HEAD
-  '@storybook/react-vite@11.1.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@storybook/react-vite@11.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
-      '@storybook/builder-vite': 11.1.0(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(vite@8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      '@storybook/react': 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(typescript@7.1.2)
+      '@storybook/builder-vite': 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@storybook/react': 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
-      typescript: 7.1.2
-      vite: 8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
-=======
-  '@storybook/react-vite@11.0.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
-    dependencies:
-      '@storybook/builder-vite': 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      '@storybook/react': 11.0.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
       typescript: 7.1.2
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
 
-<<<<<<< HEAD
-  '@storybook/react@11.1.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1))(typescript@7.1.2)':
+  '@storybook/react@11.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
-      typescript: 7.1.2
-    optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
-=======
-  '@storybook/react@11.0.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(typescript@7.1.2)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
       typescript: 7.1.2
     optionalDependencies:
       '@types/react': 19.3.4
       '@types/react-dom': 19.3.0(@types/react@19.3.4)
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0(@babel/core@7.29.16(supports-color@8.1.1))':
     dependencies:
@@ -12384,8 +12260,6 @@ snapshots:
 
   base64-js@1.5.1: {}
 
-  baseline-browser-mapping@2.11.41: {}
-
   baseline-browser-mapping@2.11.46: {}
 
   basic-ftp@5.3.1: {}
@@ -12487,8 +12361,6 @@ snapshots:
   callsites@3.1.0: {}
 
   camelcase@6.3.0: {}
-
-  caniuse-lite@1.0.30001829: {}
 
   caniuse-lite@1.0.30001835: {}
 
@@ -14271,8 +14143,8 @@ snapshots:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
       '@swc/helpers': 0.5.24
-      baseline-browser-mapping: 2.11.41
-      caniuse-lite: 1.0.30001829
+      baseline-browser-mapping: 2.11.46
+      caniuse-lite: 1.0.30001835
       postcss: 8.5.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -15056,7 +14928,7 @@ snapshots:
   rolldown@1.5.1:
     dependencies:
       '@oxc-project/types': 0.163.0
-      '@rolldown/pluginutils': 1.1.1
+      '@rolldown/pluginutils': 1.1.2
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.5.1
       '@rolldown/binding-android-arm64': 1.5.1
@@ -15350,21 +15222,12 @@ snapshots:
 
   stdin-discarder@0.3.2: {}
 
-<<<<<<< HEAD
-  storybook-addon-tag-badges@4.1.2(storybook@11.1.0(@types/react@19.3.3)(react@19.3.1)):
+  storybook-addon-tag-badges@4.1.2(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1)):
     dependencies:
       memoizerific: 1.11.3
-      storybook: 11.1.0(@types/react@19.3.3)(react@19.3.1)
+      storybook: 11.1.0(@types/react@19.3.4)(react@19.3.1)
 
-  storybook@11.1.0(@types/react@19.3.3)(react@19.3.1):
-=======
-  storybook-addon-tag-badges@4.1.2(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1)):
-    dependencies:
-      memoizerific: 1.11.3
-      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
-
-  storybook@11.0.7(@types/react@19.3.4)(react@19.3.1):
->>>>>>> bb9333e0805 (chore(devdeps): update non-major devdependencies)
+  storybook@11.1.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
@@ -15715,7 +15578,7 @@ snapshots:
   unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.69.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      '@rolldown/pluginutils': 1.1.1
+      '@rolldown/pluginutils': 1.1.2
       picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
