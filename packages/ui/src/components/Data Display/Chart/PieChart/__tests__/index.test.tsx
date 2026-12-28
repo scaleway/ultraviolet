@@ -13,41 +13,49 @@ import {
 describe('pieChart', () => {
   it('renders correctly with no props', () => {
     const { asFragment } = renderWithTheme(<PieChart />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with data', () => {
     const { asFragment } = renderWithTheme(<PieChart data={data} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with data and content', () => {
     const { asFragment } = renderWithTheme(<PieChart content="Test" data={data} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with legend', () => {
     const { asFragment } = renderWithTheme(<PieChart data={dataWithLegends} withLegend />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with detailed legend', () => {
     const { asFragment } = renderWithTheme(<PieChart data={dataWithLegendsAndDetails} withLegend />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('displays a header above the legend to display the unit', () => {
     renderWithTheme(<PieChart data={dataWithLegendsAndDetails} legendHeader="Euro (€)" withLegend />)
+
     expect(screen.getByText('Euro (€)')).toBeVisible()
   })
 
   it('renders correctly with detailed legend and discount', () => {
     const { asFragment } = renderWithTheme(<PieChart data={dataWithLegendsDetailsAndDiscount} withLegend />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with empty legend placeholder', () => {
     const { asFragment } = renderWithTheme(<PieChart emptyLegend="I am a legend" withLegend />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -67,6 +75,7 @@ describe('pieChart', () => {
     const id = `chart-legend-${dataWithLegendsAndDetails[0].id}`
     await userEvent.unhover(screen.getByTestId(id))
     await userEvent.hover(screen.getByTestId(id))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -76,6 +85,7 @@ describe('pieChart', () => {
     const id = `chart-legend-${dataWithLegendsAndDetails[0].id}`
     fireEvent.blur(screen.getByTestId(id))
     fireEvent.focus(screen.getByTestId(id))
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

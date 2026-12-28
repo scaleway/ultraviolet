@@ -136,6 +136,7 @@ describe('modal - A11y', { tags: ['a11y'] }, () => {
       await userEvent.keyboard('{Escape}')
 
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
       expect(trigger).toHaveFocus()
     })
 
@@ -144,11 +145,13 @@ describe('modal - A11y', { tags: ['a11y'] }, () => {
       const trigger = screen.getByRole('button', { name: 'Open programmatic modal' })
 
       await userEvent.click(trigger)
+
       expect(screen.getByRole('dialog')).toBeVisible()
 
       await userEvent.keyboard('{Escape}')
 
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
       expect(trigger).toHaveFocus()
     })
   })

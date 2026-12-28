@@ -9,12 +9,14 @@ describe('tooltip', () => {
   describe('wrapper div', () => {
     it('should render a focusable wrapper div around the children if a text is provided', () => {
       const { asFragment, container } = renderWithTheme(<Tooltip text="test">Hover me</Tooltip>, 'light')
+
       expect(container.querySelector('[tabindex="0"]')).toBeDefined()
       expect(asFragment()).toMatchSnapshot()
     })
 
     it('should render the children directly if no text is provided', () => {
       const { asFragment } = renderWithTheme(<Tooltip>Hover me</Tooltip>, 'light')
+
       expect(asFragment()).toMatchSnapshot()
     })
 
@@ -27,12 +29,14 @@ describe('tooltip', () => {
         </Tooltip>,
         'light',
       )
+
       expect(container.querySelector('[tabindex="0"]')).toBeNull()
       expect(asFragment()).toMatchSnapshot()
     })
 
     it('should not add a wrapper div if the children are a function', () => {
       const { asFragment } = renderWithTheme(<Tooltip>{() => <span>Hover me</span>}</Tooltip>, 'light')
+
       expect(asFragment()).toMatchSnapshot()
     })
   })
@@ -44,15 +48,18 @@ describe('tooltip', () => {
           <p data-testid="children">Hover me</p>
         </Tooltip>,
       )
+
       expect(screen.queryByText('test success!')).not.toBeInTheDocument()
 
       const input = screen.getByTestId('children')
       await userEvent.hover(input)
 
       const tooltipPortal = screen.getByRole('tooltip', { name: 'test success!' })
+
       expect(tooltipPortal).toBeVisible()
 
       await userEvent.unhover(input)
+
       expect(tooltipPortal).not.toBeVisible()
     })
 
@@ -71,6 +78,7 @@ describe('tooltip', () => {
       await userEvent.hover(input)
 
       const tooltipPortal = screen.getByRole('tooltip', { name: 'test success!' })
+
       expect(tooltipPortal).toBeVisible()
     })
 
@@ -93,6 +101,7 @@ describe('tooltip', () => {
       )
 
       await userEvent.hover(screen.getByText('Hover me'))
+
       expect(onOpenChange).toHaveBeenCalledWith(true)
     })
   })
@@ -109,10 +118,12 @@ describe('tooltip', () => {
       )
 
       const trigger = screen.getByRole('button', { name: 'the label' })
+
       expect(screen.getByRole('tooltip', { name: 'the label' })).toBeVisuallyHidden()
       expect(within(portalTarget).queryByRole('tooltip')).toBeNull()
 
       await userEvent.hover(trigger)
+
       expect(within(portalTarget).getByRole('tooltip', { name: 'the label' })).toBeVisible()
     })
   })
@@ -129,6 +140,7 @@ describe('tooltip', () => {
       await userEvent.hover(input)
 
       const tooltipPortal = screen.getByRole('tooltip', { name: 'test success!' })
+
       expect(tooltipPortal).toHaveStyle('max-width: 100px')
     })
 
@@ -145,6 +157,7 @@ describe('tooltip', () => {
         await userEvent.hover(children)
 
         const tooltipPortal = screen.getByRole('tooltip', { name: 'test success!' })
+
         expect(tooltipPortal).toBeVisible()
         expect(tooltipPortal).toHaveAttribute('data-placement', placement)
       },

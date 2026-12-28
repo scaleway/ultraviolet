@@ -21,6 +21,7 @@ describe(shuffle, () => {
     const result = shuffle(input)
 
     expect(result).toHaveLength(input.length)
+
     for (const char of ['a', 'b', 'c', 'd', 'e', 'f']) {
       expect(result).toContain(char)
     }
@@ -37,6 +38,7 @@ describe(shuffle, () => {
     const result = shuffle(input)
 
     expect(result).toHaveLength(input.length)
+
     for (const char of ['👨‍👩‍👧‍👦', 'a', 'b', 'c']) {
       expect(result).toContain(char)
     }

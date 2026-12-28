@@ -11,6 +11,7 @@ describe('textArea', () => {
       Object.defineProperty(original(elt), 'lineHeight', { value: '16px' }),
     )
   })
+
   afterEach(() => {
     vi.restoreAllMocks()
   })
@@ -27,9 +28,12 @@ describe('textArea', () => {
     renderWithTheme(<TextArea label="Test" onChange={onChange} value="test" />)
 
     const textarea = screen.getByLabelText<HTMLTextAreaElement>('Test')
+
     expect(textarea.value).toBe('test')
+
     // userEvent.type do not work here at the moment
     fireEvent.change(textarea, { target: { value: 'another value' } })
+
     expect(onChange).toHaveBeenCalledWith('another value')
   })
 
@@ -39,39 +43,48 @@ describe('textArea', () => {
     renderWithTheme(<TextArea clearable label="Test" onChange={onChange} value="test" />)
 
     const textarea = screen.getByLabelText<HTMLTextAreaElement>('Test')
+
     expect(textarea.value).toBe('test')
+
     const clearableButton = screen.getByRole('button', { name: 'clear value' })
     await userEvent.click(clearableButton)
+
     expect(onChange).toHaveBeenCalledWith('')
   })
 
   it('should render correctly when input is disabled', () => {
     const { asFragment } = renderWithTheme(<TextArea disabled label="Test" onChange={() => {}} value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly when input is readOnly', () => {
     const { asFragment } = renderWithTheme(<TextArea label="Test" onChange={() => {}} readOnly value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly when it is required', () => {
     const { asFragment } = renderWithTheme(<TextArea label="Test" onChange={() => {}} required value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with maxlength', () => {
     const { asFragment } = renderWithTheme(<TextArea label="Test" maxLength={3} onChange={() => {}} value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly when input has a success sentiment', () => {
     const { asFragment } = renderWithTheme(<TextArea label="Test" onChange={() => {}} success="success" value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly when input  has a error sentiment', () => {
     const { asFragment } = renderWithTheme(<TextArea error="success" label="Test" onChange={() => {}} value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -79,6 +92,7 @@ describe('textArea', () => {
     const { asFragment } = renderWithTheme(
       <TextArea error="success" label="Test" onChange={() => {}} rows="auto" value="test" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -86,6 +100,7 @@ describe('textArea', () => {
     const { asFragment } = renderWithTheme(
       <TextArea error="success" label="Test" maxRows={3} onChange={() => {}} value="test" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -93,6 +108,7 @@ describe('textArea', () => {
     const { asFragment } = renderWithTheme(
       <TextArea error="success" label="Test" maxRows={3} onChange={() => {}} rows={2} value="test" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -149,6 +165,7 @@ describe('textArea', () => {
 
   it.each(['small', 'medium', 'large'] as const)(`renders correctly with size %s`, size => {
     const { asFragment } = renderWithTheme(<TextArea label="Test" onChange={() => {}} value="test" size={size} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

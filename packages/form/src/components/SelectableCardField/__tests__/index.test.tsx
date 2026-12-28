@@ -11,6 +11,7 @@ describe('selectableCardField', () => {
         Radio field
       </SelectableCardField>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -21,6 +22,7 @@ describe('selectableCardField', () => {
       </SelectableCardField>,
     )
     const input = screen.getByRole('radio', { hidden: true })
+
     expect(input).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -33,6 +35,7 @@ describe('selectableCardField', () => {
       { defaultValues: { test: 'checked' } },
     )
     const input = screen.getByRole('radio', { hidden: true })
+
     expect(input).toBeChecked()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -56,11 +59,16 @@ describe('selectableCardField', () => {
     )
     const input = screen.getByRole('radio', { hidden: true })
     act(() => input.focus())
-    expect(onFocus).toHaveBeenCalledOnce()
+
+    expect(onFocus).toHaveBeenCalledTimes(1)
+
     await userEvent.click(input)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+
     act(() => input.blur())
-    expect(onBlur).toHaveBeenCalledOnce()
+
+    expect(onBlur).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -75,6 +83,7 @@ describe('selectableCardField', () => {
       </>,
     )
     await userEvent.click(screen.getAllByRole('button')[1])
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

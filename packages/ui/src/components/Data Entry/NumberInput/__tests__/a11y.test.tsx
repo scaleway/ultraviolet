@@ -15,6 +15,7 @@ describe('numberInput - A11y', { tags: ['a11y'] }, () => {
     renderWithTheme(<NumberInput label="Quantity" error="Invalid quantity" />)
 
     const input = screen.getByRole('spinbutton', { name: 'Quantity' })
+
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(input).toHaveAccessibleDescription('Invalid quantity')
   })
@@ -43,7 +44,9 @@ describe('numberInput - A11y', { tags: ['a11y'] }, () => {
     const { container } = renderWithTheme(<NumberInput label="Quantity" error success />)
 
     const icons = container.querySelectorAll('svg')
+
     expect(icons.length).toBeGreaterThan(0)
+
     for (const icon of icons) {
       expect(icon).toHaveAttribute('aria-hidden', 'true')
     }

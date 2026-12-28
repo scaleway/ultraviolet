@@ -50,9 +50,9 @@ Choose the highest query that works, in this order:
 - Tests live in `src/components/<Name>/__tests__/*.test.tsx` (or `*.test.ts` for pure utils).
 - Use `renderWithTheme` from `@utils/test` to render within the theme provider:
   ```tsx
-  import { renderWithTheme } from '@utils/test'
   import { screen } from '@testing-library/react'
   import { userEvent } from '@testing-library/user-event'
+  import { renderWithTheme } from '@utils/test'
 
   it('submits on click', async () => {
     const onClick = vi.fn()

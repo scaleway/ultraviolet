@@ -7,6 +7,7 @@ describe('estimateCost - index', () => {
   beforeEach(() => {
     setupIntersectionMocking(vi.fn)
   })
+
   afterEach(() => {
     resetIntersectionMocking()
   })
@@ -145,6 +146,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -156,6 +158,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -167,6 +170,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -178,6 +182,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -189,6 +194,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -200,6 +206,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -223,6 +230,7 @@ describe('estimateCost - index', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 

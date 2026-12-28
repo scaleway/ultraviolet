@@ -18,6 +18,7 @@ describe('offerListField', () => {
         ))}
       </OfferListField>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -52,11 +53,13 @@ describe('offerListField', () => {
     )
 
     const radioJupiter = screen.getByDisplayValue('jupiter')
+
     expect(radioJupiter).toBeChecked()
 
     const radioVenus = screen.getByDisplayValue('venus')
     await userEvent.click(radioVenus)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(radioVenus).toBeChecked()
     expect(radioJupiter).not.toBeChecked()
   })

@@ -10,6 +10,7 @@ describe('form - PhoneInputField', () => {
     const { asFragment } = renderWithForm(
       <PhoneInputField label="Phone Number" name="phone" parseNumberErrorMessage="Invalid phone number" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -44,7 +45,7 @@ describe('form - PhoneInputField', () => {
     await userEvent.type(phoneInput, '+33612345678')
     await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
     await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledOnce()
+      expect(onSubmit).toHaveBeenCalledTimes(1)
     })
   })
 
@@ -83,6 +84,7 @@ describe('form - PhoneInputField', () => {
         phone: '+1 202-555-1234',
       })
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -119,6 +121,7 @@ describe('form - PhoneInputField', () => {
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledTimes(0)
     })
+
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription("This doesn't appear to be a valid phone number.")
   })
 
@@ -126,6 +129,7 @@ describe('form - PhoneInputField', () => {
     const { asFragment } = renderWithForm(
       <PhoneInputField disabled label="Phone Number" name="phone" parseNumberErrorMessage="Invalid phone number" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

@@ -13,9 +13,9 @@ pnpm add @ultraviolet/nextjs
 In you NextJS project you can implement the following:
 
 ```tsx
+import { ThemeRegistry } from '@ultraviolet/nextjs'
 // app/layout.tsx
 import { consoleLightTheme } from '@ultraviolet/themes'
-import { ThemeRegistry } from '@ultraviolet/nextjs'
 import { Button } from '@ultraviolet/ui'
 import { ReactNode } from 'react'
 import '@ultraviolet/ui/styles'

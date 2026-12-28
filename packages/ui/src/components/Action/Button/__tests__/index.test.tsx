@@ -38,6 +38,7 @@ describe('button', () => {
       )
 
       await userEvent.hover(screen.getByRole('button'))
+
       expect(asFragment).toMatchSnapshot()
     })
 
@@ -74,9 +75,12 @@ describe('button', () => {
       </Button>,
     )
     await userEvent.click(screen.getByRole('button'))
-    expect(onPointerDown).toHaveBeenCalledOnce()
+
+    expect(onPointerDown).toHaveBeenCalledTimes(1)
+
     await userEvent.keyboard('a')
-    expect(onKeyDown).toHaveBeenCalledOnce()
+
+    expect(onKeyDown).toHaveBeenCalledTimes(1)
 
     expect(asFragment).toMatchSnapshot()
   })
@@ -153,6 +157,7 @@ describe('button', () => {
       renderWithTheme(<Button tooltipLabel="More info">Hello</Button>)
 
       const trigger = screen.getByRole('button', { name: 'More info' })
+
       expect(trigger).not.toHaveAccessibleDescription()
     })
 
@@ -160,9 +165,11 @@ describe('button', () => {
       renderWithTheme(<Button tooltipDescription="Helpful text">Hello</Button>)
 
       const trigger = screen.getByRole('button', { name: 'Hello' })
+
       expect(trigger).not.toHaveAccessibleDescription()
 
       await userEvent.hover(trigger)
+
       expect(trigger).toHaveAccessibleDescription('Helpful text')
       expect(trigger).toHaveAccessibleName('Hello')
     })
@@ -175,6 +182,7 @@ describe('button', () => {
       )
 
       const trigger = screen.getByRole('button', { name: 'the label' })
+
       expect(trigger).not.toHaveAccessibleDescription()
     })
 
@@ -182,9 +190,11 @@ describe('button', () => {
       renderWithTheme(<Button tooltip="legacy tooltip">Hello</Button>)
 
       const trigger = screen.getByRole('button', { name: 'Hello' })
+
       expect(trigger).not.toHaveAccessibleDescription()
 
       await userEvent.hover(trigger)
+
       expect(trigger).toHaveAccessibleDescription('legacy tooltip')
     })
   })
@@ -198,6 +208,7 @@ describe('button', () => {
       )
 
       const trigger = screen.getByRole('button', { name: 'Edit item' })
+
       expect(trigger).toBeInTheDocument()
       expect(screen.getByText('Edit item')).toBeVisuallyHidden()
     })
@@ -282,6 +293,7 @@ describe('button', () => {
         )
 
         const button = screen.getByTestId('button')
+
         expect(button.className).toContain('custom-class')
       })
 
@@ -312,7 +324,8 @@ describe('button', () => {
         )
 
         await userEvent.click(screen.getByRole('link', { name: 'About' }))
-        expect(onClick).toHaveBeenCalledOnce()
+
+        expect(onClick).toHaveBeenCalledTimes(1)
       })
 
       it('render correctly with render prop and fullWidth', () =>
@@ -339,6 +352,7 @@ describe('button', () => {
 
         const buttonLink = screen.getByRole('link', { name: 'About' })
         await userEvent.click(buttonLink)
+
         expect(buttonLink.className).toContain('button-class')
       })
 
@@ -363,7 +377,8 @@ describe('button', () => {
 
         const buttonLink = screen.getByRole('link', { name: 'About' })
         await userEvent.click(buttonLink)
-        expect(onClick).toHaveBeenCalledOnce()
+
+        expect(onClick).toHaveBeenCalledTimes(1)
       })
     })
   })

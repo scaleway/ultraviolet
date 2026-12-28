@@ -14,6 +14,7 @@ describe('fileInput', () => {
 
   it('renders correctly', () => {
     const { asFragment } = renderWithTheme(<FileInput helper="helper" label="label" title="title" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -23,11 +24,13 @@ describe('fileInput', () => {
         test
       </FileInput>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly small', () => {
     const { asFragment } = renderWithTheme(<FileInput label="label" size="small" title="title" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -37,6 +40,7 @@ describe('fileInput', () => {
         <FileInput.List />
       </FileInput>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -46,11 +50,13 @@ describe('fileInput', () => {
         <FileInput.List />
       </FileInput>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with bottom', () => {
     const { asFragment } = renderWithTheme(<FileInput aria-label="label" bottom={<FileInput.List />} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -90,9 +96,11 @@ describe('fileInput', () => {
     const closeButton = screen.getByTestId('remove-sound.mp3')
 
     expect(soundMp3File).toBeInTheDocument()
+
     await userEvent.click(closeButton)
+
     expect(soundMp3File).not.toBeInTheDocument()
-    expect(onDelete).toHaveBeenCalledOnce()
+    expect(onDelete).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -109,7 +117,9 @@ describe('fileInput', () => {
     const closeButton = screen.getByTestId('remove-sound.mp3')
 
     expect(soundMp3File).toBeInTheDocument()
+
     await userEvent.click(closeButton)
+
     expect(soundMp3File).not.toBeInTheDocument()
     expect(onChange).toHaveBeenCalled()
 
@@ -209,6 +219,7 @@ describe('fileInput', () => {
     const dragContainer = screen.getByTestId('drag-container')
     fireEvent.dragOver(dragContainer)
     fireEvent.drop(dragContainer)
+
     expect(defaultcontent).toBeVisible()
 
     expect(asFragment()).toMatchSnapshot()
@@ -233,6 +244,7 @@ describe('fileInput', () => {
 
     const defaultcontent = screen.getByText('nodrag')
     fireEvent.dragOver(defaultcontent)
+
     expect(defaultcontent).toBeVisible()
 
     expect(asFragment()).toMatchSnapshot()
@@ -266,6 +278,7 @@ describe('fileInput', () => {
     )
 
     const added = screen.getByTestId('upload.png')
+
     expect(added).toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -293,6 +306,7 @@ describe('fileInput', () => {
     expect(onChangeFiles).toHaveBeenCalledWith(expect.arrayContaining([expect.objectContaining({ name: 'dnd.png' })]))
 
     const added = screen.getByTestId('dnd.png')
+
     expect(added).toBeInTheDocument()
   })
 
@@ -413,6 +427,7 @@ describe('fileInput', () => {
     renderWithTheme(<FileInput id={customId} label={label} title="title" />)
 
     const inputElement = screen.getByLabelText(label)
+
     expect(inputElement).toHaveAttribute('id', customId)
   })
 
@@ -421,6 +436,7 @@ describe('fileInput', () => {
     renderWithTheme(<FileInput label={label} title="title" />)
 
     const inputElement = screen.getByLabelText(label)
+
     expect(inputElement).toHaveAttribute('id')
   })
 

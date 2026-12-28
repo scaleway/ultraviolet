@@ -57,6 +57,7 @@ describe('key', () => {
     renderWithTheme(<Key data-testid="key">{key}</Key>)
 
     const element = screen.getByTestId('key')
+
     expect(element.textContent).toBe(KEYS_MATCH[key as keyof typeof KEYS_MATCH])
   })
 })

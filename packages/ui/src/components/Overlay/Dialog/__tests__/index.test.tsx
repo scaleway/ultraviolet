@@ -38,9 +38,11 @@ describe('dialog', () => {
     )
 
     const disclosure = screen.getByRole('button', { name: 'Open Dialog' })
+
     expect(screen.queryByRole('heading', { name: 'Title Test' })).not.toBeInTheDocument()
 
     await userEvent.click(disclosure)
+
     expect(screen.getByRole('heading', { name: 'Title Test' })).toBeVisible()
 
     const cancelButton = screen.getByRole('button', { name: 'Cancel' })
@@ -57,6 +59,7 @@ describe('dialog', () => {
 
     const button = screen.getByRole('button', { name: 'Cancel' })
     await userEvent.click(button)
-    expect(onClick).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 })

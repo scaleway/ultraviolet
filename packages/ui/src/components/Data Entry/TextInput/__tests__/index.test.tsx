@@ -18,8 +18,11 @@ describe('textInput', () => {
     renderWithTheme(<TextInput label="Test" onChange={onChange} onChangeValue={onChangeValue} value="test" />)
 
     const textarea = screen.getByRole<HTMLInputElement>('textbox', { name: 'Test' })
+
     expect(textarea.value).toBe('test')
+
     fireEvent.change(textarea, { target: { value: 'another value' } })
+
     expect(onChange).toHaveBeenCalled()
     expect(onChangeValue).toHaveBeenCalledWith('another value')
   })
@@ -30,9 +33,12 @@ describe('textInput', () => {
     renderWithTheme(<TextInput clearable label="Test" onChange={onChange} value="test" />)
 
     const textarea = screen.getByRole<HTMLInputElement>('textbox', { name: 'Test' })
+
     expect(textarea.value).toBe('test')
+
     const clearableButton = screen.getByRole('button', { name: 'Clear Test' })
     await userEvent.click(clearableButton)
+
     expect(onChange).toHaveBeenCalledWith({
       type: 'change',
       currentTarget: { value: '' },

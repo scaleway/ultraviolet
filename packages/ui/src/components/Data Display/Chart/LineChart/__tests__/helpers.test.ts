@@ -145,6 +145,7 @@ describe('line Chart', () => {
       expect(getMax(errorValues)).toBe(0)
     })
   })
+
   describe(getAverage, () => {
     it('should return the average value', () => {
       expect(getAverage(values)).toBe(48.4)
@@ -162,6 +163,7 @@ describe('line Chart', () => {
       expect(getAverage(errorValues)).toBe(0)
     })
   })
+
   describe(getCurrent, () => {
     it('should return the last value', () => {
       expect(getCurrent(values)).toBe(20)
@@ -175,6 +177,7 @@ describe('line Chart', () => {
       expect(getCurrent(errorValues)).toBe(0)
     })
   })
+
   describe(getSelected, () => {
     it('should remove label already selected', () => {
       expect(getSelected('one', 0, ['one0', 'two1'])).toStrictEqual(['two1'])

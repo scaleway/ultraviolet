@@ -58,6 +58,7 @@ describe('tagLink', () => {
     )
 
     await userEvent.click(screen.getByRole('button', { name: 'Remove tag label: link' }))
+
     expect(onClose).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
@@ -67,6 +68,7 @@ describe('tagLink', () => {
     const { asFragment } = renderWithTheme(<TagLink prefixText="label" link="link" href="example.com" copiable />)
 
     await userEvent.click(screen.getByRole('button', { name: 'Copy' }))
+
     expect(writeTextMock).toHaveBeenCalledExactlyOnceWith('link')
 
     expect(asFragment()).toMatchSnapshot()

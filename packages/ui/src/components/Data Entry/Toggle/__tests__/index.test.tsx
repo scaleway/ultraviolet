@@ -43,6 +43,7 @@ describe('toggle', () => {
       name: 'labelName',
     })
     await userEvent.click(input)
+
     expect(input).toBeChecked()
     expect(asFragment()).toMatchSnapshot()
   })

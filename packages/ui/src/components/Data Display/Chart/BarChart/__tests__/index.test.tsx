@@ -1,4 +1,3 @@
-import type * as Nivo from '@nivo/core'
 import { userEvent } from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { describe, it, vi } from 'vitest'
@@ -7,8 +6,8 @@ import { renderWithTheme, shouldMatchSnapshot } from '../../../../../__tests__/h
 import { barChartMultiData, barChartPositiveNegativeData, barChartSimpleData } from '../__stories__/mockData'
 
 // Mock the ResponsiveWrapper component
-vi.mock('@nivo/core', async importOriginal => {
-  const actual = await importOriginal<typeof Nivo>()
+vi.mock(import('@nivo/core'), async importOriginal => {
+  const actual = await importOriginal()
   return {
     ...actual,
     ResponsiveWrapper: ({ children }: ComponentProps<typeof actual.ResponsiveWrapper>) => (

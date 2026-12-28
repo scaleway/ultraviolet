@@ -68,6 +68,7 @@ describe('selectInput - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<SelectInput label="Label" options={dataUnGrouped} />)
 
       const combobox = screen.getByRole('combobox', { name: 'Label' })
+
       expect(combobox).toHaveAttribute('aria-haspopup', 'listbox')
 
       await userEvent.click(combobox)
@@ -77,6 +78,7 @@ describe('selectInput - A11y', { tags: ['a11y'] }, () => {
       })
 
       const listbox = screen.getByRole('listbox', { name: 'Label' })
+
       expect(combobox).toHaveAttribute('aria-controls', listbox.id)
       expect(combobox).toHaveAttribute('aria-expanded', 'true')
     })
@@ -85,17 +87,20 @@ describe('selectInput - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<SelectInput error="Something went wrong" label="Label" options={dataUnGrouped} required />)
 
       const combobox = screen.getByRole('combobox', { name: 'Label' })
+
       expect(combobox).toHaveAttribute('aria-required', 'true')
       expect(combobox).toHaveAttribute('aria-invalid', 'true')
     })
 
     it('should have anx accessible name from the visible label', () => {
       renderWithTheme(<SelectInput label="Pick a planet" options={dataUnGrouped} />)
+
       expect(screen.getByRole('combobox', { name: 'Pick a planet' })).toBeInTheDocument()
     })
 
     it('should have an accessible name from accessibleLabel when no label is provided', () => {
       renderWithTheme(<SelectInput accessibleLabel="Pick a planet" options={dataUnGrouped} />)
+
       expect(screen.getByRole('combobox', { name: 'Pick a planet' })).toBeInTheDocument()
     })
   })
@@ -118,6 +123,7 @@ describe('selectInput - A11y', { tags: ['a11y'] }, () => {
 
       const mercury = screen.getByRole('option', { name: /mercury/i })
       const venus = screen.getByRole('option', { name: /venus/i })
+
       expect(mercury).toHaveFocus()
       expect(mercury).toHaveAttribute('tabindex', '0')
       expect(venus).toHaveAttribute('tabindex', '-1')
@@ -154,6 +160,7 @@ describe('selectInput - A11y', { tags: ['a11y'] }, () => {
       })
 
       const listbox = screen.getByRole('listbox', { name: 'Label' })
+
       expect(within(listbox).queryByRole('checkbox')).not.toBeInTheDocument()
     })
   })

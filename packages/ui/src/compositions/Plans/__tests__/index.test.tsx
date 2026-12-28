@@ -33,6 +33,7 @@ describe('plans', () => {
     const hint = screen.getByTestId('hint-popover')
     await userEvent.click(hint)
     const popover = screen.getByRole('dialog', { name: 'more details' })
+
     expect(popover).toBeVisible()
     expect(popover).toHaveTextContent('popover details')
 
@@ -55,7 +56,9 @@ describe('plans', () => {
     )
     const plan = screen.getByTestId('advanced')
     await userEvent.click(plan)
+
     expect(mockOnChange).toHaveBeenCalled()
+
     const plan2 = screen.getByTestId('professional-ssl')
     await userEvent.click(plan2)
     await userEvent.hover(plan)

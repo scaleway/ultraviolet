@@ -49,16 +49,20 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
       renderPopup()
 
       const trigger = screen.getByRole('button', { name: 'Open' })
+
       expect(trigger).toHaveAttribute('aria-expanded', 'false')
       expect(trigger).not.toHaveAttribute('aria-controls')
 
       await userEvent.click(trigger)
 
       const popup = screen.getByRole('dialog')
+
       expect(trigger).toHaveAttribute('aria-expanded', 'true')
       expect(trigger).toHaveAttribute('aria-controls', popup.id)
+
       // The panel fades in via an animation, so visibility settles asynchronously.
       await waitFor(() => expect(popup).toBeVisible())
+
       expect(popup).toHaveTextContent('Content')
 
       await userEvent.click(trigger)
@@ -69,6 +73,7 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
     it('should not add a tab stop on the wrapper when the trigger is focusable', () => {
       renderPopup()
       const wrapper = screen.getByRole('button', { name: 'Open' }).parentElement
+
       expect(wrapper).not.toHaveAttribute('tabindex')
       expect(wrapper).not.toHaveAttribute('role')
     })
@@ -84,6 +89,7 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
       )
 
       const wrapper = screen.getByText('Open').parentElement
+
       expect(wrapper).toHaveAttribute('tabindex', '0')
       expect(wrapper).toHaveAttribute('role', 'button')
       expect(wrapper).toHaveAttribute('aria-expanded', 'false')
@@ -92,6 +98,7 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
 
     it('should derive aria-haspopup from the panel role', () => {
       renderPopup({ panelProps: { role: 'menu' } })
+
       expect(screen.getByRole('button', { name: 'Open' })).toHaveAttribute('aria-haspopup', 'menu')
     })
 
@@ -160,6 +167,7 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
       await waitFor(
         () => {
           const content = screen.getByText('Content')
+
           expect(content).toBeVisible()
         },
         {
@@ -170,6 +178,7 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
       await userEvent.keyboard('{Escape}')
 
       await waitFor(() => expect(screen.queryByText('Content')).not.toBeInTheDocument())
+
       expect(onClose).not.toHaveBeenCalled()
 
       // The Modal listens for Escape keyup on its dialog element, so the keyup
@@ -181,7 +190,8 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
       })
 
       await userEvent.keyboard('{Escape}')
-      expect(onClose).toHaveBeenCalledOnce()
+
+      expect(onClose).toHaveBeenCalledTimes(1)
     })
 
     it('should close after an outside click and return focus to the trigger', async () => {
@@ -192,6 +202,7 @@ describe('popup - A11y', { tags: ['a11y'] }, () => {
       await waitFor(
         () => {
           const dialog = screen.getByRole('dialog')
+
           expect(dialog).toBeVisible()
         },
         { timeout: FOCUS_WAIT_TIMEOUT },

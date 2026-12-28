@@ -14,6 +14,7 @@ describe('optionSelectorField', () => {
         secondSelector={{ label: 'Second', options: secondSelectorOptions }}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -26,6 +27,7 @@ describe('optionSelectorField', () => {
         secondSelector={{ label: 'Second', options: secondSelectorOptions }}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -46,7 +48,7 @@ describe('optionSelectorField', () => {
 
     await userEvent.click(option)
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
 
     expect(asFragment()).toMatchSnapshot()

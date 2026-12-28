@@ -7,18 +7,22 @@ import { mockFormErrors, renderWithForm } from '../../../__tests__/helpers'
 describe('numberInputField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<NumberInputField name="test" value={0} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly disabled', () => {
     const { asFragment } = renderWithForm(<NumberInputField label="Value" disabled name="test" value={10} />)
     const input = screen.getByRole('spinbutton', { name: 'Value' })
+
     expect(input).toBeDisabled()
 
     const inputMinus = screen.getByRole('button', { name: 'Decrease Value' })
+
     expect(inputMinus).toBeDisabled()
 
     const inputPlus = screen.getByRole('button', { name: 'Increase Value' })
+
     expect(inputPlus).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -46,15 +50,20 @@ describe('numberInputField', () => {
 
     const numberInput = screen.getByRole('spinbutton', { name: 'Test' })
     const submit = screen.getByRole('button', { name: 'Submit' })
+
     expect(numberInput).toHaveValue(10)
+
     await userEvent.click(submit)
 
     expect(onSubmit).toHaveBeenCalledWith({
       test: 10,
     })
+
     await userEvent.clear(numberInput)
+
     expect(numberInput).toHaveValue(null)
     expect(submit).toBeDisabled()
+
     act(() => {
       resultForm.current.setValue('test', 42, { shouldValidate: true })
     })
@@ -103,7 +112,9 @@ describe('numberInputField', () => {
     const numberInput2 = screen.getByRole('spinbutton', { name: 'Test2' })
 
     const submit = screen.getByRole('button', { name: 'Submit' })
+
     expect(numberInput1).toHaveValue(10)
+
     await userEvent.click(submit)
 
     expect(onSubmit).toHaveBeenCalledWith({
@@ -113,6 +124,7 @@ describe('numberInputField', () => {
 
     await userEvent.clear(numberInput1)
     await userEvent.clear(numberInput2)
+
     expect(numberInput1).toHaveValue(null)
     expect(numberInput2).toHaveValue(null)
     expect(submit).toBeDisabled()
@@ -201,16 +213,23 @@ describe('numberInputField', () => {
 
       await userEvent.type(input, '12')
       input.blur() // trigger onBlur which updates the value with "setValueAs"
+
       expect(resultForm.current.getValues()).toStrictEqual({ test: 12 })
 
       await userEvent.click(submitButton)
+
       expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ test: 12 })
 
       await userEvent.type(input, '{backspace}')
+
       expect(resultForm.current.getValues()).toStrictEqual({ test: 1 })
+
       await userEvent.type(input, '{backspace}')
+
       expect(resultForm.current.getValues()).toStrictEqual({ test: 0 })
+
       await userEvent.type(input, '{backspace}')
+
       expect(resultForm.current.getValues()).toStrictEqual({ test: null })
     })
   })

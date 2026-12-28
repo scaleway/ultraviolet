@@ -7,11 +7,13 @@ import { renderWithForm } from '../../../__tests__/helpers'
 describe('radioField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<RadioField label="Radio field" name="test" value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with aria-label', () => {
     const { asFragment } = renderWithForm(<RadioField aria-label="Radio field" name="test" value="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -20,6 +22,7 @@ describe('radioField', () => {
       <RadioField disabled label="Radio field disabled" name="test" value="disabled" />,
     )
     const input = screen.getByRole('radio', { hidden: true })
+
     expect(input).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -29,6 +32,7 @@ describe('radioField', () => {
       defaultValues: { test: 'checked' },
     })
     const input = screen.getByRole('radio', { hidden: true })
+
     expect(input).toBeChecked()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -51,11 +55,16 @@ describe('radioField', () => {
     )
     const input = screen.getByRole('radio', { hidden: true })
     act(() => input.focus())
-    expect(onFocus).toHaveBeenCalledOnce()
+
+    expect(onFocus).toHaveBeenCalledTimes(1)
+
     await userEvent.click(input)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+
     act(() => input.blur())
-    expect(onBlur).toHaveBeenCalledOnce()
+
+    expect(onBlur).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 })

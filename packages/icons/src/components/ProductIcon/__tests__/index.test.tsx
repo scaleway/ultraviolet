@@ -34,6 +34,7 @@ describe('productIcons', () => {
     describe(productName, () => {
       it(`renders ${productName} correctly`, () => {
         const { asFragment } = render(<ProductIconComponent />)
+
         expect(asFragment()).toMatchSnapshot()
       })
 
@@ -41,6 +42,7 @@ describe('productIcons', () => {
         `renders ${productName} with custom size %s`,
         size => {
           const { asFragment } = render(<ProductIconComponent size={size} />)
+
           expect(asFragment()).toMatchSnapshot()
         },
       )
@@ -49,22 +51,26 @@ describe('productIcons', () => {
         `renders ${productName} with custom variant %s`,
         variant => {
           const { asFragment } = render(<ProductIconComponent variant={variant} />)
+
           expect(asFragment()).toMatchSnapshot()
         },
       )
 
       it(`renders ${productName} with disabled state`, () => {
         const { asFragment } = render(<ProductIconComponent disabled />)
+
         expect(asFragment()).toMatchSnapshot()
       })
 
       it(`renders ${productName} with custom className`, () => {
         const { asFragment } = render(<ProductIconComponent className="custom-class" />)
+
         expect(asFragment()).toMatchSnapshot()
       })
 
       it(`renders ${productName} with custom style`, () => {
         const { asFragment } = render(<ProductIconComponent style={{ color: 'red', cursor: 'pointer' }} />)
+
         expect(asFragment()).toMatchSnapshot()
       })
     })

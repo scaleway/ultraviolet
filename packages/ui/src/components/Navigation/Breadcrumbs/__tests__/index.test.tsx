@@ -51,12 +51,14 @@ describe('breadcrumbs', () => {
     )
     const step2 = screen.getByText('Step 2')
     await userEvent.click(step2)
-    expect(onClick).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with invalid child', () => {
     const { asFragment } = renderWithTheme(<Breadcrumbs>Invalid child</Breadcrumbs>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -70,6 +72,7 @@ describe('breadcrumbs', () => {
     )
 
     const customLink = screen.getByRole('link', { name: 'Custom Link' })
+
     expect(customLink).toHaveAttribute('data-custom-link', 'true')
     expect(customLink).toHaveAttribute('href', '/custom')
     expect(asFragment()).toMatchSnapshot()
@@ -89,8 +92,11 @@ describe('breadcrumbs', () => {
     debug()
 
     const step1Link = screen.getByRole('link', { name: 'Step 1' })
+
     expect(step1Link).toHaveAttribute('href', '/step1')
+
     const functionLink = screen.getByRole('link', { name: 'Function Render' })
+
     expect(functionLink).toHaveAttribute('href', '/function-custom')
     expect(functionLink).toHaveAttribute('data-custom-link', 'true')
   })

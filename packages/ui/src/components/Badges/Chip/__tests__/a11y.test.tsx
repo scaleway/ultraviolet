@@ -42,6 +42,7 @@ describe('chip - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Chip active>test</Chip>)
 
       const chip = screen.getByRole('button', { name: 'test' })
+
       expect(chip).toHaveAttribute('aria-pressed', 'true')
     })
 
@@ -49,6 +50,7 @@ describe('chip - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Chip>test</Chip>)
 
       const chip = screen.getByRole('button', { name: 'test' })
+
       expect(chip).toHaveAttribute('aria-pressed', 'false')
     })
 
@@ -56,6 +58,7 @@ describe('chip - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Chip disabled>test</Chip>)
 
       const chip = screen.getByRole('button', { name: 'test' })
+
       expect(chip).toBeDisabled()
     })
   })
@@ -67,12 +70,15 @@ describe('chip - A11y', { tags: ['a11y'] }, () => {
 
       const chip = screen.getByRole('button', { name: 'test' })
       await user.tab()
+
       expect(chip).toHaveFocus()
 
       await user.keyboard('{Enter}')
+
       expect(chip).toHaveAttribute('aria-pressed', 'true')
 
       await user.keyboard('{ }')
+
       expect(chip).toHaveAttribute('aria-pressed', 'false')
     })
 
@@ -82,6 +88,7 @@ describe('chip - A11y', { tags: ['a11y'] }, () => {
 
       const chip = screen.getByRole('button', { name: 'test' })
       await user.tab()
+
       expect(chip).not.toHaveFocus()
       expect(chip).toHaveAttribute('aria-pressed', 'false')
     })

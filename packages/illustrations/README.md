@@ -39,8 +39,8 @@ $ pnpm add @ultraviolet/themes
 Then you can use it like this:
 
 ```tsx
-import { ThemeProvider, theme } from '@ultraviolet/themes'
 import { DynamicIllustration } from '@ultraviolet/illustrations'
+import { ThemeProvider, theme } from '@ultraviolet/themes'
 
 const App = () => (
   <ThemeProvider theme={theme}>

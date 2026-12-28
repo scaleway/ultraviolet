@@ -57,6 +57,7 @@ describe('menu', () => {
       await userEvent.tab()
 
       expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+
       await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
     })
 
@@ -103,7 +104,9 @@ describe('menu', () => {
 
       await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
       await waitFor(() => expect(trigger).toHaveFocus())
+
       expect(trigger).toHaveAttribute('aria-expanded', 'false')
+
       await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
     })
 
@@ -122,11 +125,13 @@ describe('menu', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
       await userEvent.click(screen.getByRole('menuitem', { name: 'Open outer' }))
       await userEvent.click(await screen.findByRole('button', { name: 'Open inner' }))
+
       expect(screen.getByRole('button', { name: 'In inner' })).toHaveFocus()
 
       await userEvent.keyboard('{Escape}')
 
       await waitFor(() => expect(screen.queryByRole('button', { name: 'In inner' })).not.toBeInTheDocument())
+
       expect(screen.getByRole('button', { name: 'In outer' })).toBeVisible()
       expect(screen.getByRole('button', { name: 'Open inner' })).toHaveFocus()
     })
@@ -244,6 +249,7 @@ describe('menu', () => {
 
     const menuItem = screen.getByRole<HTMLLinkElement>('menuitem')
     await userEvent.hover(menuItem)
+
     expect(menu).toBeVisible()
 
     await userEvent.unhover(menuItem)
@@ -345,6 +351,7 @@ describe('menu', () => {
     await userEvent.type(searchInput, 'Disk')
 
     const items = screen.getAllByRole<HTMLButtonElement>('menuitem')
+
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('Disk')
   })
@@ -381,6 +388,7 @@ describe('menu', () => {
     await userEvent.type(searchInput, 'Disk')
 
     const items = screen.getAllByRole<HTMLButtonElement>('menuitem')
+
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('Disk')
   })
@@ -396,6 +404,7 @@ describe('menu', () => {
 
     await userEvent.click(menuButton)
     await userEvent.type(screen.getByRole('textbox'), 'Disk')
+
     expect(screen.getAllByRole('menuitem')).toHaveLength(1)
 
     await userEvent.click(menuButton)
@@ -440,13 +449,15 @@ describe('menu', () => {
       name: 'click me',
     })
     await userEvent.click(button)
-    expect(onClick).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
     expect(onClickMenu).toHaveBeenCalledTimes(0)
     expect(button).toBeVisible()
 
     await userEvent.click(screen.getByText('Not footer'))
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(onClickMenu).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onClickMenu).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -474,13 +485,15 @@ describe('menu', () => {
       name: 'click me',
     })
     await userEvent.click(button)
-    expect(onClick).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
     expect(onClickMenu).toHaveBeenCalledTimes(0)
     expect(button).toBeVisible()
 
     await userEvent.click(screen.getByText('Not footer'))
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(onClickMenu).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onClickMenu).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -510,18 +523,23 @@ describe('menu', () => {
       })
       await waitFor(() => expect(screen.getByRole('menuitem', { name: /Not footer/v })).toHaveFocus())
       await userEvent.click(button)
+
       expect(button).toHaveFocus()
+
       await userEvent.keyboard('[Space]')
-      expect(onKeyDown).toHaveBeenCalledOnce()
+
+      expect(onKeyDown).toHaveBeenCalledTimes(1)
       expect(onClickMenu).toHaveBeenCalledTimes(0)
       expect(button).toBeVisible()
 
       await userEvent.keyboard('[Space]')
+
       expect(onKeyDown).toHaveBeenCalledTimes(2)
 
       await userEvent.click(screen.getByText('Not footer'))
+
       expect(onKeyDown).toHaveBeenCalledTimes(2)
-      expect(onClickMenu).toHaveBeenCalledOnce()
+      expect(onClickMenu).toHaveBeenCalledTimes(1)
 
       expect(asFragment()).toMatchSnapshot()
     })
@@ -549,18 +567,23 @@ describe('menu', () => {
       })
       await waitFor(() => expect(screen.getByRole('menuitem', { name: /Not footer/v })).toHaveFocus())
       await userEvent.click(button)
+
       expect(button).toHaveFocus()
+
       await userEvent.keyboard('[Enter]')
-      expect(onKeyDown).toHaveBeenCalledOnce()
+
+      expect(onKeyDown).toHaveBeenCalledTimes(1)
       expect(onClickMenu).toHaveBeenCalledTimes(0)
       expect(button).toBeVisible()
 
       await userEvent.keyboard('[Space]')
+
       expect(onKeyDown).toHaveBeenCalledTimes(2)
 
       await userEvent.click(screen.getByText('Not footer'))
+
       expect(onKeyDown).toHaveBeenCalledTimes(2)
-      expect(onClickMenu).toHaveBeenCalledOnce()
+      expect(onClickMenu).toHaveBeenCalledTimes(1)
 
       expect(asFragment()).toMatchSnapshot()
     })
@@ -588,6 +611,7 @@ describe('menu', () => {
 
       const nestedElement = screen.getByRole('menuitem', { name: 'SubMenu click' })
       await userEvent.hover(nestedElement)
+
       expect(screen.getByRole('menuitem', { name: 'hi!' })).toBeVisible()
 
       expect(asFragment()).toMatchSnapshot()
@@ -647,12 +671,14 @@ describe('menu', () => {
       await userEvent.keyboard('{Escape}')
 
       await waitFor(() => expect(screen.queryByRole('menuitem', { name: 'Very nested Item' })).not.toBeInTheDocument())
+
       expect(screen.getByRole('menuitem', { name: 'Nested Item' })).toBeVisible()
       expect(parentDialog).toBeVisible()
 
       await userEvent.keyboard('{Escape}')
 
       await waitFor(() => expect(screen.queryByRole('menuitem', { name: 'Nested Item' })).not.toBeInTheDocument())
+
       expect(parentDialog).toBeVisible()
 
       await userEvent.keyboard('{Escape}')
@@ -684,14 +710,19 @@ describe('menu', () => {
 
       const nestedElement = screen.getByRole('menuitem', { name: 'SubMenu click' })
       await userEvent.keyboard('[ArrowDown]')
+
       expect(nestedElement).toHaveFocus()
+
       await userEvent.keyboard('[ArrowUp][ArrowUp]')
+
       expect(nestedElement).toHaveFocus()
+
       await userEvent.keyboard('[ArrowRight]')
 
       const nestedMenu = screen.getByRole('menuitem', { name: 'hi!' })
       await waitFor(() => expect(nestedMenu).toHaveFocus())
       await userEvent.keyboard('[ArrowLeft]')
+
       expect(nestedElement).toHaveFocus()
       expect(nestedMenu).not.toBeInTheDocument()
       expect(asFragment()).toMatchSnapshot()
@@ -745,10 +776,12 @@ describe('menu', () => {
 
       const innerTrigger = screen.getByRole('button', { name: 'Inner menu' })
       await userEvent.hover(innerTrigger)
+
       expect(screen.queryByRole('menuitem', { name: 'Inner item' })).not.toBeInTheDocument()
 
       await userEvent.click(innerTrigger)
       const innerItem = await screen.findByRole('menuitem', { name: 'Inner item' })
+
       expect(innerItem).toBeVisible()
     })
 
@@ -768,6 +801,7 @@ describe('menu', () => {
       const parentPanel = screen.getByRole('menuitem', { name: 'Submenu' }).closest('[role="dialog"]')
       await userEvent.click(await screen.findByRole('menuitem', { name: 'Open modal' }))
       await waitFor(() => expect(screen.getByRole('button', { name: 'In Modal' })).toHaveFocus())
+
       // The whole menu tree, not only the submenu, is hidden while the dialog is open.
       expect(parentPanel).toHaveAttribute('hidden')
       expect(parentPanel).toHaveAttribute('inert')
@@ -776,6 +810,7 @@ describe('menu', () => {
 
       await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
       await waitFor(() => expect(screen.queryAllByRole('menu')).toHaveLength(0))
+
       expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus()
     })
   })
@@ -909,6 +944,7 @@ describe('menu', () => {
       await userEvent.click(screen.getByRole('menuitem', { name: 'Submenu' }))
 
       const nestedItem = await screen.findByRole('menuitem', { name: 'Nested item' })
+
       expect(nestedItem).toBeVisible()
       // The parent menu stays open.
       expect(screen.getByRole('menuitem', { name: 'Submenu' })).toBeVisible()
@@ -928,6 +964,7 @@ describe('menu', () => {
       await userEvent.click(await screen.findByRole('menuitem', { name: 'Nested item' }))
 
       await waitFor(() => expect(screen.queryAllByRole('menu')).toHaveLength(0))
+
       expect(screen.queryByRole('menuitem', { name: 'Submenu' })).not.toBeInTheDocument()
     })
 
@@ -960,10 +997,12 @@ describe('menu', () => {
       // The popover focus trap hides the rest of the page from the accessibility
       // tree, so query the menu directly in the DOM to prove it is still open.
       const menu = document.querySelector('[role="menu"]')
+
       expect(menu).toBeVisible()
 
       await userEvent.click(screen.getByRole('button', { name: 'close popover Popover' }))
       await waitFor(() => expect(screen.queryByText('Popover content')).not.toBeInTheDocument())
+
       expect(screen.getByRole('menu')).toBeVisible()
     })
 
@@ -983,6 +1022,7 @@ describe('menu', () => {
       await waitFor(() => expect(screen.queryByRole('button', { name: 'In Modal' })).not.toBeInTheDocument())
 
       await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
+
       expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'true')
     })
   })

@@ -54,11 +54,13 @@ describe(useIsOverflowing, () => {
     act(() => {
       setElement(overflowElement)
     })
+
     expect(result.current[1]).toBe(true)
 
     act(() => {
       setElement(document.createElement('div'))
     })
+
     expect(result.current[1]).toBe(false)
   })
 
@@ -101,6 +103,7 @@ describe(useIsOverflowing, () => {
     act(() => {
       setElement(document.createElement('div'))
     })
+
     expect(isOverflowing).toBe(false)
   })
 })

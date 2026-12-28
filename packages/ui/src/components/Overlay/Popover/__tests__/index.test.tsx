@@ -84,9 +84,11 @@ describe('popover', () => {
 
     const trigger = screen.getByRole('button', { name: 'Open Popover' })
     await userEvent.click(trigger)
+
     expect(screen.getByRole('dialog')).toBeVisible()
 
     await userEvent.click(trigger)
+
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
@@ -153,12 +155,13 @@ describe('popover', () => {
     )
 
     const popover = screen.getByTestId('popover')
+
     expect(popover).toBeVisible()
 
     const closeButton = screen.getByRole('button', { name: 'close popover Test' })
     await userEvent.click(closeButton)
 
-    expect(onClose).toHaveBeenCalledOnce()
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it('should render visible on mount and close on click outside', async () => {
@@ -176,12 +179,13 @@ describe('popover', () => {
     )
 
     const popover = screen.getByTestId('popover')
+
     expect(popover).toBeVisible()
 
     const outsideElement = screen.getByTestId('outside-element')
     await userEvent.click(outsideElement)
 
-    expect(onClose).toHaveBeenCalledOnce()
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   // This test is made to check advanced use cases of popover with inputs inside and a modal that contains the same inputs
@@ -202,12 +206,15 @@ describe('popover', () => {
       await userEvent.click(popoverSelect)
       const popoverSelectOption = screen.getByTestId('option-option 1')
       await userEvent.click(popoverSelectOption)
+
       expect(popover).toBeVisible()
 
       await userEvent.click(popoverTextInput)
+
       expect(popover).toBeVisible()
 
       await userEvent.type(popoverTextInput, 'test')
+
       expect(popover).toBeVisible()
 
       // closes popover
@@ -227,25 +234,30 @@ describe('popover', () => {
       const buttonControlsModal = screen.getByTestId('button-modal')
       await userEvent.click(buttonControlsModal)
       const modal = screen.getByTestId('modal')
+
       expect(modal).toBeVisible()
 
       const modalSelect = screen.getAllByRole('combobox')[1]
       const modalTextInput = screen.getByTestId('modal-text-input')
 
       await userEvent.click(modalSelect)
+
       expect(modal).toBeVisible()
       expect(popover).toBeVisible()
 
       const modalSelectOption = screen.getByTestId('option-option 1')
       await userEvent.click(modalSelectOption)
+
       expect(modal).toBeVisible()
       expect(popover).toBeVisible()
 
       await userEvent.click(modalTextInput)
+
       expect(modal).toBeVisible()
       expect(popover).toBeVisible()
 
       await userEvent.type(modalTextInput, 'test')
+
       expect(modal).toBeVisible()
       expect(popover).toBeVisible()
 
@@ -254,6 +266,7 @@ describe('popover', () => {
       await waitFor(() => {
         expect(modal).not.toBeVisible()
       })
+
       expect(popover).toBeVisible()
       // oxlint-disable-next-line vitest/max-expects -- focus return is the last assertion of this interaction flow
       expect(screen.getByTestId('button-modal')).toHaveFocus()

@@ -71,6 +71,7 @@ describe('tag - A11y', { tags: ['a11y'] }, () => {
       )
 
       const button = screen.getByRole('button', { name: 'test' })
+
       expect(button).toBeDisabled()
       expect(button).not.toHaveAttribute('aria-disabled')
     })

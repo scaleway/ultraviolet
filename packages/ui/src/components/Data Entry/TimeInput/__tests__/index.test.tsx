@@ -46,21 +46,27 @@ describe('timeInput', () => {
     const seconds = screen.getByTestId('seconds-input')
 
     await userEvent.type(hours, '12')
+
     expect(hours).toHaveValue('12')
 
     await userEvent.type(seconds, '7')
+
     expect(period).toHaveFocus()
 
     await userEvent.type(period, 'p')
+
     expect(period).toHaveValue('PM')
 
     await userEvent.type(period, 'A')
+
     expect(period).toHaveValue('AM')
 
     await userEvent.type(period, 'P')
+
     expect(period).toHaveValue('PM')
 
     await userEvent.type(period, 'a')
+
     expect(period).toHaveValue('AM')
 
     expect(mockOnChange).toHaveBeenCalled()
@@ -84,17 +90,21 @@ describe('timeInput', () => {
     const seconds = screen.getByTestId('seconds-input')
 
     await userEvent.type(minutes, '3')
-    expect(mockOnChange).toHaveBeenCalledOnce()
+
+    expect(mockOnChange).toHaveBeenCalledTimes(1)
     expect(minutes).toHaveValue('03')
 
     await userEvent.type(minutes, '2')
+
     expect(minutes).toHaveValue('32')
     expect(seconds).toHaveFocus()
 
     await userEvent.type(seconds, '31')
+
     expect(seconds).toHaveValue('31')
 
     await userEvent.type(hours, '23')
+
     expect(hours).toHaveValue('23')
 
     expect(asFragment()).toMatchSnapshot()
@@ -114,7 +124,8 @@ describe('timeInput', () => {
       />,
     )
     await userEvent.click(screen.getByTestId('clear'))
-    expect(mockOnChange).toHaveBeenCalledOnce()
+
+    expect(mockOnChange).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -138,19 +149,25 @@ describe('timeInput', () => {
 
     await userEvent.click(hours)
     await userEvent.keyboard('[ArrowUp][ArrowUp]')
+
     expect(hours).toHaveValue('01')
     expect(mockOnChange).toHaveBeenCalledTimes(2)
+
     await userEvent.keyboard('[ArrowDown]')
+
     expect(hours).toHaveValue('12')
 
     await userEvent.click(period)
     await userEvent.keyboard('[ArrowDown]')
+
     expect(period).toHaveValue('PM')
 
     await userEvent.keyboard('[ArrowLeft]')
+
     expect(seconds).toHaveFocus()
 
     await userEvent.keyboard('[ArrowRight]')
+
     expect(period).toHaveFocus()
 
     expect(asFragment()).toMatchSnapshot()
@@ -175,28 +192,39 @@ describe('timeInput', () => {
 
     await userEvent.click(seconds)
     await userEvent.keyboard('[ArrowUp]')
+
     expect(seconds).toHaveValue('15')
-    expect(mockOnChange).toHaveBeenCalledOnce()
+    expect(mockOnChange).toHaveBeenCalledTimes(1)
+
     await userEvent.keyboard('[ArrowDown]')
+
     expect(seconds).toHaveValue('14')
 
     await userEvent.click(minutes)
     await userEvent.keyboard('[ArrowUp]')
+
     expect(minutes).toHaveValue('24')
+
     await userEvent.keyboard('[ArrowDown]')
+
     expect(minutes).toHaveValue('23')
 
     await userEvent.type(hours, '23')
     await userEvent.click(hours)
     await userEvent.keyboard('[ArrowUp]')
+
     expect(hours).toHaveValue('00')
+
     await userEvent.keyboard('[ArrowDown]')
+
     expect(hours).toHaveValue('23')
 
     await userEvent.keyboard('[ArrowRight]')
+
     expect(minutes).toHaveFocus()
 
     await userEvent.keyboard('[ArrowLeft]')
+
     expect(hours).toHaveFocus()
 
     expect(asFragment()).toMatchSnapshot()

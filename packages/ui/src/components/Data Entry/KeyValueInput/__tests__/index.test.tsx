@@ -27,6 +27,7 @@ describe('keyValueInput', () => {
         }}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -48,6 +49,7 @@ describe('keyValueInput', () => {
         }}
       />,
     )
+
     expect(screen.getByRole('button', { name: /add/i })).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -93,6 +95,7 @@ describe('keyValueInput', () => {
         size={size}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -120,11 +123,13 @@ describe('keyValueInput', () => {
     )
 
     expect(screen.getByRole('button', { name: /add/i })).toBeDisabled()
+
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i })
 
     for (const deleteButton of deleteButtons) {
       expect(deleteButton).not.toBeDisabled()
     }
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -151,12 +156,15 @@ describe('keyValueInput', () => {
 
     const keyInput = screen.getByRole('textbox', { name: 'key' })
     const valueInput = screen.getByRole('textbox', { name: 'value' })
+
     expect(keyInput).toBeInTheDocument()
 
     await userEvent.type(keyInput, '1')
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith([{ key: '1', value: '' }], 0, 'change')
 
     await userEvent.type(valueInput, '2')
+
     expect(onChange).toHaveBeenCalledTimes(2)
     expect(onChange).toHaveBeenCalledWith([{ key: '', value: '2' }], 0, 'change')
 
@@ -184,6 +192,7 @@ describe('keyValueInput', () => {
         }}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -214,6 +223,7 @@ describe('keyValueInput', () => {
 
     const keyInput = screen.getByRole('combobox', { name: 'key' })
     const valueInput = screen.getByRole('combobox', { name: 'value' })
+
     expect(keyInput).toBeInTheDocument()
 
     await userEvent.click(keyInput)
@@ -228,6 +238,7 @@ describe('keyValueInput', () => {
     })
 
     await userEvent.click(option1Key)
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith([{ key: 'option-1', value: '' }], 0, 'change')
 
     await userEvent.click(valueInput)
@@ -237,6 +248,7 @@ describe('keyValueInput', () => {
     })
 
     await userEvent.click(option2Value)
+
     expect(onChange).toHaveBeenCalledTimes(2)
     expect(onChange).toHaveBeenCalledWith([{ key: '', value: 'option-2' }], 0, 'change')
 
@@ -266,9 +278,11 @@ describe('keyValueInput', () => {
     )
 
     const addButton = screen.getByRole('button', { name: /add/i })
+
     expect(addButton).not.toBeDisabled()
 
     await userEvent.click(addButton)
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith(
       [
         { key: 'key1', value: 'value1' },
@@ -304,9 +318,11 @@ describe('keyValueInput', () => {
     )
 
     const deleteButton = screen.getByRole('button', { name: /delete/i })
+
     expect(deleteButton).not.toBeDisabled()
 
     await userEvent.click(deleteButton)
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith([], 0, 'remove')
 
     expect(asFragment()).toMatchSnapshot()

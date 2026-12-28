@@ -95,6 +95,7 @@ describe('searchInput', () => {
 
     await userEvent.keyboard('{Backspace}')
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
     expect(onClose).toHaveBeenCalledTimes(1)
 
     await userEvent.type(searchInputElement, 'w')
@@ -159,18 +160,21 @@ describe('searchInput', () => {
     await waitFor(() => {
       expect(childrenOne).not.toHaveFocus()
     })
+
     expect(childrenTwo).toHaveFocus()
 
     await userEvent.keyboard('{ArrowUp}')
     await waitFor(() => {
       expect(childrenTwo).not.toHaveFocus()
     })
+
     expect(childrenOne).toHaveFocus()
 
     await userEvent.keyboard('{ArrowUp}')
     await waitFor(() => {
       expect(childrenOne).not.toHaveFocus()
     })
+
     expect(childrenTwo).toHaveFocus()
 
     await userEvent.keyboard('{Escape}')
@@ -203,6 +207,7 @@ describe('searchInput', () => {
 
     await userEvent.keyboard('{Control>}k')
     await userEvent.keyboard('{Meta>}k')
+
     expect(SearchInputElement).toHaveFocus()
   })
 
@@ -230,6 +235,7 @@ describe('searchInput', () => {
     const SearchInputElement = screen.getByTestId('search-bar')
 
     await userEvent.keyboard('{Control>}{Shift>}a')
+
     expect(SearchInputElement).toHaveFocus()
   })
 

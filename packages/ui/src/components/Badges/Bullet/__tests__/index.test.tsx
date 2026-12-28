@@ -41,6 +41,7 @@ describe('bullet', () => {
     )
 
     const bullet = screen.getByTestId('test')
+
     expect(bullet).toHaveAttribute('aria-hidden', 'true')
     expect(asFragment()).toMatchSnapshot()
   })

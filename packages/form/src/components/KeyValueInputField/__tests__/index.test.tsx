@@ -28,6 +28,7 @@ describe('keyValueField', () => {
 
     const deleteButton = screen.getByRole('button', { name: /delete/i })
     await userEvent.click(deleteButton)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -49,6 +50,7 @@ describe('keyValueField', () => {
         name="test"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -71,6 +73,7 @@ describe('keyValueField', () => {
       />,
     )
     const addButton = screen.getByRole('button', { name: /add/i })
+
     expect(addButton).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -97,9 +100,11 @@ describe('keyValueField', () => {
     await userEvent.click(addButton)
 
     const input = screen.getByRole('textbox', { name: 'value' })
+
     expect(input).toBeInTheDocument()
 
     await userEvent.type(input, '2')
+
     expect(input).toHaveAccessibleDescription(/This field should match the regex/i)
     expect(input).toBeInvalid()
 
@@ -145,6 +150,7 @@ describe('keyValueField', () => {
     )
 
     const submitButton = screen.getByRole('button', { name: 'Submit' })
+
     expect(submitButton).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -182,10 +188,12 @@ describe('keyValueField', () => {
     const submitButton = screen.getByRole('button', { name: 'Submit' })
 
     await userEvent.type(keyInput, 'a')
+
     expect(keyInput).toBeValid()
     expect(submitButton).toBeEnabled()
 
     await userEvent.type(keyInput, '@')
+
     expect(keyInput).toBeInvalid()
     expect(submitButton).toBeDisabled()
 

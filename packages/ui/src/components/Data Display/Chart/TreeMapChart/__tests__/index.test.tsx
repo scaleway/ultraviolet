@@ -1,3 +1,4 @@
+import type { ResponsiveTreeMapHtml } from '@nivo/treemap'
 import { screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
@@ -31,8 +32,10 @@ type MockedResponsiveTreeMapHtmlType = {
 // that don't work properly in tests.
 // This mock renders a simplified but predictable structure that represents the data
 // accurately for snapshot testing
-vi.mock('@nivo/treemap', () => ({
-  ResponsiveTreeMapHtml: ({ data, tooltip, label }: MockedResponsiveTreeMapHtmlType) => {
+vi.mock(import('@nivo/treemap'), () => ({
+  // Nivo's component is generic (<Datum extends object>); our mock narrows the props to DataType,
+  // which can't satisfy the real signature, so the cast is needed only at this boundary.
+  ResponsiveTreeMapHtml: (({ data, tooltip, label }: MockedResponsiveTreeMapHtmlType) => {
     const [hoveredNode, setHoveredNode] = useState<MockedNodeType | null>(null)
 
     const { children } = data
@@ -79,7 +82,7 @@ vi.mock('@nivo/treemap', () => ({
         {hoveredNode && tooltip?.({ node: hoveredNode })}
       </>
     )
-  },
+  }) as unknown as typeof ResponsiveTreeMapHtml,
 }))
 
 describe('treeMapChart', () => {
@@ -99,6 +102,7 @@ describe('treeMapChart', () => {
     const { container } = renderWithTheme(<TreeMapChart data={treeMapChartSimpleData} height="400px" />, 'light')
 
     const chartContainer = container.querySelector('[style*="height"]')
+
     expect(chartContainer).toHaveStyle({ height: '400px' })
   })
 
@@ -115,6 +119,7 @@ describe('treeMapChart', () => {
 
     // Find the first node element (treemap node)
     const node = container.querySelector('[data-testid^="node."]')
+
     expect(node).toBeInTheDocument()
 
     // Hover over the node to trigger tooltip

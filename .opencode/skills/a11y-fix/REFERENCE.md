@@ -125,8 +125,8 @@ describe('component - A11y', { tags: ['a11y'] }, () => {
 Use React Testing Library and `@testing-library/user-event` for issues like focus management or keyboard navigation:
 
 ```tsx
-import { renderWithTheme } from '@utils/test'
 import userEvent from '@testing-library/user-event'
+import { renderWithTheme } from '@utils/test'
 import { describe, it, expect } from 'vitest'
 import { Component } from '..'
 

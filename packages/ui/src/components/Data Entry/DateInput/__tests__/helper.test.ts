@@ -30,20 +30,24 @@ describe('helper functions dateInput', () => {
 
   it('getPreviousMonth should work', () => {
     const beforeJan2000 = getPreviousMonth(1, 2000)
+
     expect(beforeJan2000[0]).toBe(12)
     expect(beforeJan2000[1]).toBe(1999)
 
     const beforeDec2000 = getPreviousMonth(12, 2000)
+
     expect(beforeDec2000[0]).toBe(11)
     expect(beforeDec2000[1]).toBe(2000)
   })
 
   it('getNextMonth should work', () => {
     const afterDec2000 = getNextMonth(12, 2000)
+
     expect(afterDec2000[0]).toBe(1)
     expect(afterDec2000[1]).toBe(2001)
 
     const afterNo000 = getNextMonth(11, 2000)
+
     expect(afterNo000[0]).toBe(12)
     expect(afterNo000[1]).toBe(2000)
   })

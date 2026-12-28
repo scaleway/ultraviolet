@@ -7,62 +7,74 @@ import { renderWithTheme } from '../../../../__tests__/helpers'
 describe('numberInput', () => {
   it('should renders correctly', () => {
     const { asFragment } = renderWithTheme(<NumberInput max={100} min={0} onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly disabled', () => {
     const { asFragment } = renderWithTheme(<NumberInput disabled />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly without controls', () => {
     const { asFragment } = renderWithTheme(<NumberInput controls={false} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly with label', () => {
     const { asFragment } = renderWithTheme(<NumberInput label="Label" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly with label description', () => {
     const { asFragment } = renderWithTheme(<NumberInput labelDescription={<div>label description</div>} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly with error', () => {
     const { asFragment } = renderWithTheme(<NumberInput error="This is an error" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly with success', () => {
     const { asFragment } = renderWithTheme(<NumberInput success="This is a success" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly with placeholder', () => {
     const { asFragment } = renderWithTheme(<NumberInput placeholder="Enter a value here" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly min value', () => {
     const { asFragment } = renderWithTheme(<NumberInput max={100} min={0} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should renders correctly max value', () => {
     const { asFragment } = renderWithTheme(<NumberInput max={100} min={0} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   describe('should renders correctly all sizes', () => {
     it.each(['large', 'medium', 'small'] as const)(`with size %s`, size => {
       const { asFragment } = renderWithTheme(<NumberInput max={100} min={0} size={size} />)
+
       expect(asFragment()).toMatchSnapshot()
     })
 
     it.each(['large', 'medium', 'small'] as const)(`with size %s and unit`, size => {
       const { asFragment } = renderWithTheme(<NumberInput max={100} min={0} size={size} unit="GB" />)
+
       expect(asFragment()).toMatchSnapshot()
     })
   })
@@ -98,6 +110,7 @@ describe('numberInput', () => {
 
     await userEvent.click(plus)
     await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -114,6 +127,7 @@ describe('numberInput', () => {
     input.blur()
 
     await userEvent.clear(input)
+
     expect(onChange).toHaveBeenNthCalledWith(1, minValue)
     expect(onChange).toHaveBeenNthCalledWith(2, null)
     expect(asFragment()).toMatchSnapshot()
@@ -132,6 +146,7 @@ describe('numberInput', () => {
     input.blur()
 
     await userEvent.clear(input)
+
     expect(onChange).toHaveBeenCalledTimes(2)
     expect(onChange).toHaveBeenNthCalledWith(1, 5)
     expect(onChange).toHaveBeenNthCalledWith(2, null)
@@ -152,6 +167,7 @@ describe('numberInput', () => {
 
     await userEvent.click(plus)
     await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2))
+
     expect(asFragment()).toMatchSnapshot()
   })
 

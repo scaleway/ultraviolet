@@ -14,6 +14,7 @@ describe('label - A11y', { tags: ['a11y'] }, () => {
     renderWithTheme(<Label required>Label</Label>)
 
     const asterisk = screen.getByText('*')
+
     expect(asterisk).toHaveAttribute('aria-hidden', 'true')
   })
 

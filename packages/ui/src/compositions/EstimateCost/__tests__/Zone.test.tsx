@@ -8,6 +8,7 @@ describe('estimateCost - Zone', () => {
   beforeEach(() => {
     setupIntersectionMocking(vi.fn)
   })
+
   afterEach(() => {
     resetIntersectionMocking()
   })

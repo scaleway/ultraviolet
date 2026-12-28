@@ -155,6 +155,7 @@ describe('filters', () => {
 
     await userEvent.click(screen.getByRole('combobox', { name: 'Status' }))
     await userEvent.click(screen.getByRole('option', { name: 'Inactive' }))
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ ...defaultValues, status: 'inactive' })
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ ...defaultValues, status: 'inactive' })
 
@@ -308,13 +309,16 @@ describe('filters', () => {
     )
 
     await userEvent.click(screen.getByRole('button', { name: 'All filters' }))
-    expect(onDrawerOpen).toHaveBeenCalledOnce()
+
+    expect(onDrawerOpen).toHaveBeenCalledTimes(1)
 
     await userEvent.click(screen.getByRole('radio', { name: 'Inactive' }))
+
     expect(onChange).toHaveBeenLastCalledWith({ ...defaultValues, status: 'inactive' })
     expect(onSubmit).not.toHaveBeenCalled()
 
     await userEvent.click(screen.getByRole('button', { name: 'See results' }))
+
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ ...defaultValues, status: 'inactive' })
   })
 
@@ -329,6 +333,7 @@ describe('filters', () => {
     await userEvent.click(screen.getByRole('button', { name: 'All filters' }))
 
     await userEvent.click(screen.getByRole('checkbox', { name: 'Production' }))
+
     expect(onChange).toHaveBeenLastCalledWith({ ...defaultValues, env: ['prod'] })
 
     await userEvent.click(screen.getByRole('button', { name: 'close' }))
@@ -347,11 +352,13 @@ describe('filters', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'All filters' }))
     await userEvent.click(screen.getByRole('checkbox', { name: 'Production' }))
+
     expect(onChange).toHaveBeenLastCalledWith({ ...defaultValues, env: ['prod'] })
 
     await userEvent.keyboard('{Escape}')
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
     expect(onChange).toHaveBeenLastCalledWith(defaultValues)
     expect(onSubmit).not.toHaveBeenCalled()
   })
@@ -366,11 +373,13 @@ describe('filters', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'All filters' }))
     await userEvent.click(screen.getByRole('checkbox', { name: 'Production' }))
+
     expect(onChange).toHaveBeenLastCalledWith({ ...defaultValues, env: ['prod'] })
 
     await userEvent.click(screen.getByRole('dialog').parentElement!)
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
     expect(onChange).toHaveBeenLastCalledWith(defaultValues)
     expect(onSubmit).not.toHaveBeenCalled()
   })
@@ -410,18 +419,22 @@ describe('filters', () => {
     await userEvent.click(screen.getByRole('button', { name: 'All filters' }))
 
     const drawer = screen.getByRole('dialog')
+
     expect(drawer).toBeVisible()
 
     const clearAllButton = within(drawer).getByRole('button', { name: 'Clear all' })
+
     expect(clearAllButton).toBeDisabled()
 
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('checkbox', { name: 'Production' }))
+
     expect(screen.getByRole('button', { name: 'Clear' })).toBeVisible()
     expect(clearAllButton).not.toBeDisabled()
 
     await userEvent.click(screen.getByRole('checkbox', { name: 'Production' }))
+
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument()
   })
 

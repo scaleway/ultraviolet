@@ -18,6 +18,7 @@ describe('richTextInput', () => {
     const { asFragment } = renderWithTheme(<RichTextInput aria-label="Test" onChange={onChange} value="test" />)
 
     const doc = screen.getByRole('textbox')
+
     expect(doc.textContent).toContain('test')
 
     expect(asFragment()).toMatchSnapshot()
@@ -90,6 +91,7 @@ describe('richTextInput', () => {
     const doc = screen.getByRole('textbox')
     fireEvent.focus(doc)
     await userEvent.type(doc, 'a')
+
     expect(onChange).not.toHaveBeenCalled()
   })
 
@@ -101,6 +103,7 @@ describe('richTextInput', () => {
     const doc = screen.getByRole('textbox')
     fireEvent.focus(doc)
     await userEvent.type(doc, 'a')
+
     expect(onChange).not.toHaveBeenCalled()
   })
 
@@ -111,6 +114,7 @@ describe('richTextInput', () => {
     renderWithTheme(<RichTextInput label="Test" onChange={onChange} success={successMessage} value="test" />)
 
     const doc = screen.getByRole('textbox')
+
     expect(doc).toHaveAccessibleDescription(successMessage)
   })
 
@@ -121,6 +125,7 @@ describe('richTextInput', () => {
     renderWithTheme(<RichTextInput label="Test" onChange={onChange} error={errorMessage} value="test" />)
 
     const doc = screen.getByRole('textbox')
+
     expect(doc).toBeInvalid()
     expect(doc).toHaveAccessibleDescription(errorMessage)
   })
@@ -132,6 +137,7 @@ describe('richTextInput', () => {
     renderWithTheme(<RichTextInput helper={helperMessage} label="Test" onChange={onChange} value="test" />)
 
     const doc = screen.getByRole('textbox')
+
     expect(doc).toHaveAccessibleDescription(helperMessage)
   })
 
@@ -145,6 +151,7 @@ describe('richTextInput', () => {
     )
 
     const doc = screen.getByRole('textbox')
+
     expect(doc).toHaveAccessibleDescription(successMessage)
   })
 
@@ -158,6 +165,7 @@ describe('richTextInput', () => {
     )
 
     const doc = screen.getByRole('textbox')
+
     expect(doc).toHaveAccessibleDescription(errorMessage)
   })
 

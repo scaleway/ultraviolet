@@ -10,6 +10,7 @@ const alpha = /^[a-zA-Z]*$/u
 describe('tagInputField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<TagInputField name="test" placeholder="placeholder" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -21,6 +22,7 @@ describe('tagInputField', () => {
       </>,
       { defaultValues: { test: ['4'] } },
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -38,8 +40,9 @@ describe('tagInputField', () => {
 
     await userEvent.click(screen.getByText('Submit'))
     await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledOnce()
+      expect(onSubmit).toHaveBeenCalledTimes(1)
     })
+
     expect(onSubmit.mock.calls[0][0]).toStrictEqual({
       test: ['First'],
     })

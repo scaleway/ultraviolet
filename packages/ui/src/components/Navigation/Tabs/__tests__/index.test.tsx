@@ -7,6 +7,7 @@ import { Link } from '../../../Action/Link'
 describe('tabs', () => {
   it('renders correctly', () => {
     const { asFragment } = renderWithTheme(<Tabs onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -67,6 +68,7 @@ describe('tabs', () => {
       value: 500,
     })
     fireEvent.scroll(screen.getByRole('tablist'), {})
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -88,6 +90,7 @@ describe('tabs', () => {
         </Tabs.Menu>
       </Tabs>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -143,14 +146,21 @@ describe('tabs', () => {
       </Tabs>,
     )
     fireEvent.keyDown(screen.getByText('First'), { code: 'Enter' })
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+
     fireEvent.keyDown(screen.getByText('Second'), { code: 'Enter' })
+
     expect(onChange).toHaveBeenCalledTimes(2)
+
     onChange.mockReset()
 
     fireEvent.keyDown(screen.getByText('Disabled'), { code: 'Enter' })
+
     expect(onChange).not.toHaveBeenCalled()
+
     fireEvent.keyDown(screen.getByText('No value'), { code: 'Enter' })
+
     expect(onChange).not.toHaveBeenCalled()
     expect(onFirstTabClick).toHaveBeenCalledTimes(0)
   })
@@ -178,17 +188,24 @@ describe('tabs', () => {
       </Tabs>,
     )
     fireEvent.click(screen.getByText('First'))
+
     expect(onChange).toHaveBeenLastCalledWith('first')
+
     fireEvent.click(screen.getByText('Second'))
+
     expect(onChange).toHaveBeenLastCalledWith('second')
+
     fireEvent.click(screen.getByText('Item'))
+
     expect(onChange).toHaveBeenLastCalledWith(1)
+
     onChange.mockReset()
     fireEvent.click(screen.getByText('Item no value'))
     fireEvent.click(screen.getByText('Disabled'))
     fireEvent.click(screen.getByText('No value'))
+
     expect(onChange).not.toHaveBeenCalled()
-    expect(onFirstTabClick).toHaveBeenCalledOnce()
+    expect(onFirstTabClick).toHaveBeenCalledTimes(1)
   })
 
   it('no onChange', () => {
@@ -219,7 +236,9 @@ describe('tabs', () => {
     fireEvent.click(screen.getByText('Disabled'))
     fireEvent.click(screen.getByText('Item'))
     fireEvent.click(screen.getByText('Item no value'))
+
     expect(onClick).toHaveBeenCalledTimes(5)
+
     unmount()
   })
 })

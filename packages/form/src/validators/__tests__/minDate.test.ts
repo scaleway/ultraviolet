@@ -10,6 +10,7 @@ const tomorrow = new Date(today.getTime() + 24 * hourInMs)
 describe('minDate validator', () => {
   it('should invalidate the input', () => {
     const validator = minDateValidator(tomorrow)
+
     expect(validator(today)).toBe(false)
     expect(validator(twoHoursLater)).toBe(false)
     expect(validator(yesterday)).toBe(false)
@@ -17,6 +18,7 @@ describe('minDate validator', () => {
 
   it('should validate the input', () => {
     const validator = minDateValidator(yesterday)
+
     expect(validator(today)).toBe(true)
     expect(validator(tomorrow)).toBe(true)
     expect(validator(twoHoursLater)).toBe(true)

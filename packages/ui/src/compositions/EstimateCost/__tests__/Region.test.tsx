@@ -8,6 +8,7 @@ describe('estimateCost - Region', () => {
   beforeEach(() => {
     setupIntersectionMocking(vi.fn)
   })
+
   afterEach(() => {
     resetIntersectionMocking()
   })
@@ -18,6 +19,7 @@ describe('estimateCost - Region', () => {
         <EstimateCost.Region image={frFlag} label="nl-ams" />
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

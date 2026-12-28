@@ -89,6 +89,7 @@ describe('drawer', () => {
 
     const button = screen.getByRole('button')
     await userEvent.click(button)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -101,6 +102,7 @@ describe('drawer', () => {
 
     const button = screen.getByRole('button')
     await userEvent.click(button)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -113,6 +115,7 @@ describe('drawer', () => {
 
     const button = screen.getByRole('button')
     await userEvent.click(button)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -159,6 +162,7 @@ describe('drawer', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open drawer' }))
     const closeButton = screen.getByRole('button', { name: 'close' })
     await userEvent.click(closeButton)
+
     expect(count).toBe(1)
     expect(asFragment()).toMatchSnapshot()
   })
@@ -181,7 +185,8 @@ describe('drawer', () => {
     )
     const modalButton = screen.getByRole('button')
     await userEvent.click(modalButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it('disclosure function render onClick props is call with toggle', async () => {
@@ -208,7 +213,8 @@ describe('drawer', () => {
     )
     const modalButton = screen.getByRole('button')
     await userEvent.click(modalButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it(`should call 'close' prop from render props`, async () => {
@@ -231,7 +237,8 @@ describe('drawer', () => {
     )
     const modalButton = screen.getByRole('button', { name: 'Close' })
     await userEvent.click(modalButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it('disclosure Component render onClick props is call', async () => {
@@ -253,7 +260,7 @@ describe('drawer', () => {
     const modalButton = screen.getByRole('button')
     await userEvent.click(modalButton)
 
-    expect(mockOnClick).toHaveBeenCalledOnce()
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it('test hideOnEsc is true', async () => {
@@ -266,7 +273,7 @@ describe('drawer', () => {
     await userEvent.click(screen.getByRole('dialog'))
     await userEvent.keyboard('{Escape}')
 
-    expect(mockOnClose).toHaveBeenCalledOnce()
+    expect(mockOnClose).toHaveBeenCalledTimes(1)
   })
 
   it('function footer', async () => {

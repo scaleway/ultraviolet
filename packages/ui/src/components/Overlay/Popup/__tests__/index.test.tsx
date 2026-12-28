@@ -29,6 +29,7 @@ describe('popup', () => {
   describe('trigger', () => {
     it('should be closed by default', () => {
       renderPopup()
+
       expect(screen.queryByText('Content')).not.toBeInTheDocument()
     })
 
@@ -38,9 +39,11 @@ describe('popup', () => {
       const trigger = screen.getByRole('button', { name: 'Open' })
 
       await userEvent.click(trigger)
+
       expect(screen.getByRole('dialog')).toBeVisible()
 
       await userEvent.click(trigger)
+
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
 
@@ -49,9 +52,11 @@ describe('popup', () => {
       const trigger = screen.getByRole('button', { name: 'Open' })
 
       await userEvent.hover(trigger)
+
       expect(screen.getByRole('dialog')).toBeVisible()
 
       await userEvent.unhover(trigger)
+
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
   })
@@ -169,6 +174,7 @@ describe('popup', () => {
   describe('controlled / uncontrolled', () => {
     it('should respect defaultVisible in uncontrolled mode', () => {
       renderPopup({ rootProps: { defaultVisible: true } })
+
       expect(screen.getByRole('dialog')).toBeVisible()
     })
 
@@ -257,6 +263,7 @@ describe('popup', () => {
       await userEvent.click(trigger)
 
       await waitFor(() => expect(screen.getByRole('dialog')).toHaveStyle({ width: '400px' }))
+
       expect(trigger).toHaveAttribute('aria-expanded', 'true')
     })
 

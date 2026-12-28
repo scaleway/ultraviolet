@@ -55,6 +55,7 @@ describe('bullet - A11y', { tags: ['a11y'] }, () => {
       )
 
       const bullet = screen.getByTestId('bullet')
+
       expect(bullet.parentElement).toHaveAccessibleName('Done')
     })
 
@@ -68,6 +69,7 @@ describe('bullet - A11y', { tags: ['a11y'] }, () => {
 
       const bullet = screen.getByTestId('bullet')
       await user.hover(bullet)
+
       expect(bullet.parentElement).toHaveAccessibleName('Extra info')
     })
 
@@ -79,6 +81,7 @@ describe('bullet - A11y', { tags: ['a11y'] }, () => {
       )
 
       const bullet = screen.getByTestId('bullet')
+
       expect(bullet.parentElement).toHaveAccessibleName('the label')
     })
   })

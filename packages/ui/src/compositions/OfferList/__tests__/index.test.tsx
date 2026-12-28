@@ -59,6 +59,7 @@ describe('offerList', () => {
         ))}
       </OfferList>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -120,6 +121,7 @@ describe('offerList', () => {
         ))}
       </OfferList>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -139,11 +141,13 @@ describe('offerList', () => {
 
     // Default selected value
     const radioJupiter = screen.getByDisplayValue('jupiter')
+
     expect(radioJupiter).toBeChecked()
 
     const radioVenus = screen.getByDisplayValue('venus')
     await userEvent.click(radioVenus)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(radioVenus).toBeChecked()
     expect(radioJupiter).not.toBeChecked()
     expect(asFragment()).toMatchSnapshot()
@@ -164,13 +168,16 @@ describe('offerList', () => {
     )
     // Default selected value
     const radioJupiter = screen.getByDisplayValue('jupiter')
+
     expect(radioJupiter).toBeChecked()
 
     const radioVenus = screen.getByDisplayValue('venus')
     await userEvent.click(radioVenus)
+
     expect(radioVenus).toBeChecked()
 
     await userEvent.click(radioJupiter)
+
     expect(radioJupiter).not.toBeChecked()
     expect(onChange).toHaveBeenCalledTimes(2)
     expect(asFragment()).toMatchSnapshot()
@@ -193,9 +200,11 @@ describe('offerList', () => {
     await userEvent.click(expandButton)
 
     const expandText = screen.getByText('expandable content')
+
     expect(expandText).toBeVisible()
 
     await userEvent.click(expandButton)
+
     expect(expandText).not.toBeVisible()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -214,6 +223,7 @@ describe('offerList', () => {
     )
 
     const expandButton = screen.getAllByRole('button', { name: 'expand' })[0]
+
     expect(expandButton).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })

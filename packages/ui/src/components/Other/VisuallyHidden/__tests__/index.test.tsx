@@ -8,6 +8,7 @@ import { renderWithTheme } from '../../../../__tests__/helpers'
 describe('visuallyHidden', () => {
   it('renders correctly with default props', () => {
     const { asFragment } = renderWithTheme(<VisuallyHidden>hidden</VisuallyHidden>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -37,13 +38,15 @@ describe('visuallyHidden', () => {
     )
 
     const button = screen.getByRole('button', { name: 'hidden' })
+
     expect(button).toBeVisuallyHidden()
 
     await userEvent.tab()
     await waitFor(() => expect(button).toHaveFocus())
 
     await userEvent.click(button)
-    expect(onClick).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -81,9 +84,11 @@ describe('visuallyHidden', () => {
     )
 
     const button = screen.getByRole('button')
+
     expect(button).toHaveAccessibleName('download')
 
     const input = screen.getByRole('textbox')
+
     expect(input).toHaveAccessibleName('label')
     expect(input).toHaveAccessibleDescription('desc')
 

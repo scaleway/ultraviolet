@@ -95,10 +95,12 @@ describe('codeEditor', () => {
       />,
     )
     const showButton = screen.getByText('show') satisfies HTMLButtonElement
+
     expect(showButton).toBeInTheDocument()
     expect(screen.queryByText('hide')).not.toBeInTheDocument()
 
     await userEvent.click(showButton)
+
     expect(showButton).toHaveTextContent('hide')
   })
 
@@ -114,6 +116,7 @@ describe('codeEditor', () => {
     )
     const codeEditor = screen.getByRole('textbox')
     await userEvent.click(codeEditor)
-    expect(onFocus).toHaveBeenCalledOnce()
+
+    expect(onFocus).toHaveBeenCalledTimes(1)
   })
 })

@@ -10,6 +10,7 @@ describe('chip', () => {
     const { asFragment } = renderWithTheme(<Chip>test</Chip>)
 
     const chip = screen.getByRole('button', { name: 'test' })
+
     expect(chip).toHaveAttribute('aria-pressed', 'false')
 
     expect(asFragment()).toMatchSnapshot()
@@ -24,6 +25,7 @@ describe('chip', () => {
     )
 
     const chip = screen.getByRole('button')
+
     expect(chip).toHaveAccessibleName('test')
 
     expect(asFragment()).toMatchSnapshot()
@@ -33,6 +35,7 @@ describe('chip', () => {
     const { asFragment } = renderWithTheme(<Chip active>test</Chip>)
 
     const chip = screen.getByRole('button', { name: 'test' })
+
     expect(chip).toHaveAttribute('aria-pressed', 'true')
     expect(asFragment()).toMatchSnapshot()
   })
@@ -51,6 +54,7 @@ describe('chip', () => {
     )
 
     const chip = screen.getByRole('button', { name: 'test' })
+
     expect(chip).toHaveAttribute('aria-pressed', 'false')
     expect(chip).toBeDisabled()
 
@@ -65,6 +69,7 @@ describe('chip', () => {
     )
 
     const chip = screen.getByRole('button', { name: 'test' })
+
     expect(chip).toHaveAttribute('aria-pressed', 'true')
     expect(chip).toBeDisabled()
 
@@ -83,9 +88,11 @@ describe('chip', () => {
     const { asFragment } = renderWithTheme(<Chip onClick={onClick}>test</Chip>)
 
     const chip = screen.getByRole('button', { name: 'test' })
+
     expect(chip).toHaveAttribute('aria-pressed', 'false')
 
     await userEvent.click(chip)
+
     expect(chip).toHaveAttribute('aria-pressed', 'true')
     expect(onClick).toHaveBeenCalledExactlyOnceWith(true)
 
@@ -108,9 +115,11 @@ describe('chip', () => {
     )
 
     const chip = screen.getByRole('button', { name: 'test' })
+
     expect(chip).toHaveAttribute('aria-pressed', 'false')
 
     await userEvent.click(chip)
+
     expect(chip).toHaveAttribute('aria-pressed', 'false')
 
     expect(onClick).not.toHaveBeenCalled()
@@ -130,6 +139,7 @@ describe('chip', () => {
     const closeButton = screen.getByRole('button', { name: 'close' })
 
     await userEvent.click(closeButton)
+
     expect(onClick).not.toHaveBeenCalled()
     expect(onClose).toHaveBeenCalledExactlyOnceWith()
 
@@ -148,6 +158,7 @@ describe('chip', () => {
     const closeButton = screen.getByRole('button', { name: 'close' })
 
     await userEvent.click(closeButton)
+
     expect(onClick).not.toHaveBeenCalled()
     expect(onClose).not.toHaveBeenCalled()
 

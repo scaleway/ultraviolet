@@ -38,6 +38,7 @@ describe('toaster', () => {
         toastId: 'success',
       })
     })
+
     await expect(screen.findByText('This is a success')).resolves.toMatchSnapshot()
     expect(screen.getByRole('status')).toHaveTextContent('This is a success')
 

@@ -5,7 +5,7 @@ import { StepList } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
 
 describe('stepList', () => {
-  it('renders correctly ', () => {
+  it('renders correctly', () => {
     const { asFragment } = renderWithTheme(
       <StepList>
         <StepList.Item bulletContent="1">Item 1</StepList.Item>

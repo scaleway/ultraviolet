@@ -10,7 +10,7 @@ import { snippetStyle } from '../styles.css'
 
 type HighlightModule = { highlight: typeof highlight }
 
-vi.mock('../highlight', async importOriginal => {
+vi.mock(import('../highlight'), async importOriginal => {
   const actual = await importOriginal<HighlightModule>()
   return { ...actual, highlight: vi.fn(actual.highlight) }
 })
@@ -43,7 +43,7 @@ const TEST_VALUE_SINGLELINE =
 describe('snippet', () => {
   it('renders correctly', () => shouldMatchSnapshot(<Snippet>{TEST_VALUE_SINGLELINE}</Snippet>))
 
-  it('renders correctly in multiline ', () => shouldMatchSnapshot(<Snippet>{TEST_VALUE_MULTILINE}</Snippet>))
+  it('renders correctly in multiline', () => shouldMatchSnapshot(<Snippet>{TEST_VALUE_MULTILINE}</Snippet>))
 
   it('renders correctly in multiline with prefix lines number', () =>
     shouldMatchSnapshot(<Snippet prefix="lines">{TEST_VALUE_MULTILINE}</Snippet>))
@@ -70,15 +70,17 @@ describe('snippet', () => {
 
   it('renders correctly with showText', () => {
     const { asFragment } = renderWithTheme(<Snippet showText="Test">{TEST_VALUE_MULTILINE}</Snippet>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with initiallyExpanded', () => {
     const { asFragment } = renderWithTheme(<Snippet initiallyExpanded>{TEST_VALUE_MULTILINE}</Snippet>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('should click on extend button to display full content on ', async () => {
+  it('should click on extend button to display full content on', async () => {
     const { asFragment } = renderWithTheme(<Snippet>{TEST_VALUE_MULTILINE}</Snippet>)
 
     await userEvent.click(screen.getByRole('button', { name: /Show.*/u }))
@@ -88,16 +90,17 @@ describe('snippet', () => {
 
   it('renders correctly with custom number of rows', () => {
     const { asFragment } = renderWithTheme(<Snippet rows={12}>{TEST_VALUE_MULTILINE}</Snippet>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with noExpandable', () => {
     const { asFragment } = renderWithTheme(<Snippet noExpandable>{TEST_VALUE_MULTILINE}</Snippet>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('renders correctly with label ', () =>
-    shouldMatchSnapshot(<Snippet label="label">{TEST_VALUE_MULTILINE}</Snippet>))
+  it('renders correctly with label', () => shouldMatchSnapshot(<Snippet label="label">{TEST_VALUE_MULTILINE}</Snippet>))
 
   it('renders correctly with labelDescription', () =>
     shouldMatchSnapshot(
@@ -106,7 +109,7 @@ describe('snippet', () => {
       </Snippet>,
     ))
 
-  it('renders correctly with helper ', () =>
+  it('renders correctly with helper', () =>
     shouldMatchSnapshot(<Snippet helper="helper">{TEST_VALUE_MULTILINE}</Snippet>))
 
   describe('syntax highlighting', () => {
@@ -114,6 +117,7 @@ describe('snippet', () => {
       const { container } = renderWithTheme(<Snippet language="typescript">const answer = 42</Snippet>)
 
       await waitFor(() => expect(container.querySelector('.sh__token--keyword')).toHaveTextContent('const'))
+
       expect(container.querySelector('.sh__token--class')).toHaveTextContent('42')
     })
 
@@ -132,6 +136,7 @@ describe('snippet', () => {
 
       await waitFor(() => {
         const lineSpans = container.querySelectorAll('pre > span')
+
         expect(lineSpans).toHaveLength(2)
         expect(lineSpans[0]).toHaveTextContent('echo one')
         expect(lineSpans[1]).toHaveTextContent('echo two')
@@ -151,6 +156,7 @@ describe('snippet', () => {
       const { container } = renderWithTheme(<Snippet language="html">{input}</Snippet>)
 
       await waitFor(() => expect(container.querySelector('[class*="sh__token"]')).not.toBeNull())
+
       expect(container.querySelector('pre')?.textContent).toBe(input)
       expect(container.querySelector('pre div')).toBeNull()
     })
@@ -159,6 +165,7 @@ describe('snippet', () => {
       const { container } = renderWithTheme(<Snippet language="shell">{'echo one\recho two'}</Snippet>)
 
       await waitFor(() => expect(container.querySelector('[class*="sh__token"]')).not.toBeNull())
+
       expect(container.querySelector('pre')?.textContent.match(/echo two/gv)).toHaveLength(1)
     })
 
@@ -175,6 +182,7 @@ describe('snippet', () => {
 
       first.resolve(parsedLines('first'))
       await waitFor(() => expect(container.querySelector('pre')).toHaveTextContent('second'))
+
       expect(container.querySelector('pre')).not.toHaveTextContent('first')
     })
   })

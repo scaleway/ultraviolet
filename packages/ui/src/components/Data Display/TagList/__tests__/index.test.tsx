@@ -5,9 +5,8 @@ import { TagList } from '..'
 import type { TagType } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
 
-vi.mock('@ultraviolet/utils', async importOriginal => {
-  // oxlint-disable-next-line typescript/consistent-type-imports
-  const actual = await importOriginal<typeof import('@ultraviolet/utils')>()
+vi.mock(import('@ultraviolet/utils'), async importOriginal => {
+  const actual = await importOriginal()
   return {
     ...actual,
     shuffle: actual.reverseString,
@@ -102,6 +101,7 @@ describe('tagList', () => {
     const { asFragment } = renderWithTheme(<TagList data-testid="taglist" popoverTitle="Additional" />)
 
     const tagWrapper = screen.getByTestId('taglist-container')
+
     expect(tagWrapper).toBeEmptyDOMElement()
     expect(asFragment()).toMatchSnapshot()
   })
