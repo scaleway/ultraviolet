@@ -8,21 +8,25 @@ import { cities, planets } from './resources'
 describe('selectInputField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<SelectInputField name="test" options={cities} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly disabled', () => {
     const { asFragment } = renderWithForm(<SelectInputField disabled name="test" options={cities} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly multiselect', () => {
     const { asFragment } = renderWithForm(<SelectInputField multiselect name="test" options={cities} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly grouped', () => {
     const { asFragment } = renderWithForm(<SelectInputField multiselect name="test" options={planets} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -39,6 +43,7 @@ describe('selectInputField', () => {
     await waitFor(() => {
       expect(screen.getByTestId('option-stack-mercury')).toBeVisible()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -54,7 +59,7 @@ describe('selectInputField', () => {
 
     await userEvent.click(option)
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
     act(() => select.blur())
 

@@ -78,6 +78,7 @@ describe('types', () => {
     type Result = DistributiveOmit<XORType, 'mode'>
 
     type Expected = { value: string; fallback?: never } | { value?: never; fallback: number }
+
     expectTypeOf<Result>().toEqualTypeOf<Expected>()
   })
 

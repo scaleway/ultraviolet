@@ -68,7 +68,7 @@ describe(useOnFieldChange, () => {
 
     rerender()
 
-    expect(callback).toHaveBeenCalledOnce()
+    expect(callback).toHaveBeenCalledTimes(1)
   })
 
   it('should render when condition change', () => {
@@ -101,6 +101,6 @@ describe(useOnFieldChange, () => {
 
     rerender({ enabled: true })
 
-    expect(callback).toHaveBeenCalledOnce()
+    expect(callback).toHaveBeenCalledTimes(1)
   })
 })

@@ -26,6 +26,7 @@ describe('plansField', () => {
         required
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -41,7 +42,8 @@ describe('plansField', () => {
     )
     const advancedPlan = screen.getByText('€109.99')
     await userEvent.click(advancedPlan)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })

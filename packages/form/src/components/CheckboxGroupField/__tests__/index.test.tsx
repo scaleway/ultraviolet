@@ -51,10 +51,12 @@ describe('checkboxField', () => {
     )
     const input = screen.getAllByRole('checkbox', { hidden: true })[0]
     await userEvent.click(input)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(input).toBeChecked()
 
     await userEvent.click(input)
+
     expect(onChange).toHaveBeenCalledTimes(2)
     expect(input).not.toBeChecked()
 

@@ -8,6 +8,7 @@ describe('polymorphic', () => {
       const parent = { id: 'parent', title: 'parent' }
       const child = { id: 'child' }
       const result = mergeProps(parent, child)
+
       expect(result).toStrictEqual({ id: 'child', title: 'parent' })
     })
 
@@ -15,6 +16,7 @@ describe('polymorphic', () => {
       const parent = { className: 'parent-class' }
       const child = { className: 'child-class' }
       const result = mergeProps(parent, child)
+
       expect(result).toStrictEqual({ className: 'parent-class child-class' })
     })
 
@@ -22,6 +24,7 @@ describe('polymorphic', () => {
       const parent = { style: { color: 'red', display: 'block' } }
       const child = { style: { color: 'blue' } }
       const result = mergeProps(parent, child)
+
       expect(result['style']).toStrictEqual({ color: 'blue', display: 'block' })
     })
 
@@ -29,6 +32,7 @@ describe('polymorphic', () => {
       const parent = { onClick: () => {} }
       const child = { onClick: () => {} }
       const result = mergeProps(parent, child)
+
       expect(result['onClick']).toBe(child.onClick)
     })
   })
@@ -41,7 +45,9 @@ describe('polymorphic', () => {
       render(renderElement(renderFn, props))
 
       expect(renderFn).toHaveBeenCalledWith(props)
+
       const element = screen.getByText('test link content')
+
       expect(element).toHaveAttribute('href', '/test')
       expect(element).toHaveClass('test')
     })
@@ -57,6 +63,7 @@ describe('polymorphic', () => {
       render(renderElement(customElement, props))
 
       const element = screen.getByText('child')
+
       expect(element).toHaveClass('parent child')
       expect(element).toHaveAttribute('href', '/child')
       expect(element).toHaveAttribute('data-testid', 'test')

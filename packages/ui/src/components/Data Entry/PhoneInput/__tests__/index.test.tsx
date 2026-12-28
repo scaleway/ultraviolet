@@ -12,6 +12,7 @@ describe('ui - PhoneInput', () => {
     )
 
     await expectNoViolations(container)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -23,9 +24,12 @@ describe('ui - PhoneInput', () => {
     )
 
     const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Phone' })
+
     expect(input.value).toBe('+33 6 12 34 56 78')
+
     await userEvent.clear(input)
     await userEvent.type(input, '+33678901234')
+
     expect(onChange).toHaveBeenCalled()
     expect(input.value).toBe('+33 6 78 90 12 34')
     expect(asFragment()).toMatchSnapshot()
@@ -37,8 +41,11 @@ describe('ui - PhoneInput', () => {
     )
 
     const input = screen.getByRole('textbox', { name: 'Phone' })
+
     expect(input).toBeDisabled()
+
     await expectNoViolations(container)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -51,10 +58,12 @@ describe('ui - PhoneInput', () => {
     )
 
     const input = screen.getByRole('textbox', { name: 'Phone' })
+
     expect(input).toBeInvalid()
     expect(input).toHaveAccessibleDescription(errorMessage)
 
     await expectNoViolations(container)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -82,6 +91,7 @@ describe('ui - PhoneInput', () => {
     )
 
     const input = screen.getByPlaceholderText('Enter phone number')
+
     expect(input).toBeDefined()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -104,8 +114,11 @@ describe('ui - PhoneInput', () => {
 
     const input = screen.getByRole('textbox')
     fireEvent.focus(input)
+
     expect(onFocus).toHaveBeenCalled()
+
     fireEvent.blur(input)
+
     expect(onBlur).toHaveBeenCalled()
   })
 
@@ -115,6 +128,7 @@ describe('ui - PhoneInput', () => {
     renderWithTheme(<PhoneInput label="Phone" name="phone" onChange={onChange} value="+33612345678" />)
 
     const input = screen.getByRole<HTMLInputElement>('textbox')
+
     expect(input.type).toBe('tel')
   })
 
@@ -124,6 +138,7 @@ describe('ui - PhoneInput', () => {
     renderWithTheme(<PhoneInput label="Phone" name="phone" onChange={onChange} value="+33612345678" />)
 
     const input = screen.getByRole<HTMLInputElement>('textbox')
+
     expect(input.maxLength).toBe(20)
   })
 
@@ -143,6 +158,7 @@ describe('ui - PhoneInput', () => {
     const input = screen.getByPlaceholderText<HTMLInputElement>('Enter phone number')
     await userEvent.type(input, '0612345678')
     const inputRole = screen.getByRole<HTMLInputElement>('textbox')
+
     expect(inputRole).toHaveValue('+33 6 12 34 56 78')
   })
 
@@ -162,6 +178,7 @@ describe('ui - PhoneInput', () => {
 
     const input = screen.getByPlaceholderText('Enter phone number')
     await userEvent.type(input, '0612345678')
+
     expect(input).toHaveValue('0612345678')
   })
 
@@ -185,6 +202,7 @@ describe('ui - PhoneInput', () => {
 
     await waitFor(() => expect(input.value).toBe('+33 6 12 34 56 78'))
     await expectNoViolations(container)
+
     expect(onValueChange).toHaveBeenCalled()
     expect(onValueChange).toHaveBeenCalledWith({
       inputValue: '0612345678',
@@ -215,6 +233,7 @@ describe('ui - PhoneInput', () => {
     )
 
     const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Phone' })
+
     expect(input.value).toBe('+33 6 12 34 56 78')
 
     onValueChange.mockClear()

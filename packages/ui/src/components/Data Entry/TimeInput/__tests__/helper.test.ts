@@ -42,6 +42,7 @@ describe('helper functions dateInput', () => {
 
   it('getValueByType should work', () => {
     const date = new Date('01/01/2000 13:30:59')
+
     expect(getValueByType('h', date)).toBe(13)
     expect(getValueByType('m', date)).toBe(30)
     expect(getValueByType('s', date)).toBe(59)

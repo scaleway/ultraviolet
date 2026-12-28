@@ -60,6 +60,7 @@ describe('banner', () => {
     )
 
     const banner = screen.getByTestId('banner')
+
     expect(banner).toBeVisible()
 
     const closeButton = screen.getByRole('button')

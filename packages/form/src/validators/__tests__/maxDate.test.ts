@@ -10,6 +10,7 @@ const tomorrow = new Date(today.getTime() + 24 * hourInMs)
 describe('maxDate validator', () => {
   it('should success', () => {
     const validator = maxDateValidator(yesterday)
+
     expect(validator(today)).toBe(false)
     expect(validator(twoHoursLater)).toBe(false)
     expect(validator(tomorrow)).toBe(false)
@@ -17,6 +18,7 @@ describe('maxDate validator', () => {
 
   it('should failed', () => {
     const validator = maxDateValidator(tomorrow)
+
     expect(validator(yesterday)).toBe(true)
     expect(validator(today)).toBe(true)
     expect(validator(twoHoursLater)).toBe(true)

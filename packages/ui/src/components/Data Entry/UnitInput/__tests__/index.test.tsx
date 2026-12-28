@@ -19,6 +19,7 @@ const options = [
     value: 'gb',
   },
 ]
+
 describe('unitInput', () => {
   it('renders with default props', () =>
     shouldMatchSnapshot(<UnitInput name="test" onChange={() => {}} onChangeUnitValue={() => {}} options={options} />))
@@ -45,6 +46,7 @@ describe('unitInput', () => {
 
     const select = screen.getByTestId('select-input-test-unit')
     await userEvent.click(select)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -248,6 +250,7 @@ describe('unitInput', () => {
     const input = screen.getByLabelText('Amount')
     await userEvent.type(input, '1')
     await userEvent.clear(input)
+
     expect(onChange).toHaveBeenLastCalledWith(Number.NaN)
     expect(input).toHaveValue(null)
   })

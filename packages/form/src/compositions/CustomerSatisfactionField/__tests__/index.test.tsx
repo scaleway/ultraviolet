@@ -7,11 +7,13 @@ import { renderWithForm } from '../../../__tests__/helpers'
 describe('customersatisfactionfield', () => {
   it('renders correctly', () => {
     const { asFragment } = renderWithForm(<CustomerSatisfactionField name="customerSat" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders five rating buttons', () => {
     renderWithForm(<CustomerSatisfactionField name="customerSat" />)
+
     expect(screen.getAllByRole('button')).toHaveLength(5)
   })
 

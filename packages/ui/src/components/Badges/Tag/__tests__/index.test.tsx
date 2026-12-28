@@ -64,7 +64,7 @@ describe('tag', () => {
     const closeButton = screen.getByRole('button', { name: 'Delete test' })
     await userEvent.click(closeButton)
 
-    expect(onClose).toHaveBeenCalledOnce()
+    expect(onClose).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -74,6 +74,7 @@ describe('tag', () => {
     const tag = screen.getByRole('button', { name: 'test' })
 
     await userEvent.click(tag)
+
     expect(writeTextMock).toHaveBeenCalledExactlyOnceWith('test')
     expect(tag).toHaveAccessibleDescription('Copied!')
     expect(screen.getByRole('tooltip', { name: 'Copied!' })).toBeVisible()
@@ -152,7 +153,7 @@ describe('tag', () => {
     const closeButton = screen.getByRole('button', { name: 'Remove tag myKey:myValue' })
     await userEvent.click(closeButton)
 
-    expect(onClose).toHaveBeenCalledOnce()
+    expect(onClose).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -162,6 +163,7 @@ describe('tag', () => {
     const tag = screen.getByRole('button', { name: 'myKey myValue' })
 
     await userEvent.click(tag)
+
     expect(writeTextMock).toHaveBeenCalledExactlyOnceWith('myKey:myValue')
     expect(tag).toHaveAccessibleDescription('Copied!')
     expect(screen.getByRole('tooltip', { name: 'Copied!' })).toBeVisible()

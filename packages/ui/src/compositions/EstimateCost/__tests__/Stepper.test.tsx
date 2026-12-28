@@ -7,6 +7,7 @@ describe('estimateCost - NumberInput Item', () => {
   beforeEach(() => {
     setupIntersectionMocking(vi.fn)
   })
+
   afterEach(() => {
     resetIntersectionMocking()
   })

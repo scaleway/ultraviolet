@@ -23,9 +23,11 @@ describe('popover - A11y', { tags: ['a11y'] }, () => {
     // the Safari-only role="button" path: empty, nameless sentinels that axe flags.
     // Run as a non-Safari browser, where the guards are aria-hidden.
     const appleVendor = Object.getOwnPropertyDescriptor(navigator, 'vendor')
+
     beforeEach(() => {
       Object.defineProperty(navigator, 'vendor', { value: '', configurable: true })
     })
+
     afterEach(() => {
       if (appleVendor) {
         Object.defineProperty(navigator, 'vendor', appleVendor)
@@ -59,6 +61,7 @@ describe('popover - A11y', { tags: ['a11y'] }, () => {
       renderPopover()
 
       const trigger = screen.getByRole('button', { name: 'Open Popover' })
+
       expect(trigger).toHaveAttribute('aria-haspopup', 'dialog')
       expect(trigger).toHaveAttribute('aria-expanded', 'false')
       expect(trigger).not.toHaveAttribute('aria-controls')
@@ -80,6 +83,7 @@ describe('popover - A11y', { tags: ['a11y'] }, () => {
       await waitFor(
         () => {
           const button = screen.getByRole('button', { name: 'close popover Popover title' })
+
           expect(button).toHaveFocus()
         },
         {
@@ -95,6 +99,7 @@ describe('popover - A11y', { tags: ['a11y'] }, () => {
       await userEvent.click(trigger)
       await waitFor(() => {
         const dialog = screen.getByRole('dialog')
+
         expect(dialog).toBeVisible()
       })
 
@@ -103,10 +108,12 @@ describe('popover - A11y', { tags: ['a11y'] }, () => {
       await waitFor(
         () => {
           const dialog = screen.queryByRole('dialog')
+
           expect(dialog).not.toBeInTheDocument()
         },
         { timeout: FOCUS_WAIT_TIMEOUT },
       )
+
       expect(trigger).toHaveFocus()
     })
 
@@ -120,10 +127,12 @@ describe('popover - A11y', { tags: ['a11y'] }, () => {
       await waitFor(
         () => {
           const dialog = screen.queryByRole('dialog')
+
           expect(dialog).not.toBeInTheDocument()
         },
         { timeout: FOCUS_WAIT_TIMEOUT },
       )
+
       expect(trigger).toHaveFocus()
     })
   })

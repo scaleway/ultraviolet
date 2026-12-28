@@ -17,8 +17,9 @@ const HookWrapper = ({ children }: { children: ReactNode }) => {
 }
 
 describe('errorProvider', () => {
-  it('renders correctly ', () => {
+  it('renders correctly', () => {
     const { asFragment } = renderWithForm(<>Test</>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -40,6 +41,7 @@ describe('errorProvider', () => {
     )
 
     const customErrorString = 'This is an error'
+
     expect(
       result.current.getError({ label: 'test', minLength: 3 }, { message: customErrorString, type: 'minLength' }),
     ).toStrictEqual(customErrorString)

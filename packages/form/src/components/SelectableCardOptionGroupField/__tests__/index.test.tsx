@@ -25,6 +25,7 @@ describe('selectableCardOptionGroupField', () => {
         <SelectableCardOptionGroupField.Option image={centos} label="CentOS" options={centosOptions} value="centos" />
       </SelectableCardOptionGroupField>,
     )
+
     expect(asFragment()).toMatchSnapshot()
     expect(screen.getByRole('group')).toBeInTheDocument()
     expect(screen.getByText('Select your OS')).toBeInTheDocument()
@@ -55,7 +56,7 @@ describe('selectableCardOptionGroupField', () => {
     await userEvent.click(debianRadio)
 
     expect(debianRadio).toBeChecked()
-    expect(onChange).toHaveBeenCalledOnce()
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(onChangeOption).toHaveBeenCalledWith('debian-10')
     expect(resultForm.current.getValues('os')).toBe('debian')
     expect(resultForm.current.getValues('version')).toBe('debian-10')

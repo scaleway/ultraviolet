@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import type * as Nivo from '@nivo/core'
 import { fireEvent, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
@@ -9,8 +8,8 @@ import { renderWithTheme, shouldMatchSnapshot } from '../../../../../__tests__/h
 import { lineChartData, lineChartHoursData, lineChartMultipleData } from '../__stories__/mockData'
 
 // Mock the ResponsiveWrapper component
-vi.mock('@nivo/core', async importOriginal => {
-  const actual = await importOriginal<typeof Nivo>()
+vi.mock(import('@nivo/core'), async importOriginal => {
+  const actual = await importOriginal()
   return {
     ...actual,
     ResponsiveWrapper: ({ children }: ComponentProps<typeof actual.ResponsiveWrapper>) => (
@@ -66,6 +65,7 @@ describe('lineChart', () => {
     }
     await userEvent.unhover(line)
     await userEvent.hover(line)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -73,12 +73,14 @@ describe('lineChart', () => {
     const { asFragment } = renderWithTheme(<LineChart data={lineChartData} withLegend xScale={{ type: 'linear' }} />)
     const id = `label-${lineChartData[0].id.toString()}`
     fireEvent.click(screen.getByTestId(id))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly when data is async', () => {
     const { asFragment, rerender } = renderWithTheme(<LineChart withLegend xScale={{ type: 'linear' }} />)
     rerender(<LineChart data={lineChartMultipleData} withLegend xScale={{ type: 'linear' }} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

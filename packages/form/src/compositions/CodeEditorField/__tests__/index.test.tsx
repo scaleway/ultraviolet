@@ -8,7 +8,9 @@ describe('codeEditorField', () => {
     const { asFragment } = renderWithForm(<CodeEditorField extensions="js" name="test" />)
 
     const textbox = screen.getByRole('textbox')
+
     expect(textbox).toBeVisible()
+
     await waitFor(() => expect(textbox).toHaveAttribute('data-language', 'javascript'))
 
     expect(asFragment()).toMatchSnapshot()
@@ -18,6 +20,7 @@ describe('codeEditorField', () => {
     renderWithForm(<CodeEditorField disabled extensions="js" name="test" />)
 
     const textbox = screen.getByRole('textbox')
+
     expect(textbox).toBeVisible()
     expect(textbox).toHaveAttribute('aria-readonly', 'true')
   })

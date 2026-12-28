@@ -34,7 +34,8 @@ describe('radioField', () => {
     )
     const input = screen.getAllByRole('radio', { hidden: true })[0]
     await userEvent.click(input)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 })

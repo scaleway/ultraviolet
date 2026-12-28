@@ -87,6 +87,7 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider double accessibleLabel="Level" label="Range" name="range" value={[10, 50]} />)
 
       const [minHandle, maxHandle] = screen.getAllByRole('slider')
+
       expect(minHandle).toHaveAccessibleName('Range, minimum')
       expect(maxHandle).toHaveAccessibleName('Range, maximum')
     })
@@ -95,6 +96,7 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider double label="Range" name="range" value={[10, 50]} />)
 
       const [minHandle, maxHandle] = screen.getAllByRole('slider')
+
       expect(minHandle).toHaveAccessibleName('Range, minimum')
       expect(maxHandle).toHaveAccessibleName('Range, maximum')
     })
@@ -103,6 +105,7 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider double label="Range" name="range" value={[10, 50]} />)
 
       const [minHandle, maxHandle] = screen.getAllByRole('slider')
+
       expect(minHandle).toHaveAttribute('id')
       expect(maxHandle).toHaveAttribute('id')
       expect(minHandle.getAttribute('id')).not.toBe(maxHandle.getAttribute('id'))
@@ -133,6 +136,7 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider double label="Bandwidth" name="bandwidth" options={options} value={[0, 2]} />)
 
       const [minHandle, maxHandle] = screen.getAllByRole('slider')
+
       expect(minHandle).toHaveAttribute('aria-valuetext', '1 Mb')
       expect(maxHandle).toHaveAttribute('aria-valuetext', '100Mb')
     })
@@ -157,6 +161,7 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider double label="Bandwidth" name="bandwidth" options={options} unit="Mb" value={[0, 2]} />)
 
       const [minHandle, maxHandle] = screen.getAllByRole('slider')
+
       expect(minHandle).toHaveAttribute('aria-valuetext', '1 Mb')
       expect(maxHandle).toHaveAttribute('aria-valuetext', '100Mb')
       expect(screen.getByRole('status')).toHaveTextContent('1 Mb to 100Mb')
@@ -176,6 +181,7 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider error="This field is required" label="Volume" name="volume" value={50} />)
 
       const slider = screen.getByRole('slider')
+
       expect(slider).toHaveAttribute('aria-invalid', 'true')
       expect(slider).toHaveAccessibleDescription('This field is required')
     })
@@ -190,7 +196,9 @@ describe('slider - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<Slider double error="Something occurred" label="Range" name="range" value={[10, 50]} />)
 
       const handles = screen.getAllByRole('slider')
+
       expect(handles).toHaveLength(2)
+
       for (const handle of handles) {
         expect(handle).toHaveAttribute('aria-invalid', 'true')
       }

@@ -13,6 +13,7 @@ describe('themeProvider', () => {
     )
 
     const style = getInjectedStyle()
+
     expect(style).not.toBeNull()
     expect(style?.tagName).toBe('STYLE')
     expect(style?.textContent).toContain(':root')

@@ -17,16 +17,19 @@ const options = [
 describe('sliderField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<SliderField name="test" value={0} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with possible values', () => {
     const { asFragment } = renderWithForm(<SliderField name="test" options={options} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with possible values and double', () => {
     const { asFragment } = renderWithForm(<SliderField double name="test" options={options} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -35,6 +38,7 @@ describe('sliderField', () => {
       <SliderField accessibleLabel="Slider Input" disabled name="test" value={10} />,
     )
     const input = screen.getByRole('slider', { name: 'Slider Input' })
+
     expect(input).toBeDisabled()
 
     expect(asFragment()).toMatchSnapshot()
@@ -49,9 +53,12 @@ describe('sliderField', () => {
     )
     const input = screen.getByRole('slider', { hidden: true })
     act(() => input.focus())
-    expect(onFocus).toHaveBeenCalledOnce()
+
+    expect(onFocus).toHaveBeenCalledTimes(1)
+
     act(() => input.blur())
-    expect(onBlur).toHaveBeenCalledOnce()
+
+    expect(onBlur).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -79,9 +86,12 @@ describe('sliderField', () => {
 
     const slider = screen.getByRole<HTMLInputElement>('slider')
     const submit = screen.getByText('Submit')
+
     expect(slider).toHaveValue('10')
     expect(resultForm.current.getValues('test')).toBe(10)
+
     await userEvent.click(submit)
+
     expect(onSubmit).toHaveBeenCalledWith({
       test: 10,
     })
@@ -89,6 +99,7 @@ describe('sliderField', () => {
     const input = screen.getByTestId<HTMLInputElement>('slider-input')
     await userEvent.type(input, '5')
     await userEvent.tab()
+
     expect(slider.value).toBe('10')
   })
 
@@ -100,10 +111,12 @@ describe('sliderField', () => {
     const input = screen.getByRole('slider', { hidden: true })
 
     fireEvent.change(input, { target: { value: '2' } })
+
     expect(input).toHaveValue('2')
     expect(resultForm.current.getValues('test')).toBe(5)
 
     fireEvent.change(input, { target: { value: '5' } })
+
     expect(input).toHaveValue('5')
     expect(resultForm.current.getValues('test')).toBe(100)
   })
@@ -117,10 +130,12 @@ describe('sliderField', () => {
     const input2 = screen.getByRole('slider', { name: 'Test, maximum' })
 
     fireEvent.change(input1, { target: { value: '2' } })
+
     expect(input1).toHaveValue('2')
     expect(resultForm.current.getValues('test')).toStrictEqual([5, 500])
 
     fireEvent.change(input2, { target: { value: '5' } })
+
     expect(input2).toHaveValue('5')
     expect(resultForm.current.getValues('test')).toStrictEqual([5, 100])
   })

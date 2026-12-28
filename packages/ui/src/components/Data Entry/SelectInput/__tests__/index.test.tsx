@@ -27,16 +27,19 @@ describe('selectInput', () => {
 
   it('renders correctly', () => {
     const { asFragment } = renderWithTheme(<SelectInput label="label" options={dataUnGrouped} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly small', () => {
     const { asFragment } = renderWithTheme(<SelectInput label="label" options={dataUnGrouped} size="small" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with tooltip', () => {
     const { asFragment } = renderWithTheme(<SelectInput label="label" options={dataUnGrouped} tooltip="tooltip" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -51,6 +54,7 @@ describe('selectInput', () => {
         label="label"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -73,6 +77,7 @@ describe('selectInput', () => {
       { timeout: 1000 },
     )
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -104,6 +109,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -124,6 +130,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -145,6 +152,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -166,6 +174,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -188,6 +197,7 @@ describe('selectInput', () => {
     await waitFor(() => {
       expect(dropdown).toBeVisible()
     })
+
     expect(screen.getByText('error')).toBeVisible()
 
     expect(asFragment()).toMatchSnapshot()
@@ -213,6 +223,7 @@ describe('selectInput', () => {
     await waitFor(() => {
       expect(dropdown).toBeVisible()
     })
+
     expect(screen.getByText('No jovian planets :(')).toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -257,6 +268,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -278,6 +290,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -299,6 +312,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -313,6 +327,7 @@ describe('selectInput', () => {
         placeholderSearch="placeholdersearch"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -333,6 +348,7 @@ describe('selectInput', () => {
     await waitFor(() => {
       expect(dropdown).toBeVisible()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -349,9 +365,11 @@ describe('selectInput', () => {
     const input = screen.getByRole('combobox', { name: 'label' })
 
     await userEvent.click(input)
+
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     await userEvent.keyboard('{Enter}')
+
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -376,6 +394,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -393,9 +412,11 @@ describe('selectInput', () => {
     const input = screen.getByRole('combobox', { name: 'label' })
 
     await userEvent.click(input)
+
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     await userEvent.keyboard('{Enter}')
+
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -419,6 +440,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -439,6 +461,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
     })
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -458,6 +481,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
       expect(screen.queryByRole('textbox', { name: 'search-bar' })).not.toBeInTheDocument()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -496,6 +520,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
       expect(screen.getByRole('textbox', { name: 'search-bar' })).toBeInTheDocument()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -516,6 +541,7 @@ describe('selectInput', () => {
       expect(dropdown).toBeVisible()
       expect(screen.getByRole('textbox', { name: 'search-bar' })).toBeInTheDocument()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -541,8 +567,11 @@ describe('selectInput', () => {
     })
 
     await userEvent.keyboard('{ArrowDown}')
+
     expect(screen.getByRole('option', { name: 'Venus' })).toHaveFocus()
+
     await userEvent.keyboard('{ArrowUp}')
+
     expect(searchBar).toHaveFocus()
 
     await userEvent.clear(searchBar)
@@ -557,6 +586,7 @@ describe('selectInput', () => {
     renderWithTheme(<SelectInput multiselect options={dataUnGrouped} label="label" />)
 
     const combobox = screen.getByRole('combobox', { name: 'label' })
+
     expect(combobox).not.toHaveAttribute('aria-live')
 
     await userEvent.click(combobox)
@@ -579,6 +609,7 @@ describe('selectInput', () => {
     await userEvent.click(screen.getByRole('option', { name: /Jupiter/iv }))
 
     const selectedValue = screen.getByText('Jupiter')
+
     expect(selectedValue).toHaveAttribute('aria-live', 'polite')
     expect(combobox).not.toHaveAttribute('aria-live')
   })
@@ -603,6 +634,7 @@ describe('selectInput', () => {
 
     await userEvent.click(input)
     await userEvent.click(input)
+
     expect(dropdown).not.toBeInTheDocument()
   })
 
@@ -627,6 +659,7 @@ describe('selectInput', () => {
 
     await userEvent.click(input)
     await userEvent.click(input)
+
     expect(dropdown).not.toBeInTheDocument()
   })
 
@@ -643,6 +676,7 @@ describe('selectInput', () => {
     )
     const venusCloseButton = screen.getByRole('button', { name: /remove tag venus/iv })
     await userEvent.click(venusCloseButton)
+
     expect(venusCloseButton).not.toBeVisible()
   })
 
@@ -674,7 +708,9 @@ describe('selectInput', () => {
 
     const input = screen.getByRole('combobox', { name: 'label' })
     await userEvent.tab()
+
     expect(input).toHaveFocus()
+
     await userEvent.keyboard('[arrowDown]')
     const searchbar = screen.getByRole('textbox', { name: 'search-bar' })
     await waitFor(() => {
@@ -684,13 +720,16 @@ describe('selectInput', () => {
 
     await userEvent.keyboard('[arrowDown]')
     const mercury = screen.getByRole('option', { name: /mercury/iv })
+
     expect(mercury).toHaveFocus()
 
     await userEvent.keyboard('[arrowDown]')
     const venus = screen.getByRole('option', { name: /venus/iv })
+
     expect(venus).toHaveFocus()
 
     await userEvent.keyboard('[arrowUp]')
+
     expect(mercury).toHaveFocus()
   })
 
@@ -700,7 +739,9 @@ describe('selectInput', () => {
     const input = screen.getByRole('combobox', { name: 'label' })
     await userEvent.click(input)
     const dropdown = screen.getByRole('dialog')
+
     expect(dropdown).toBeVisible()
+
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'search-bar' })).toHaveFocus())
 
     await userEvent.keyboard('[arrowDown]')
@@ -730,7 +771,9 @@ describe('selectInput', () => {
 
     const input = screen.getByRole('combobox', { name: 'label' })
     await userEvent.tab()
+
     expect(input).toHaveFocus()
+
     await userEvent.keyboard(' ')
     const dropdown = screen.getByRole('dialog')
     await waitFor(() => {
@@ -750,7 +793,9 @@ describe('selectInput', () => {
 
     const input = screen.getByRole('combobox', { name: 'label' })
     await userEvent.tab()
+
     expect(input).toHaveFocus()
+
     await userEvent.keyboard('[arrowDown]')
     const dropdown = screen.getByRole('dialog')
     const jupiter = screen.getByRole('option', {
@@ -764,8 +809,11 @@ describe('selectInput', () => {
     const saturn = screen.getByRole('option', {
       name: /saturn/iv,
     })
+
     expect(saturn).toHaveFocus()
+
     await userEvent.keyboard('[arrowUp]')
+
     expect(jupiter).toHaveFocus()
   })
 
@@ -782,6 +830,7 @@ describe('selectInput', () => {
     )
     const clearAll = screen.getByRole('button', { name: 'clear value' })
     await userEvent.click(clearAll)
+
     expect(clearAll).not.toBeInTheDocument()
   })
 
@@ -835,7 +884,7 @@ describe('selectInput', () => {
     })
     await userEvent.click(venus)
 
-    expect(onChange).toHaveBeenCalledOnce()
+    expect(onChange).toHaveBeenCalledTimes(1)
   })
 
   it('handles keydown when not searchable on ungrouped data', async () => {
@@ -854,7 +903,9 @@ describe('selectInput', () => {
       name: /venus/iv,
     })
     await userEvent.type(dropdown, 'v')
+
     expect(venus).toHaveFocus()
+
     await userEvent.type(dropdown, 'a')
   })
 
@@ -941,12 +992,15 @@ describe('selectInput', () => {
     await userEvent.keyboard('a')
     await userEvent.keyboard('[Enter]')
     await userEvent.keyboard('[Enter]') // do not add when already added
+
     expect(earth).toBeVisible()
     expect(venus).not.toBeVisible()
 
     expect(input.textContent).toContain('Earth')
+
     await userEvent.keyboard('[Backspace][Backspace][Backspace][Backspace][Backspace]')
     const mars = screen.getByRole('option', { name: /mars/iv })
+
     expect(mars).toBeVisible()
 
     const options = screen.getAllByRole('option')
@@ -958,11 +1012,13 @@ describe('selectInput', () => {
     }
 
     const emptyState = screen.getByText('No options')
+
     expect(emptyState).toBeVisible()
 
     await userEvent.keyboard('[Backspace][Backspace]')
     await userEvent.keyboard('ju')
     await userEvent.keyboard('[Enter]')
+
     expect(input.textContent).toContain('Jupiter')
   })
 
@@ -1008,7 +1064,9 @@ describe('selectInput', () => {
 
     await userEvent.keyboard('[Backspace][Backspace][Backspace][Backspace][Backspace]')
     const mars = screen.getByRole('option', { name: 'mars' })
+
     expect(mars).toBeVisible()
+
     await userEvent.click(mars)
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
 
@@ -1020,6 +1078,7 @@ describe('selectInput', () => {
       expect(option).not.toBeVisible()
     }
     const emptyState = screen.getByText('No options')
+
     expect(emptyState).toBeVisible()
   })
 
@@ -1055,7 +1114,9 @@ describe('selectInput', () => {
 
     await userEvent.keyboard('[Backspace][Backspace][Backspace][Backspace][Backspace]')
     const mars = screen.getByRole('option', { name: 'mars' })
+
     expect(mars).toBeVisible()
+
     await userEvent.click(mars)
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
 
@@ -1067,6 +1128,7 @@ describe('selectInput', () => {
       expect(option).not.toBeVisible()
     }
     const emptyState = screen.getByText('No options')
+
     expect(emptyState).toBeVisible()
 
     await userEvent.keyboard('[Backspace]')
@@ -1088,8 +1150,11 @@ describe('selectInput', () => {
     )
 
     const closeTag = screen.getByRole('button', { name: /remove tag/iv })
+
     expect(closeTag).toBeVisible()
+
     await userEvent.click(closeTag)
+
     expect(closeTag).not.toBeVisible()
 
     const input = screen.getByRole('combobox', { name: 'label' })
@@ -1103,6 +1168,7 @@ describe('selectInput', () => {
     await userEvent.click(options[6])
 
     const plustag = getPlusTag()
+
     expect(plustag).toBeInTheDocument()
   })
 
@@ -1130,6 +1196,7 @@ describe('selectInput', () => {
     })
     const selectAllCheckbox = getDecorativeCheckbox(selectAll)
     await userEvent.click(selectAll)
+
     expect(onChange).toHaveBeenCalledWith([
       'jupiter',
       'saturn',
@@ -1140,15 +1207,20 @@ describe('selectInput', () => {
       'earth',
       'pluto',
     ])
+
     const plustag = getPlusTag()
+
     expect(plustag).toBeInTheDocument()
 
     const venus = screen.getByRole('option', { name: 'Venus' })
     const earth = screen.getByRole('option', { name: /earth/iv })
     const earthCheckbox = getDecorativeCheckbox(earth)
     await userEvent.click(venus)
+
     expect(selectAllCheckbox).not.toBeChecked()
+
     await userEvent.click(venus)
+
     expect(selectAllCheckbox).toBeChecked()
     expect(onChange).toHaveBeenCalledWith([
       'jupiter',
@@ -1162,6 +1234,7 @@ describe('selectInput', () => {
     ])
 
     await userEvent.click(selectAll)
+
     expect(onChange).toHaveBeenCalledWith([])
     expect(screen.getByText('placeholder')).toBeInTheDocument()
 
@@ -1177,8 +1250,11 @@ describe('selectInput', () => {
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
     await userEvent.tab()
     await userEvent.keyboard(' ')
+
     expect(selectAllCheckbox).not.toBeChecked()
+
     await userEvent.keyboard('[Enter]')
+
     expect(selectAllCheckbox).toBeChecked()
   }, 15_000)
 
@@ -1207,9 +1283,11 @@ describe('selectInput', () => {
     await userEvent.click(screen.getByRole('combobox', { name: 'label' }))
 
     const selectAll = screen.getByRole('option', { name: 'Select all' })
+
     expect(selectAll).toBeVisible()
 
     await userEvent.click(selectAll)
+
     expect(selectAll).toHaveAttribute('aria-selected', 'true')
   })
 
@@ -1235,20 +1313,27 @@ describe('selectInput', () => {
     const selectAll = screen.getByRole('option', { name: /select.*all/iv })
     const selectAllCheckBox = getDecorativeCheckbox(selectAll)
     await userEvent.click(selectAll)
+
     expect(onChange).toHaveBeenCalledWith(['mercury', 'venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune'])
+
     const plustag = getPlusTag()
+
     expect(plustag).toBeInTheDocument()
 
     const venus = screen.getByRole('option', { name: 'Venus' })
     const earth = screen.getByRole('option', { name: /earth/iv })
     const earthCheckbox = getDecorativeCheckbox(earth)
     await userEvent.click(venus)
+
     expect(onChange).toHaveBeenLastCalledWith(['mercury', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune'])
     expect(selectAllCheckBox).not.toBeChecked()
+
     await userEvent.click(venus)
+
     expect(selectAllCheckBox).toBeChecked()
 
     await userEvent.click(selectAll)
+
     expect(screen.getByText('placeholder')).toBeInTheDocument()
     expect(onChange).toHaveBeenLastCalledWith([])
 
@@ -1264,8 +1349,11 @@ describe('selectInput', () => {
     await userEvent.click(screen.getByRole('textbox', { name: 'search-bar' }))
     await userEvent.tab()
     await userEvent.keyboard(' ')
+
     expect(selectAllCheckBox).not.toBeChecked()
+
     await userEvent.keyboard('[Enter]')
+
     expect(selectAllCheckBox).toBeChecked()
   }, 10_000)
 
@@ -1305,9 +1393,11 @@ describe('selectInput', () => {
     expect(jupiter).not.toBeChecked()
 
     await userEvent.click(screen.getByRole('option', { name: 'Mercury' }))
+
     expect(selectAllGroupCheckBox).not.toBeChecked()
 
     await userEvent.click(screen.getByRole('option', { name: 'Mercury' }))
+
     expect(selectAllGroupCheckBox).toBeChecked()
   }, 10_000)
 
@@ -1347,6 +1437,7 @@ describe('selectInput', () => {
     expect(selectAllGroupCheckBox).toBeChecked()
 
     await userEvent.click(selectAllGroup)
+
     expect(selectAllGroupCheckBox).not.toBeChecked()
   }, 10_000)
 
@@ -1419,17 +1510,22 @@ describe('selectInput', () => {
     expect(selectAllCheckBox).toBeChecked()
 
     await userEvent.click(selectAllGroup)
+
     expect(selectAllGroupCheckBox).not.toBeChecked()
     expect(selectAllCheckBox).not.toBeChecked()
 
     await userEvent.click(selectAllGroup)
+
     expect(selectAllGroupCheckBox).toBeChecked()
     expect(selectAllCheckBox).toBeChecked()
 
     await userEvent.tab()
     await userEvent.keyboard(' ')
+
     expect(selectAllCheckBox).not.toBeChecked()
+
     await userEvent.keyboard('[Enter]')
+
     expect(selectAllCheckBox).toBeChecked()
   }, 15_000)
 
@@ -1600,6 +1696,7 @@ describe('selectInput', () => {
     await waitFor(() => {
       expect(dropdown).toBeVisible()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -1621,6 +1718,7 @@ describe('selectInput', () => {
     await waitFor(() => {
       expect(dropdown).toBeVisible()
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -1683,7 +1781,7 @@ describe('selectInput', () => {
 
     await userEvent.click(footer)
 
-    expect(f).toHaveBeenCalledOnce()
+    expect(f).toHaveBeenCalledTimes(1)
 
     await waitFor(() => {
       expect(dropdown).not.toBeVisible()
@@ -1724,10 +1822,11 @@ describe('selectInput', () => {
     const addOption = screen.getByRole('option', { name: 'create new value' })
 
     expect(addOption).toBeVisible()
+
     await userEvent.tab()
     await userEvent.keyboard('[Enter]')
 
-    expect(onClick).toHaveBeenCalledOnce()
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 
   it('handles correctly when adding options - single select and ungrouped options', async () => {
@@ -1761,10 +1860,11 @@ describe('selectInput', () => {
     const addOption = screen.getByRole('option', { name: 'create new value' })
 
     expect(addOption).toBeVisible()
+
     await userEvent.tab()
     await userEvent.keyboard('[Enter]')
 
-    expect(onClick).toHaveBeenCalledOnce()
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 
   it('handles correctly when adding options - multiselect select', async () => {
@@ -1921,6 +2021,7 @@ describe('selectInput', () => {
     await waitFor(() => {
       expect(onSearch).toHaveBeenCalledTimes(1)
     })
+
     expect(onSearch).toHaveBeenCalledWith('ea')
 
     // Clearing the search calls the callback with an empty string
@@ -1974,6 +2075,7 @@ describe('selectInput', () => {
       },
       { timeout: 2000 },
     )
+
     // The search bar is still visible and keeps its value while options update
     expect(screen.getByRole('textbox', { name: 'search-bar' })).toHaveValue('Mer')
   })

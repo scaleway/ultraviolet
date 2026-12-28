@@ -39,18 +39,21 @@ describe('richTextInputField', () => {
     })
 
     const doc = document.querySelector<HTMLDivElement>('[contenteditable="true"]')
+
     expect(doc).not.toBeNull()
+
     const editor = doc!
     await userEvent.click(editor)
     await userEvent.type(editor, 'This is an example')
     await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
 
     await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledOnce()
+      expect(onSubmit).toHaveBeenCalledTimes(1)
       expect(onSubmit).toHaveBeenCalledWith({
         test: '<p>This is an example</p>',
       })
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -67,11 +70,14 @@ describe('richTextInputField', () => {
 
     const italicButton = screen.getByRole('button', { name: 'Italic' })
     const bulletListButton = screen.getByRole('button', { name: 'Bullet List' })
+
     expect(italicButton).not.toBeNull()
     expect(bulletListButton).not.toBeNull()
 
     const doc = document.querySelector<HTMLDivElement>('[contenteditable="true"]')
+
     expect(doc).not.toBeNull()
+
     const editor = doc!
 
     // Click buttons before focusing editor to avoid prose mirror state issues in test
@@ -83,7 +89,7 @@ describe('richTextInputField', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
 
     await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledOnce()
+      expect(onSubmit).toHaveBeenCalledTimes(1)
       expect(onSubmit).toHaveBeenCalledWith({
         test: '<ul><li><p><em>Styled item</em></p></li></ul>',
       })

@@ -108,19 +108,24 @@ describe('steppedListCard', () => {
     fireEvent.click(buttonNext)
 
     const contentStep2 = screen.getByTestId('step2desc')
+
     expect(contentStep2).toBeVisible()
 
     // Check click on step title to navigate (step validated)
     const clickOnChecked = screen.getByText('step1')
     await userEvent.click(clickOnChecked)
+
     expect(contentStep2).not.toBeVisible()
 
     // Check click on step title to navigate (step not validated)
     const clickOnNotChecked = screen.getByText('step2')
     await userEvent.click(clickOnNotChecked)
     const contentStep2clicked = screen.getByText('step2 button next')
+
     expect(contentStep2clicked).toBeVisible()
+
     await userEvent.click(contentStep2clicked)
+
     expect(contentStep2clicked).not.toBeVisible()
   })
 
@@ -154,6 +159,7 @@ describe('steppedListCard', () => {
     const clickOnHide = screen.getByText('Hide')
     const content = screen.getByText('step1')
     fireEvent.click(clickOnHide)
+
     expect(content).toBeInTheDocument()
 
     // Last step navigation with custom hide button
@@ -161,6 +167,7 @@ describe('steppedListCard', () => {
     await userEvent.click(goToLastStep)
     const buttonNext = screen.getByText('step2 button next')
     fireEvent.click(buttonNext)
+
     expect(content).toBeInTheDocument()
   })
 
@@ -194,6 +201,7 @@ describe('steppedListCard', () => {
     const clickOnHide = screen.getByText('Hide')
     const content = screen.getByText('step1')
     fireEvent.click(clickOnHide)
+
     expect(content).not.toBeInTheDocument()
 
     // Last step navigation with default hide button
@@ -202,6 +210,7 @@ describe('steppedListCard', () => {
     await userEvent.click(goToLastStep)
     const buttonNext = screen.getByText('step2 button next')
     fireEvent.click(buttonNext)
+
     expect(content).not.toBeInTheDocument()
   })
 

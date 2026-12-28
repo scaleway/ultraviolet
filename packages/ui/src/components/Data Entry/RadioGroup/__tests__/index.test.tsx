@@ -12,6 +12,7 @@ describe('radioGroup', () => {
         <RadioGroup.Radio label="Radio 2" value="value-2" />
       </RadioGroup>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -22,6 +23,7 @@ describe('radioGroup', () => {
         <RadioGroup.Radio label="Radio 2" value="value-2" />
       </RadioGroup>,
     )
+
     expect(screen.getByText('Group legend')).toBeInTheDocument()
     expect(container.querySelector('fieldset')).toBeInTheDocument()
     expect(screen.getAllByRole('radio')).toHaveLength(2)
@@ -36,6 +38,7 @@ describe('radioGroup', () => {
         <RadioGroup.Radio label="Radio 2" value="value-2" />
       </RadioGroup>,
     )
+
     expect(screen.getByRole('radio', { name: 'Radio 1' })).toBeChecked()
     expect(screen.getByRole('radio', { name: 'Radio 2' })).not.toBeChecked()
   })
@@ -49,6 +52,7 @@ describe('radioGroup', () => {
       </RadioGroup>,
     )
     await userEvent.click(screen.getByRole('radio', { name: 'Radio 2' }))
+
     expect(onChange).toHaveBeenCalled()
   })
 

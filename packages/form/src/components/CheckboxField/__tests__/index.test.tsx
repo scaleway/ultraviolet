@@ -7,11 +7,13 @@ import { mockFormErrors, renderWithForm } from '../../../__tests__/helpers'
 describe('checkboxField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<CheckboxField name="test">test</CheckboxField>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with aria-label', () => {
     const { asFragment } = renderWithForm(<CheckboxField aria-label="test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -23,6 +25,7 @@ describe('checkboxField', () => {
     )
 
     const input = screen.getByRole('checkbox', { hidden: true })
+
     expect(input).toBeDisabled()
 
     expect(asFragment()).toMatchSnapshot()
@@ -35,6 +38,7 @@ describe('checkboxField', () => {
       },
     })
     const input = screen.getByRole('checkbox', { hidden: true })
+
     expect(input).toBeChecked()
 
     expect(asFragment()).toMatchSnapshot()
@@ -46,6 +50,7 @@ describe('checkboxField', () => {
     })
 
     const input = screen.getByRole('checkbox', { hidden: true })
+
     expect(input).not.toBeChecked()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -63,11 +68,16 @@ describe('checkboxField', () => {
 
     const input = screen.getByRole('checkbox', { hidden: true })
     act(() => input.focus())
-    expect(onFocus).toHaveBeenCalledOnce()
+
+    expect(onFocus).toHaveBeenCalledTimes(1)
+
     await userEvent.click(input)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+
     act(() => input.blur())
-    expect(onBlur).toHaveBeenCalledOnce()
+
+    expect(onBlur).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -88,6 +98,7 @@ describe('checkboxField', () => {
     await userEvent.click(screen.getByRole('checkbox', { hidden: true }))
     await userEvent.click(screen.getByText('Focus'))
     const error = screen.getByText(mockFormErrors.required({ label: '' }))
+
     expect(error).toBeVisible()
 
     expect(asFragment()).toMatchSnapshot()

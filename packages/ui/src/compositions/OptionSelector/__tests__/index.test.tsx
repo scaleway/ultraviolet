@@ -63,6 +63,7 @@ describe('optionSelector', () => {
       />,
     )
     const secondSelector = screen.getByRole('combobox', { name: 'Zone' })
+
     expect(secondSelector).toBeInTheDocument()
     expect(secondSelector).toHaveAttribute('aria-disabled', 'true')
     expect(secondSelector).toHaveAccessibleName('Zone')
@@ -108,6 +109,7 @@ describe('optionSelector', () => {
     )
 
     const secondSelector = screen.getByRole('combobox', { name: 'Zone' })
+
     expect(secondSelector).toBeInTheDocument()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -129,6 +131,7 @@ describe('optionSelector', () => {
     )
 
     const secondSelector = screen.getByRole('combobox', { name: 'Zone' })
+
     expect(secondSelector).toHaveAttribute('aria-disabled', 'true')
     expect(asFragment()).toMatchSnapshot()
   })
@@ -203,6 +206,7 @@ describe('optionSelector', () => {
       />,
     )
     const paris = screen.getByText('PARIS')
+
     expect(paris).toBeVisible()
 
     const [firstSelector, secondSelector] = screen.getAllByRole('combobox')
@@ -244,9 +248,10 @@ describe('optionSelector', () => {
     })
 
     await userEvent.click(screen.getByRole('option', { name: 'WARSAW' }))
+
     expect(dropdown).not.toBeVisible()
     expect(screen.getByText('WARSAW')).toBeVisible()
-    expect(onChange).toHaveBeenCalledOnce()
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -277,9 +282,10 @@ describe('optionSelector', () => {
     })
 
     await userEvent.click(screen.getByRole('option', { name: /^PAR 1/v }))
+
     expect(dropdown).not.toBeVisible()
     expect(screen.getAllByText('PAR 1')[0]).toBeVisible()
-    expect(onChange).toHaveBeenCalledOnce()
+    expect(onChange).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 })

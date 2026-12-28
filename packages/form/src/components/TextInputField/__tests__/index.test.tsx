@@ -8,6 +8,7 @@ import { mockFormErrors, renderWithForm } from '../../../__tests__/helpers'
 describe('textInputField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<TextInputField label="Test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -35,6 +36,7 @@ describe('textInputField', () => {
         test: 'This is an example',
       })
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 

@@ -105,6 +105,7 @@ describe('stepper', () => {
     )
     await userEvent.click(screen.getByTestId('stepper-step-1'))
     await userEvent.click(screen.getByTestId('stepper-step-2')) // should do nothing
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -117,6 +118,7 @@ describe('stepper', () => {
       </Stepper>,
     )
     await userEvent.click(screen.getByTestId('stepper-step-1'))
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -130,6 +132,7 @@ describe('stepper', () => {
     )
 
     await userEvent.click(screen.getByTestId('stepper-step-1'))
+
     expect(asFragment()).toMatchSnapshot()
   })
 

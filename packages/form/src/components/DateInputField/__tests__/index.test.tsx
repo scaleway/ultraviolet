@@ -7,11 +7,13 @@ import { renderWithForm } from '../../../__tests__/helpers'
 describe('dateInputField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<DateInputField name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly disabled', () => {
     const { asFragment } = renderWithForm(<DateInputField disabled name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -31,7 +33,7 @@ describe('dateInputField', () => {
     await userEvent.click(input)
     await userEvent.click(screen.getByText('15'))
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
 
     expect(resultForm.current.getValues('test')).toStrictEqual(new Date('2022-09-15T00:00:00.000Z'))
@@ -91,7 +93,7 @@ describe('dateInputField', () => {
     await userEvent.click(clearButton)
 
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
 
     expect(resultForm.current.getValues('test')).toBeNull()

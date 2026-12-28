@@ -10,12 +10,14 @@ describe('textAreaField', () => {
     const mockTextareaStyle = { lineHeight: '16px' } as CSSStyleDeclaration
     vi.spyOn(globalThis, 'getComputedStyle').mockReturnValue(mockTextareaStyle)
   })
+
   afterEach(() => {
     vi.restoreAllMocks()
   })
 
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<TextAreaField label="Test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -41,6 +43,7 @@ describe('textAreaField', () => {
         test: 'This is an example',
       })
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -68,6 +71,7 @@ describe('textAreaField', () => {
         test: 'This is an example',
       })
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

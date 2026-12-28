@@ -4,7 +4,7 @@ import { InfiniteScroll } from '..'
 import { renderWithTheme } from '../../../../__tests__/helpers'
 
 describe('infiniteScroll', () => {
-  it('renders correctly ', () => {
+  it('renders correctly', () => {
     const { asFragment } = renderWithTheme(<InfiniteScroll onLoadMore={() => {}} />)
 
     expect(asFragment()).toMatchSnapshot()
@@ -39,7 +39,7 @@ describe('infiniteScroll', () => {
     fireEvent.scroll(scrollContainer, { target: { scrollTop: 300 } })
 
     await waitFor(() => {
-      expect(onLoadMore).toHaveBeenCalledOnce()
+      expect(onLoadMore).toHaveBeenCalledTimes(1)
     })
   })
 
@@ -77,7 +77,7 @@ describe('infiniteScroll', () => {
     fireEvent.scroll(scrollContainer, { target: { scrollTop: 300 } })
 
     await waitFor(() => {
-      expect(onLoadMore).toHaveBeenCalledOnce()
+      expect(onLoadMore).toHaveBeenCalledTimes(1)
     })
   })
 })

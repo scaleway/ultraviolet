@@ -24,6 +24,7 @@ describe('contentCardGroup - A11y', { tags: ['a11y'] }, () => {
         <ContentCardGroup.Card href="http://scaleway.com" title="My card title" />
       </ContentCardGroup>,
     )
+
     expect(container.querySelector('a')).toHaveAccessibleName('My card title')
   })
 })

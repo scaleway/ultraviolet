@@ -8,6 +8,7 @@ import { Text } from '../../../Typography/Text'
 describe('expandableCard', () => {
   it('renders correctly with default values', () => {
     const { asFragment } = renderWithTheme(<ExpandableCard header="Title">Content</ExpandableCard>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -26,6 +27,7 @@ describe('expandableCard', () => {
         Content
       </ExpandableCard>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -33,6 +35,7 @@ describe('expandableCard', () => {
     renderWithTheme(<ExpandableCard header="Title">Content</ExpandableCard>)
 
     await userEvent.click(screen.getByText('Title'))
+
     expect(screen.getByText('Content')).toBeInTheDocument()
     // In happy-dom, we need to check the actual state of the component
     // The content should exist in the document after clicking
@@ -46,6 +49,7 @@ describe('expandableCard', () => {
     )
 
     await userEvent.click(screen.getByText('Title'))
+
     expect(screen.getByText('Content')).toBeInTheDocument()
     // For disabled cards, the content should still exist in the document
   })
@@ -72,6 +76,7 @@ describe('expandableCard', () => {
     const draggableCard2 = screen.getByTestId('draggable-icon-card-2')
     const dropZone = screen.getByTestId('card-1-dropable-area')
     await userEvent.hover(draggableCard1)
+
     expect(draggableCard1).toBeVisible()
 
     const data = JSON.stringify({ value: 'card-2' })
@@ -91,7 +96,8 @@ describe('expandableCard', () => {
     await userEvent.tab()
     await userEvent.keyboard('[Enter]')
     await userEvent.keyboard('[ArrowUp]')
-    expect(onKeyDown).toHaveBeenCalledOnce()
+
+    expect(onKeyDown).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -121,10 +127,12 @@ describe('expandableCard', () => {
 
     const title = screen.getByText('Title')
     const content = screen.getByText('Content')
+
     expect(content).toBeInTheDocument()
     // Initially, the content should exist in the document
 
     await userEvent.click(title)
+
     // After clicking, the content should still exist in the document
     expect(content).toBeInTheDocument()
   })

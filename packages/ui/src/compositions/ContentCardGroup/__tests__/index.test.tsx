@@ -10,6 +10,7 @@ describe('contentCardGroup', () => {
         <ContentCardGroup.Card href="http://scaleway.com" title="title" />
       </ContentCardGroup>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -19,6 +20,7 @@ describe('contentCardGroup', () => {
         <ContentCardGroup.Card href="http://scaleway.com" subtitle="subtitle" title="title" />
       </ContentCardGroup>,
     )
+
     expect(screen.getByRole('heading', { level: 3, name: /title/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 5, name: /subtitle/i })).toBeInTheDocument()
   })
@@ -29,6 +31,7 @@ describe('contentCardGroup', () => {
         <ContentCardGroup.Card description="description" href="http://scaleway.com" title="title" />
       </ContentCardGroup>,
     )
+
     expect(screen.getByText('description')).toBeInTheDocument()
   })
 
@@ -44,6 +47,7 @@ describe('contentCardGroup', () => {
         />
       </ContentCardGroup>,
     )
+
     expect(screen.getByRole('heading', { level: 1, name: /title/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /subtitle/i })).toBeInTheDocument()
   })
@@ -54,6 +58,7 @@ describe('contentCardGroup', () => {
         <ContentCardGroup.Card href="http://scaleway.com" target="_parent" title="title" />
       </ContentCardGroup>,
     )
+
     expect(screen.getByRole('link', { name: /title/i })).toHaveAttribute('target', '_parent')
   })
 
@@ -65,6 +70,7 @@ describe('contentCardGroup', () => {
         </ContentCardGroup.Card>
       </ContentCardGroup>,
     )
+
     expect(screen.getByText('test')).toBeInTheDocument()
   })
 
@@ -74,6 +80,7 @@ describe('contentCardGroup', () => {
         <ContentCardGroup.Card href="http://scaleway.com" title="title" />
       </ContentCardGroup>,
     )
+
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
     expect(container.querySelector('[aria-busy="true"]')).toBeInTheDocument()
   })

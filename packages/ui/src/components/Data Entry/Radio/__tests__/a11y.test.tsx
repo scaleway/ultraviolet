@@ -17,11 +17,13 @@ describe('radio - A11y', { tags: ['a11y'] }, () => {
 
   it('exposes the disabled state via aria-disabled', () => {
     renderWithTheme(<Radio disabled label="Choice" name="radio" onChange={() => {}} value="choice" />)
+
     expect(screen.getByRole('radio', { name: 'Choice' })).toHaveAttribute('aria-disabled', 'true')
   })
 
   it('exposes the error as an accessible description', () => {
     renderWithTheme(<Radio error="Invalid value" label="Choice" name="radio" onChange={() => {}} value="choice" />)
+
     expect(screen.getByRole('radio', { name: 'Choice' })).toHaveAccessibleDescription('Invalid value')
   })
 
@@ -29,6 +31,7 @@ describe('radio - A11y', { tags: ['a11y'] }, () => {
     renderWithTheme(
       <Radio helper="Helper" label="Choice" name="radio" onChange={() => {}} size="small" value="choice" />,
     )
+
     expect(screen.getByRole('radio', { name: 'Choice' })).toHaveAccessibleDescription('Helper')
   })
 })

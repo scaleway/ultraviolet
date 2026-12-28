@@ -34,26 +34,31 @@ describe('copyButton', () => {
 
   it('renders correctly with bordered', () => {
     const { asFragment } = renderWithTheme(<CopyButton bordered value="Test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with children', () => {
     const { asFragment } = renderWithTheme(<CopyButton value="Test">Copy test</CopyButton>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with custom copy text', () => {
     const { asFragment } = renderWithTheme(<CopyButton copyText="Copy me" value="Test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with custom copied text', () => {
     const { asFragment } = renderWithTheme(<CopyButton copiedText="Copied!" value="Test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with custom class name', () => {
     const { asFragment } = renderWithTheme(<CopyButton className="custom-class" value="Test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -64,7 +69,8 @@ describe('copyButton', () => {
     renderWithTheme(<CopyButton onCopy={onCopy} value="test" />)
 
     await userEvent.click(screen.getByRole('button'))
-    expect(onCopy).toHaveBeenCalledOnce()
+
+    expect(onCopy).toHaveBeenCalledTimes(1)
     expect(writeTextSpy).toHaveBeenCalledWith('test')
   })
 
@@ -83,6 +89,7 @@ describe('copyButton', () => {
 
     const copyButtonRerendered = screen.getByRole('button')
     await userEvent.click(copyButtonRerendered)
+
     expect(writeTextSpy).toHaveBeenCalledWith('updated text')
   })
 })

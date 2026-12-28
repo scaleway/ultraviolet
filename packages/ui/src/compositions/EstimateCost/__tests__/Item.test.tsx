@@ -7,6 +7,7 @@ describe('estimateCost - Item', () => {
   beforeEach(() => {
     setupIntersectionMocking(vi.fn)
   })
+
   afterEach(() => {
     resetIntersectionMocking()
   })
@@ -19,6 +20,7 @@ describe('estimateCost - Item', () => {
         </EstimateCost.Item>
       </EstimateCost>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 

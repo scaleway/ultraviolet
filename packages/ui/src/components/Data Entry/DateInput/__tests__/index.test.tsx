@@ -30,26 +30,31 @@ describe('dateInput', () => {
         value={new Date('1995-12-17T03:24:00.000+00:00')}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly disabled', () => {
     const { asFragment } = renderWithTheme(<DateInput disabled label="Date" onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly required', () => {
     const { asFragment } = renderWithTheme(<DateInput label="Date" onChange={() => {}} required />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly error', () => {
     const { asFragment } = renderWithTheme(<DateInput error="error" label="Date" onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly error disabled', () => {
     const { asFragment } = renderWithTheme(<DateInput disabled error="error" label="Date" onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -57,6 +62,7 @@ describe('dateInput', () => {
     const { asFragment } = renderWithTheme(
       <DateInput disabled error="error" label="Date" onChange={() => {}} required />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -69,6 +75,7 @@ describe('dateInput', () => {
         onChange={() => {}}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -76,6 +83,7 @@ describe('dateInput', () => {
     const { asFragment } = renderWithTheme(<DateInput label="Date" locale={fr} onChange={() => {}} />)
     const buttonContainer = screen.getByLabelText('Date')
     await userEvent.click(buttonContainer)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -83,6 +91,7 @@ describe('dateInput', () => {
     const { asFragment } = renderWithTheme(<DateInput label="Date" locale={es} onChange={() => {}} />)
     const buttonContainer = screen.getByLabelText('Date')
     await userEvent.click(buttonContainer)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -90,11 +99,13 @@ describe('dateInput', () => {
     const { asFragment } = renderWithTheme(<DateInput label="Date" locale={ru} onChange={() => {}} />)
     const buttonContainer = screen.getByLabelText('Date')
     await userEvent.click(buttonContainer)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('render correctly with showMonthYearPicker', () => {
     const { asFragment } = renderWithTheme(<DateInput label="Date" onChange={() => {}} showMonthYearPicker />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -111,16 +122,19 @@ describe('dateInput', () => {
 
     const input = screen.getByPlaceholderText('YYYY-MM-DD')
     await userEvent.click(input)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with input = "calendar', () => {
     const { asFragment } = renderWithTheme(<DateInput input="calendar" label="Date" onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with input = "calendar disabled', () => {
     const { asFragment } = renderWithTheme(<DateInput disabled input="calendar" label="Date" onChange={() => {}} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -155,9 +169,12 @@ describe('dateInput', () => {
     const input = screen.getByPlaceholderText('YYYY-MM-DD')
     await userEvent.click(input)
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
+
     await userEvent.click(screen.getByText('Outside'))
     await userEvent.click(screen.getByText('Outside'))
+
     expect(calendar).not.toBeVisible()
   })
 
@@ -177,13 +194,16 @@ describe('dateInput', () => {
     const input = screen.getByPlaceholderText<HTMLInputElement>('YYYY-MM-DD')
     await userEvent.click(input)
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
 
     const visibleMonth = screen.getByText(DECEMBER)
     await userEvent.click(screen.getByTestId('previous-month'))
+
     expect(visibleMonth.textContent).toContain('November')
 
     await userEvent.click(screen.getByTestId('next-month'))
+
     expect(visibleMonth.textContent).toContain('December')
   })
 
@@ -204,13 +224,16 @@ describe('dateInput', () => {
     const input = screen.getByPlaceholderText<HTMLInputElement>('YYYY-MM-DD')
     await userEvent.click(input)
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
 
     const visibleMonth = screen.getByText(YEAR)
     await userEvent.click(screen.getByTestId('previous-month'))
+
     expect(visibleMonth.textContent).toContain('1994')
 
     await userEvent.click(screen.getByTestId('next-month'))
+
     expect(visibleMonth.textContent).toContain('1995')
   })
 
@@ -228,9 +251,11 @@ describe('dateInput', () => {
     await userEvent.click(input)
 
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
 
     await userEvent.click(screen.getByText('15'))
+
     expect(input.value).toBe('15/12/1995')
 
     await userEvent.click(input)
@@ -239,10 +264,12 @@ describe('dateInput', () => {
     await userEvent.click(dayFromLastMonth)
 
     await userEvent.click(input)
+
     expect(input.value).toBe('30/11/1995')
 
     const [_, dayFromNextMonth] = screen.getAllByText('1')
     await userEvent.click(dayFromNextMonth)
+
     expect(input.value).toBe('01/12/1995')
   })
 
@@ -260,23 +287,29 @@ describe('dateInput', () => {
     const input = screen.getByPlaceholderText<HTMLInputElement>('YYYY-MM-DD')
     await userEvent.click(input)
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
 
     await userEvent.click(screen.getByText('15'))
+
     expect(input.value).toBe('15/02/1995 - ')
+
     const day = screen.getByText('27')
 
     await userEvent.hover(day)
     await userEvent.unhover(day)
 
     await userEvent.click(day)
+
     expect(input.value).toBe('15/02/1995 - 27/02/1995')
 
     await userEvent.click(input)
     await userEvent.click(screen.getByText('31'))
+
     expect(input.value).toBe('31/01/1995 - ')
 
     await userEvent.click(screen.getByText('20'))
+
     expect(input.value).toBe('20/01/1995 - 31/01/1995')
   })
 
@@ -293,6 +326,7 @@ describe('dateInput', () => {
     )
     const input = screen.getByPlaceholderText('YYYY-MM-DD')
     await userEvent.click(input)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -310,9 +344,11 @@ describe('dateInput', () => {
     const input = screen.getByPlaceholderText<HTMLInputElement>('YYYY-MM-DD')
     await userEvent.click(input)
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
 
     await userEvent.click(screen.getByText('Jan'))
+
     expect(input.value).toBe('01/1995')
   })
 
@@ -331,23 +367,29 @@ describe('dateInput', () => {
     const input = screen.getByPlaceholderText<HTMLInputElement>('YYYY-MM-DD')
     await userEvent.click(input)
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
 
     await userEvent.click(screen.getByText('Aug'))
+
     expect(input.value).toBe('08/1995 - ')
+
     const month = screen.getByText('Feb')
 
     await userEvent.hover(month)
     await userEvent.unhover(month)
 
     await userEvent.click(month)
+
     expect(input.value).toBe('02/1995 - 08/1995')
 
     await userEvent.click(input)
     await userEvent.click(screen.getByText('Sep'))
+
     expect(input.value).toBe('09/1995 - ')
 
     await userEvent.click(screen.getByText('Dec'))
+
     expect(input.value).toBe('09/1995 - 12/1995')
   })
 
@@ -365,6 +407,7 @@ describe('dateInput', () => {
         startDate={new Date('1995-12-11T03:24:00.000+00:00')}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -376,8 +419,11 @@ describe('dateInput', () => {
     await userEvent.click(input)
     await userEvent.type(input, '21/08/1995')
     input.blur()
+
     expect(mockOnChange).toHaveBeenCalled()
+
     await userEvent.click(input)
+
     expect(screen.getByText('August', { exact: false })).toBeInTheDocument()
   })
 
@@ -389,8 +435,11 @@ describe('dateInput', () => {
     await userEvent.click(input)
     await userEvent.type(input, '21/08/1995')
     input.blur()
+
     expect(mockOnChange).toHaveBeenCalled()
+
     await userEvent.click(input)
+
     expect(screen.getByText('August', { exact: false })).toBeInTheDocument()
   })
 
@@ -404,7 +453,9 @@ describe('dateInput', () => {
     input.blur()
 
     expect(mockOnChange).toHaveBeenCalled()
+
     await userEvent.click(input)
+
     expect(screen.getByText('2000', { exact: false })).toBeInTheDocument()
   })
 
@@ -418,8 +469,11 @@ describe('dateInput', () => {
     await userEvent.click(input)
     await userEvent.type(input, '2000/08')
     input.blur()
+
     expect(mockOnChange).toHaveBeenCalled()
+
     await userEvent.click(input)
+
     expect(screen.getByText('2000', { exact: false })).toBeInTheDocument()
   })
 
@@ -428,6 +482,7 @@ describe('dateInput', () => {
 
     await userEvent.click(screen.getByText('Click on label'))
     const calendar = screen.getByRole('dialog')
+
     expect(calendar).toBeVisible()
   })
 })

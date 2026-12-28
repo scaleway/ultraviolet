@@ -37,6 +37,7 @@ describe(getOpacity, () => {
 describe(getAllIds, () => {
   it('should return single ID for node without children', () => {
     const datum: DefaultTreeMapDatum = { id: 'root' }
+
     expect(getAllIds(datum)).toStrictEqual(['root'])
   })
 
@@ -45,6 +46,7 @@ describe(getAllIds, () => {
       children: [{ id: 'child1' }, { id: 'child2' }],
       id: 'root',
     }
+
     expect(getAllIds(datum)).toStrictEqual(['root', 'child1', 'child2'])
   })
 
@@ -59,6 +61,7 @@ describe(getAllIds, () => {
       ],
       id: 'root',
     }
+
     expect(getAllIds(datum)).toStrictEqual(['root', 'child1', 'grandchild1', 'grandchild2', 'child2'])
   })
 
@@ -77,6 +80,7 @@ describe(getAllIds, () => {
       ],
       id: 'level1',
     }
+
     expect(getAllIds(datum)).toStrictEqual(['level1', 'level2', 'level3', 'level4'])
   })
 
@@ -85,6 +89,7 @@ describe(getAllIds, () => {
       children: [],
       id: 'root',
     }
+
     expect(getAllIds(datum)).toStrictEqual(['root'])
   })
 })

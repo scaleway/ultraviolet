@@ -12,6 +12,7 @@ describe('selectableCardField', () => {
         <SelectableCardGroupField.Card label="Radio 2" value="radio 2" />
       </SelectableCardGroupField>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -23,6 +24,7 @@ describe('selectableCardField', () => {
       { defaultValues: { test: 'checked' } },
     )
     const input = screen.getByLabelText('Radio 1')
+
     expect(input).toBeChecked()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -35,6 +37,7 @@ describe('selectableCardField', () => {
       { defaultValues: { test: 'checked' } },
     )
     const input = screen.getByLabelText('Checkbox 1')
+
     expect(input).toBeChecked()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -50,8 +53,11 @@ describe('selectableCardField', () => {
     )
     const input = screen.getByLabelText('Radio 1')
     await userEvent.click(input)
-    expect(onChange).toHaveBeenCalledOnce()
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+
     await userEvent.click(input)
+
     expect(onChange).toHaveBeenCalledTimes(2)
     expect(asFragment()).toMatchSnapshot()
   })

@@ -24,6 +24,7 @@ describe('radioGroup - A11y', { tags: ['a11y'] }, () => {
         <RadioGroup.Radio label="Radio 2" value="value-2" />
       </RadioGroup>,
     )
+
     expect(container.querySelector('fieldset')).toHaveAccessibleDescription('Helper content')
   })
 
@@ -41,6 +42,7 @@ describe('radioGroup - A11y', { tags: ['a11y'] }, () => {
         <RadioGroup.Radio label="Radio 2" value="value-2" />
       </RadioGroup>,
     )
+
     expect(container.querySelector('fieldset')).toHaveAccessibleDescription('Error content')
   })
 })

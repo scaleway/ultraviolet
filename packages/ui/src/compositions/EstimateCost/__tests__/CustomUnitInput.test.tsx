@@ -9,6 +9,7 @@ describe('estimateCost - CustomUnitInput', () => {
   beforeEach(() => {
     setupIntersectionMocking(vi.fn)
   })
+
   afterEach(() => {
     resetIntersectionMocking()
   })

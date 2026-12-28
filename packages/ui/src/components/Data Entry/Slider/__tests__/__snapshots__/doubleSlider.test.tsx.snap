@@ -410,7 +410,106 @@ exports[`double slider > handles correctly onChange with min and max double 1`] 
 </DocumentFragment>
 `;
 
-exports[`double slider > renders correctly custom value  1`] = `
+exports[`double slider > renders correctly custom value - direction "row" 1`] = `
+<DocumentFragment>
+  <div
+    data-testid="testing"
+  >
+    <div
+      class="styles__xf61n40 styles_flexDirection_column_xxsmall__xf61n42d styles_gap_0.5rem_xxsmall__xf61n43p"
+    >
+      <div
+        class="styles__xf61n40 styles_flexDirection_column_xxsmall__xf61n42d styles_gap_0.5rem_xxsmall__xf61n43p styles_justifyContent_left_xxsmall__xf61n46v"
+      >
+        <output
+          class="styles__ahdbou0"
+        >
+          12 to 14
+        </output>
+        <div
+          class="styles__xf61n40 styles_flexDirection_row_xxsmall__xf61n42j styles_justifyContent_space-between_xxsmall__xf61n477"
+        >
+          <label
+            class="styles_htmlFor__l58dz72 style__1do42ls0 style_prominence_default__1do42ls4 style_sentiment_neutral__1do42lsb style_variant_bodyStrong__1do42lsn style_undefined_compound_0__1do42ls1a style_undefined_compound_64__1do42ls32"
+            for="_r_5j_-min"
+          >
+            Label
+          </label>
+          customValue
+        </div>
+        <div
+          class="styles__xf61n40 styles_flexDirection_row_xxsmall__xf61n42j styles_gap_0.5rem_xxsmall__xf61n43p"
+          style="--_1d8tbmb0: 100%;"
+        >
+          <span
+            class="styles__rl0uz2f styles_isDouble_true__rl0uz2h styles_isPadded_true__rl0uz2i style__1do42ls0 style_prominence_default__1do42ls4 style_sentiment_neutral__1do42lsb style_variant_bodySmall__1do42lsk style_undefined_compound_0__1do42ls1a style_undefined_compound_64__1do42ls32"
+            data-testid="value-left"
+            style="--textAlign__1giziax0: center;"
+          >
+            12
+          </span>
+          <div
+            class="styles__rl0uz2p"
+          >
+            <div
+              class="styles__rl0uz2q"
+            >
+              <div
+                aria-disabled="false"
+                class="styles__rl0uz2r"
+                style="left: 12%; right: 86%;"
+              />
+            </div>
+            <div
+              class="styles__18qbklt5"
+            >
+              <input
+                aria-label="Label, minimum"
+                class="styles__rl0uz2j styles__rl0uz2b styles_disabled_false__rl0uz2c"
+                data-testid="handle-left"
+                id="_r_5j_-min"
+                max="100"
+                min="0"
+                name="Name"
+                step="1"
+                style="--rl0uz22: calc(12% - 1.92px); --rl0uz21: var(--color-other-monochrome-white-background);"
+                type="range"
+                value="12"
+              />
+            </div>
+            <div
+              class="styles__18qbklt5"
+            >
+              <input
+                aria-label="Label, maximum"
+                class="styles__rl0uz2j styles__rl0uz2b styles_disabled_false__rl0uz2c"
+                data-testid="handle-right"
+                id="_r_5j_-max"
+                max="100"
+                min="0"
+                name="Name"
+                step="1"
+                style="--rl0uz22: calc(14% - 2.24px); --rl0uz21: var(--color-other-monochrome-white-background);"
+                type="range"
+                value="14"
+              />
+            </div>
+          </div>
+          <span
+            class="styles__rl0uz2f styles_isDouble_true__rl0uz2h styles_isPadded_true__rl0uz2i style__1do42ls0 style_prominence_default__1do42ls4 style_sentiment_neutral__1do42lsb style_variant_bodySmall__1do42lsk style_undefined_compound_0__1do42ls1a style_undefined_compound_64__1do42ls32"
+            data-testid="value-right"
+            style="--textAlign__1giziax0: center;"
+          >
+            14
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`double slider > renders correctly custom value 1`] = `
 <DocumentFragment>
   <div
     data-testid="testing"
@@ -513,106 +612,7 @@ exports[`double slider > renders correctly custom value  1`] = `
 </DocumentFragment>
 `;
 
-exports[`double slider > renders correctly custom value - direction "row" 1`] = `
-<DocumentFragment>
-  <div
-    data-testid="testing"
-  >
-    <div
-      class="styles__xf61n40 styles_flexDirection_column_xxsmall__xf61n42d styles_gap_0.5rem_xxsmall__xf61n43p"
-    >
-      <div
-        class="styles__xf61n40 styles_flexDirection_column_xxsmall__xf61n42d styles_gap_0.5rem_xxsmall__xf61n43p styles_justifyContent_left_xxsmall__xf61n46v"
-      >
-        <output
-          class="styles__ahdbou0"
-        >
-          12 to 14
-        </output>
-        <div
-          class="styles__xf61n40 styles_flexDirection_row_xxsmall__xf61n42j styles_justifyContent_space-between_xxsmall__xf61n477"
-        >
-          <label
-            class="styles_htmlFor__l58dz72 style__1do42ls0 style_prominence_default__1do42ls4 style_sentiment_neutral__1do42lsb style_variant_bodyStrong__1do42lsn style_undefined_compound_0__1do42ls1a style_undefined_compound_64__1do42ls32"
-            for="_r_5j_-min"
-          >
-            Label
-          </label>
-          customValue
-        </div>
-        <div
-          class="styles__xf61n40 styles_flexDirection_row_xxsmall__xf61n42j styles_gap_0.5rem_xxsmall__xf61n43p"
-          style="--_1d8tbmb0: 100%;"
-        >
-          <span
-            class="styles__rl0uz2f styles_isDouble_true__rl0uz2h styles_isPadded_true__rl0uz2i style__1do42ls0 style_prominence_default__1do42ls4 style_sentiment_neutral__1do42lsb style_variant_bodySmall__1do42lsk style_undefined_compound_0__1do42ls1a style_undefined_compound_64__1do42ls32"
-            data-testid="value-left"
-            style="--textAlign__1giziax0: center;"
-          >
-            12
-          </span>
-          <div
-            class="styles__rl0uz2p"
-          >
-            <div
-              class="styles__rl0uz2q"
-            >
-              <div
-                aria-disabled="false"
-                class="styles__rl0uz2r"
-                style="left: 12%; right: 86%;"
-              />
-            </div>
-            <div
-              class="styles__18qbklt5"
-            >
-              <input
-                aria-label="Label, minimum"
-                class="styles__rl0uz2j styles__rl0uz2b styles_disabled_false__rl0uz2c"
-                data-testid="handle-left"
-                id="_r_5j_-min"
-                max="100"
-                min="0"
-                name="Name"
-                step="1"
-                style="--rl0uz22: calc(12% - 1.92px); --rl0uz21: var(--color-other-monochrome-white-background);"
-                type="range"
-                value="12"
-              />
-            </div>
-            <div
-              class="styles__18qbklt5"
-            >
-              <input
-                aria-label="Label, maximum"
-                class="styles__rl0uz2j styles__rl0uz2b styles_disabled_false__rl0uz2c"
-                data-testid="handle-right"
-                id="_r_5j_-max"
-                max="100"
-                min="0"
-                name="Name"
-                step="1"
-                style="--rl0uz22: calc(14% - 2.24px); --rl0uz21: var(--color-other-monochrome-white-background);"
-                type="range"
-                value="14"
-              />
-            </div>
-          </div>
-          <span
-            class="styles__rl0uz2f styles_isDouble_true__rl0uz2h styles_isPadded_true__rl0uz2i style__1do42ls0 style_prominence_default__1do42ls4 style_sentiment_neutral__1do42lsb style_variant_bodySmall__1do42lsk style_undefined_compound_0__1do42ls1a style_undefined_compound_64__1do42ls32"
-            data-testid="value-right"
-            style="--textAlign__1giziax0: center;"
-          >
-            14
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`double slider > renders correctly custom value with input  1`] = `
+exports[`double slider > renders correctly custom value with input 1`] = `
 <DocumentFragment>
   <div
     data-testid="testing"
@@ -1016,7 +1016,7 @@ exports[`double slider > renders correctly direction row double with input 1`] =
 </DocumentFragment>
 `;
 
-exports[`double slider > renders correctly double  1`] = `
+exports[`double slider > renders correctly double 1`] = `
 <DocumentFragment>
   <div
     data-testid="testing"
@@ -1212,7 +1212,7 @@ exports[`double slider > renders correctly double custom tooltip 1`] = `
 </DocumentFragment>
 `;
 
-exports[`double slider > renders correctly double default toolip  1`] = `
+exports[`double slider > renders correctly double default toolip 1`] = `
 <DocumentFragment>
   <div
     data-testid="testing"

@@ -7,8 +7,9 @@ import { renderWithForm } from '../../../__tests__/helpers'
 const alpha = /^[a-zA-Z]*$/u
 
 describe('submit', () => {
-  it('renders correctly ', () => {
+  it('renders correctly', () => {
     const { asFragment } = renderWithForm(<Submit>Test</Submit>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -20,6 +21,7 @@ describe('submit', () => {
       </>,
       { defaultValues: { toto: '4' } },
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -35,6 +37,7 @@ describe('submit', () => {
       },
     )
     await userEvent.click(screen.getByText('Test').closest('button')!)
+
     expect(screen.getByText('Test').closest('button')!).toBeDisabled()
 
     expect(asFragment()).toMatchSnapshot()

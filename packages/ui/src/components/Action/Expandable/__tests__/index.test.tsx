@@ -6,11 +6,13 @@ import { renderWithTheme } from '../../../../__tests__/helpers'
 describe('expandable', () => {
   it('locks the default render DOM', () => {
     const { asFragment } = renderWithTheme(<Expandable>Sample Expandable</Expandable>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders its children', () => {
     renderWithTheme(<Expandable>Sample Expandable</Expandable>)
+
     expect(screen.getByText('Sample Expandable')).toBeInTheDocument()
   })
 
@@ -20,6 +22,7 @@ describe('expandable', () => {
         Sample Expandable
       </Expandable>,
     )
+
     expect(screen.getByTestId('expandable')).toHaveStyle({ display: 'none' })
   })
 
@@ -29,6 +32,7 @@ describe('expandable', () => {
         Sample Expandable
       </Expandable>,
     )
+
     expect(screen.getByTestId('expandable')).not.toHaveStyle({ display: 'none' })
   })
 
@@ -38,6 +42,7 @@ describe('expandable', () => {
         Sample Expandable
       </Expandable>,
     )
+
     expect(screen.getByTestId('expandable')).toHaveStyle({ minHeight: '5px' })
   })
 
@@ -47,6 +52,7 @@ describe('expandable', () => {
         Sample Expandable
       </Expandable>,
     )
+
     expect(screen.getByTestId('expandable')).toHaveClass('custom')
   })
 
@@ -56,6 +62,7 @@ describe('expandable', () => {
         Sample Expandable
       </Expandable>,
     )
+
     expect(screen.getByText('Sample Expandable')).toBeInTheDocument()
   })
 })

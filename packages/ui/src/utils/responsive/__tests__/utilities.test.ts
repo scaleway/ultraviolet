@@ -14,6 +14,7 @@ describe('responsive utilities', () => {
       expect(up('yolo', 'border: 1px solid red;')).toMatchSnapshot()
     })
   })
+
   describe(down, () => {
     it.each(Object.keys(screens) as ScreenSize[])(`works with %s`, brk => {
       expect(down(brk, 'border: 1px solid red;')).toMatchSnapshot()

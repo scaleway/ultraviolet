@@ -48,7 +48,7 @@ describe('double slider', () => {
     shouldMatchSnapshot(<Slider direction="row" double input label="Label" name="Name" value={[1, 14]} />)
   })
 
-  it('renders correctly double ', () => {
+  it('renders correctly double', () => {
     shouldMatchSnapshot(<Slider double label="Label" name="Name" value={[12, 14]} />)
   })
 
@@ -56,6 +56,7 @@ describe('double slider', () => {
     const { asFragment } = renderWithTheme(
       <Slider data-testid="slider" double label="Label" max={50} min={10} name="Name" value={[-140, 140]} />,
     )
+
     expect(asFragment()).toMatchSnapshot()
 
     const firstSlider = screen.getAllByRole('slider')[0]
@@ -79,11 +80,11 @@ describe('double slider', () => {
     shouldMatchSnapshot(<Slider double label="Label" name="Name" tooltip={['tooltip', 'tooltip2']} value={[12, 14]} />)
   })
 
-  it('renders correctly double default toolip ', () => {
+  it('renders correctly double default toolip', () => {
     shouldMatchSnapshot(<Slider double label="Label" name="Name" tooltip value={[12, 14]} />)
   })
 
-  it('renders correctly custom value ', () => {
+  it('renders correctly custom value', () => {
     shouldMatchSnapshot(
       <Slider customValueDisplay="customValue" double label="Label" name="Name" tooltip value={[12, 14]} />,
     )
@@ -103,7 +104,7 @@ describe('double slider', () => {
     )
   })
 
-  it('renders correctly custom value with input ', () => {
+  it('renders correctly custom value with input', () => {
     const { asFragment } = renderWithTheme(
       <Slider customValueDisplay="customValue" double input label="Label" name="Name" tooltip value={[12, 14]} />,
     )
@@ -119,14 +120,18 @@ describe('double slider', () => {
 
   it('shows single string tooltip when hovering anywhere on the slider', async () => {
     renderWithTheme(<Slider data-testid="slider" double label="Label" name="Name" tooltip="tooltip" value={[12, 14]} />)
+
     expect(screen.queryByRole('tooltip', { name: 'tooltip' })).not.toBeInTheDocument()
 
     const rightHandle = screen.getByTestId('slider-right')
     const slider = rightHandle.parentElement
+
     expect(slider).not.toBeNull()
+
     await userEvent.hover(slider!)
 
     const tooltip = await screen.findByRole('tooltip', { name: 'tooltip' })
+
     expect(tooltip).toBeVisible()
   })
 
@@ -166,9 +171,11 @@ describe('double slider', () => {
     const sliderLeft = screen.getByTestId<HTMLInputElement>('slider-left')
 
     fireEvent.change(sliderRight, { target: { value: '7' } })
+
     expect(sliderRight.value).toBe('7')
 
     fireEvent.change(sliderLeft, { target: { value: '3' } })
+
     expect(sliderLeft.value).toBe('3')
 
     const inputRight = screen.getByTestId('slider-input-right')
@@ -198,19 +205,23 @@ describe('double slider', () => {
     const inputRight = screen.getByTestId('slider-input-right')
     await userEvent.type(inputRight, '5')
     await userEvent.tab()
+
     expect(sliderRight.value).toBe('10')
 
     const inputLeft = screen.getByTestId('slider-input-left')
     await userEvent.type(inputLeft, '5')
     await userEvent.tab()
+
     expect(sliderLeft.value).toBe('10')
 
     await userEvent.clear(inputLeft)
     await userEvent.tab()
+
     expect(sliderLeft.value).toBe('2')
 
     await userEvent.clear(inputRight)
     await userEvent.tab()
+
     expect(sliderRight.value).toBe('10')
     expect(asFragment()).toMatchSnapshot()
   })
@@ -239,6 +250,7 @@ describe('double slider', () => {
     expect(valueRight).toHaveTextContent('200Mb')
 
     fireEvent.change(sliderRight, { target: { value: '2' } })
+
     expect(sliderRight.value).toBe('2')
     expect(valueRight).toHaveTextContent('100Mb')
 
@@ -246,6 +258,7 @@ describe('double slider', () => {
     expect(valueLeft).toHaveTextContent('10Mb')
 
     fireEvent.change(sliderLeft, { target: { value: '0' } })
+
     expect(sliderLeft.value).toBe('0')
     expect(valueLeft).toHaveTextContent('1Mb')
     expect(asFragment()).toMatchSnapshot()

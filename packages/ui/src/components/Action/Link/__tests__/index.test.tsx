@@ -149,6 +149,7 @@ describe('link', () => {
         )
 
         const link = screen.getByTestId('link')
+
         expect(link.className).toContain('custom-class')
       })
 
@@ -180,7 +181,8 @@ describe('link', () => {
         )
 
         await userEvent.click(screen.getByTestId('link'))
-        expect(onClick).toHaveBeenCalledOnce()
+
+        expect(onClick).toHaveBeenCalledTimes(1)
       })
     })
 
@@ -204,6 +206,7 @@ describe('link', () => {
         )
 
         const link = screen.getByTestId('link')
+
         expect(link.className).toContain('link-class')
       })
 

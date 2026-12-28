@@ -111,10 +111,11 @@ describe('single slider', () => {
     )
   })
 
-  it('renders correctly custom value with input ', () => {
+  it('renders correctly custom value with input', () => {
     const { asFragment } = renderWithTheme(
       <Slider customValueDisplay="customValue" direction="row" input label="Label" name="Name" tooltip value={1} />,
     )
+
     // The input overrides the custom input
     expect(screen.queryByText('customValue')).not.toBeInTheDocument()
 
@@ -149,21 +150,27 @@ describe('single slider', () => {
     )
     const slider = screen.getByRole<HTMLInputElement>('slider')
     const input = screen.getByTestId<HTMLInputElement>('slider-input')
+
     expect(slider.value).toBe('3')
+
     await userEvent.type(input, '5')
     await userEvent.click(slider)
+
     expect(slider.value).toBe('10')
 
     await userEvent.clear(input)
     await userEvent.click(slider)
+
     expect(slider.value).toBe('2')
 
     await userEvent.clear(input)
     await userEvent.type(input, '1')
     await userEvent.click(slider)
+
     expect(slider.value).toBe('2')
 
     fireEvent.change(slider, { target: { value: '3' } })
+
     expect(slider.value).toBe('3')
 
     expect(asFragment()).toMatchSnapshot()
@@ -189,10 +196,12 @@ describe('single slider', () => {
     )
     const slider = screen.getByRole<HTMLInputElement>('slider')
     const value = screen.getByTestId('slider-value')
+
     expect(slider.value).toBe('3')
     expect(value).toHaveTextContent('10')
 
     fireEvent.change(slider, { target: { value: '2' } })
+
     expect(slider.value).toBe('2')
     expect(value).toHaveTextContent('6')
 

@@ -15,11 +15,13 @@ const fakeData = [
 describe('barStack', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithTheme(<BarStack data={fakeData} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with total', () => {
     const { asFragment } = renderWithTheme(<BarStack data={fakeData} total={1000} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -33,16 +35,19 @@ describe('barStack', () => {
         total={1000}
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it.each(['xsmall', 'small', 'large', 'medium'] as const)(`renders correctly size %s`, size => {
     const { asFragment } = renderWithTheme(<BarStack data={fakeData} size={size} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly with legend outside', () => {
     const { asFragment } = renderWithTheme(<BarStack data={fakeData} legend="outside" total={1000} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -70,17 +75,22 @@ describe('barStack', () => {
     )
     const helloDiv = screen.getByText('Hello')
     await userEvent.click(helloDiv)
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(onMouseEnter).toHaveBeenCalledOnce()
-    expect(onMouseDown).toHaveBeenCalledOnce()
-    expect(onMouseUp).toHaveBeenCalledOnce()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onMouseEnter).toHaveBeenCalledTimes(1)
+    expect(onMouseDown).toHaveBeenCalledTimes(1)
+    expect(onMouseUp).toHaveBeenCalledTimes(1)
     expect(onDoubleClick).toHaveBeenCalledTimes(0)
     expect(onMouseLeave).toHaveBeenCalledTimes(0)
+
     await userEvent.dblClick(helloDiv)
-    expect(onDoubleClick).toHaveBeenCalledOnce()
+
+    expect(onDoubleClick).toHaveBeenCalledTimes(1)
     expect(onClick).toHaveBeenCalledTimes(3)
+
     await userEvent.unhover(helloDiv)
-    expect(onMouseLeave).toHaveBeenCalledOnce()
+
+    expect(onMouseLeave).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })

@@ -7,11 +7,13 @@ import { renderWithTheme } from '../../../../__tests__/helpers'
 describe('verificationCode', () => {
   it('renders correctly with default values', () => {
     const { asFragment } = renderWithTheme(<VerificationCode />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders correctly with initial value and placeholder and 6 fields', () => {
     const { asFragment } = renderWithTheme(<VerificationCode fields={6} initialValue="13" placeholder="000000" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -21,6 +23,7 @@ describe('verificationCode', () => {
 
     const input = screen.getByRole('textbox')
     await userEvent.type(input, '1')
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith('1')
     expect(screen.getByTestId('box-0')).toHaveTextContent('1')
 
@@ -34,6 +37,7 @@ describe('verificationCode', () => {
 
     const input = screen.getByRole<HTMLInputElement>('textbox')
     await userEvent.click(input)
+
     expect(input).toHaveFocus()
 
     await userEvent.type(input, '9', { skipClick: true })
@@ -49,6 +53,7 @@ describe('verificationCode', () => {
 
     const input = screen.getByRole<HTMLInputElement>('textbox')
     await userEvent.click(input)
+
     expect(input).toHaveFocus()
 
     await userEvent.keyboard('[arrowLeft]')
@@ -135,10 +140,10 @@ describe('verificationCode', () => {
     await userEvent.paste('1234')
 
     expect(onChange).toHaveBeenLastCalledWith('1234')
-    expect(onChange).toHaveBeenCalledOnce()
+    expect(onChange).toHaveBeenCalledTimes(1)
 
     expect(onComplete).toHaveBeenLastCalledWith('1234')
-    expect(onComplete).toHaveBeenCalledOnce()
+    expect(onComplete).toHaveBeenCalledTimes(1)
   })
 
   it('should cap the value to the number of fields', async () => {
@@ -200,11 +205,13 @@ describe('verificationCode', () => {
 
   it('should handle error', () => {
     const { asFragment } = renderWithTheme(<VerificationCode error fields={4} initialValue="1" type="number" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('render correctly with small size', () => {
     const { asFragment } = renderWithTheme(<VerificationCode size="small" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -212,6 +219,7 @@ describe('verificationCode', () => {
     const { asFragment } = renderWithTheme(<VerificationCode helper="test-helper" label="test" />)
 
     const code = screen.getByRole('textbox', { name: 'test' })
+
     expect(code).toHaveAccessibleDescription('test-helper')
     expect(asFragment()).toMatchSnapshot()
   })
@@ -220,6 +228,7 @@ describe('verificationCode', () => {
     const { asFragment } = renderWithTheme(<VerificationCode label="test" />)
 
     const code = screen.getByRole('textbox', { name: 'test' })
+
     expect(code).toBeInTheDocument()
     expect(asFragment()).toMatchSnapshot()
   })
@@ -228,13 +237,16 @@ describe('verificationCode', () => {
     const { asFragment } = renderWithTheme(<VerificationCode accessibleLabel="test" />)
 
     const code = screen.getByRole('textbox', { name: 'test' })
+
     expect(code).toBeInTheDocument()
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('render correctly with error as string', () => {
     const { asFragment } = renderWithTheme(<VerificationCode error="error-test" label="test" />)
+
     expect(asFragment()).toMatchSnapshot()
+
     const code = screen.getByRole('textbox', { name: 'test' })
 
     expect(code).toHaveAccessibleDescription('error-test')
@@ -242,16 +254,19 @@ describe('verificationCode', () => {
 
   it('render correctly with error as boolean', () => {
     const { asFragment } = renderWithTheme(<VerificationCode error />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('render correctly with success as boolean', () => {
     const { asFragment } = renderWithTheme(<VerificationCode success />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('render correctly with success as string', () => {
     const { asFragment } = renderWithTheme(<VerificationCode success="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -268,6 +283,7 @@ describe('verificationCode', () => {
     const { asFragment } = renderWithTheme(<VerificationCode disabled label="test" />)
 
     const code = screen.getByRole('textbox', { name: 'test' })
+
     expect(code).toBeDisabled()
     expect(asFragment()).toMatchSnapshot()
   })

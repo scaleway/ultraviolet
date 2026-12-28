@@ -12,11 +12,13 @@ describe('fileInputField', () => {
 
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<FileInputField label="Test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly disabled', () => {
     const { asFragment } = renderWithForm(<FileInputField disabled label="Test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -26,6 +28,7 @@ describe('fileInputField', () => {
         overlay
       </FileInputField>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -49,7 +52,7 @@ describe('fileInputField', () => {
     await user.upload(fileInput, file)
 
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
   })
 
@@ -59,6 +62,7 @@ describe('fileInputField', () => {
     const { asFragment } = renderWithForm(<FileInputField id={customId} label={label} name="test" />)
 
     const input = screen.getByLabelText(label)
+
     expect(input).toHaveAttribute('id', customId)
     expect(asFragment()).toMatchSnapshot()
   })
@@ -76,6 +80,7 @@ describe('fileInputField', () => {
     const input = screen.getByLabelText(label)
     input.focus()
     input.blur()
+
     expect(onBlur).toHaveBeenCalled()
   })
 })

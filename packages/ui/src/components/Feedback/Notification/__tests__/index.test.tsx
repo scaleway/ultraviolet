@@ -14,6 +14,7 @@ describe('toaster', () => {
 
   it('locks the default container DOM', () => {
     const { asFragment } = renderWithTheme(<NotificationContainer />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -24,6 +25,7 @@ describe('toaster', () => {
     })
 
     const heading = await screen.findByRole('heading', { name: 'Title' })
+
     expect(heading).toBeInTheDocument()
     expect(screen.getByText('Description')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /close/i })).toBeInTheDocument()
@@ -36,6 +38,7 @@ describe('toaster', () => {
     })
 
     const toastElement = await screen.findByRole('alert')
+
     expect(toastElement).toHaveAttribute('data-in', 'true')
 
     await userEvent.click(screen.getByRole('button', { name: /close/i }))
@@ -61,6 +64,7 @@ describe('toaster', () => {
 
     const toastElement = await screen.findByRole('alert')
     const heading = await screen.findByRole('heading', { name: 'Invitation' })
+
     expect(heading).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /decline/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /close/i })).not.toBeInTheDocument()

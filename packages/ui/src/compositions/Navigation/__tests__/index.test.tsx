@@ -109,6 +109,7 @@ const NavigationNested = ({ pinnedFeature = true }: BasicNavigationProps & { onS
 describe('navigation', () => {
   it('render with basic content', () => {
     const { asFragment } = renderWithTheme(<BasicNavigation />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -136,6 +137,7 @@ describe('navigation', () => {
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Expand sidebar' })).toBeVisible()
     })
+
     expect(asFragment()).toMatchSnapshot()
 
     const itemMenu = screen.getByRole('button', { name: 'Not servers' })
@@ -195,18 +197,21 @@ describe('navigation', () => {
     const pinButtons = screen.queryAllByRole('button', {
       name: 'pin',
     })
+
     expect(pinButtons.length).toBeGreaterThan(0)
 
     // The last button should be the one for "Servers" (since the first item has noPinButton)
     const pinButton = pinButtons.at(-1) as HTMLButtonElement
 
     await userEvent.click(pinButton)
+
     expect(asFragment()).toMatchSnapshot()
 
     const pinnedGroup = screen.getByTestId('pinned-group')
     await userEvent.click(pinnedGroup)
 
     expect(asFragment()).toMatchSnapshot()
+
     // close pinned group
     await userEvent.click(pinnedGroup)
 
@@ -217,6 +222,7 @@ describe('navigation', () => {
         const unpinButtons = screen.queryAllByRole('button', {
           name: 'unpin',
         }) satisfies HTMLButtonElement[]
+
         expect(unpinButtons.length).toBeGreaterThan(0)
 
         // The first button should be the one for "Servers"
@@ -253,7 +259,8 @@ describe('navigation', () => {
 
     const showButton = screen.getByTestId('show-hide')
     await userEvent.click(showButton)
-    expect(onShowHide).toHaveBeenCalledOnce()
+
+    expect(onShowHide).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -272,7 +279,8 @@ describe('navigation', () => {
 
     const showButton = screen.getByTestId('show-hide')
     await userEvent.click(showButton)
-    expect(onShowHide).toHaveBeenCalledOnce()
+
+    expect(onShowHide).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -281,6 +289,7 @@ describe('navigation', () => {
     const { asFragment } = renderWithTheme(<NavigationNested pinnedFeature />)
     const advancedItemMenu = screen.getByRole('button', { name: 'Compute' })
     await userEvent.hover(advancedItemMenu)
+
     expect(screen.getByTestId('advanced')).toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -298,7 +307,9 @@ describe('navigation', () => {
     const kubernetesItem = await screen.findByTestId('kubernetes')
     await waitFor(() => expect(kubernetesItem).toBeVisible())
     kubernetesItem.focus()
+
     expect(kubernetesItem).toHaveFocus()
+
     await userEvent.keyboard('[ArrowLeft]')
 
     await waitFor(() => {

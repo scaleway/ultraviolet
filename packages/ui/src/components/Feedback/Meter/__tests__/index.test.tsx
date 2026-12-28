@@ -12,7 +12,7 @@ describe('meter', () => {
     { color: colors.success.text, text: 'veryStrong' },
   ]
 
-  it('render with ', () => shouldMatchSnapshot(<Meter strength={strengthLevels} title="MyTitle" value={0} />))
+  it('render with', () => shouldMatchSnapshot(<Meter strength={strengthLevels} title="MyTitle" value={0} />))
 
   it('render with weak value', () => shouldMatchSnapshot(<Meter strength={strengthLevels} title="MyTitle" value={1} />))
 

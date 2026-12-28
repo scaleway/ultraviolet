@@ -142,9 +142,11 @@ describe('selectableCardOptionGroup', () => {
     )
 
     await userEvent.click(screen.getByLabelText('Debian'))
+
     expect(onChange).toHaveBeenCalledTimes(0)
 
     await userEvent.click(screen.getByLabelText('Debian option'))
+
     expect(onChangeOption).toHaveBeenCalledTimes(0)
 
     expect(asFragment()).toMatchSnapshot()
@@ -164,6 +166,7 @@ describe('selectableCardOptionGroup', () => {
         <SelectableCardOptionGroup.Option image={centos} label="CentOS" options={centosOptions} value="centos" />
       </SelectableCardOptionGroup>,
     )
+
     expect(screen.getByText('Error message')).toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -251,6 +254,7 @@ describe('selectableCardOptionGroup', () => {
         <SelectableCardOptionGroup.Option image={centos} label="CentOS" options={centosOptions} value="centos" />
       </SelectableCardOptionGroup>,
     )
+
     expect(screen.getByText('Helper message')).toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
@@ -275,7 +279,7 @@ describe('selectableCardOptionGroup', () => {
 
     await userEvent.click(screen.getByLabelText('Debian'))
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
 
     await userEvent.click(screen.getByLabelText('Debian option'))
@@ -296,9 +300,11 @@ describe('selectableCardOptionGroup', () => {
     )
 
     await userEvent.keyboard('{tab}')
+
     expect(screen.getByRole('button')).toHaveFocus() // This is the selectable card
 
     await userEvent.keyboard('{tab}')
+
     expect(screen.getByRole('combobox')).toHaveFocus() // This is the select input
   })
 })

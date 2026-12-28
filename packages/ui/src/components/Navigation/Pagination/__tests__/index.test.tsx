@@ -19,7 +19,8 @@ describe('pagination', () => {
     )
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -31,7 +32,8 @@ describe('pagination', () => {
     )
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -42,6 +44,7 @@ describe('pagination', () => {
     const { asFragment } = renderWithTheme(<Pagination onChange={mockOnClick} page={1} pageCount={1} />)
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
+
     expect(mockOnClick).not.toHaveBeenCalled()
 
     expect(asFragment()).toMatchSnapshot()
@@ -53,7 +56,8 @@ describe('pagination', () => {
     const { asFragment } = renderWithTheme(<Pagination onChange={mockOnClick} page={12} pageCount={16} />)
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -64,6 +68,7 @@ describe('pagination', () => {
     const { asFragment } = renderWithTheme(<Pagination disabled onChange={mockOnClick} page={5} pageCount={10} />)
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
+
     expect(mockOnClick).not.toHaveBeenCalled()
 
     expect(asFragment()).toMatchSnapshot()
@@ -73,7 +78,8 @@ describe('pagination', () => {
     const mockOnClick = vi.fn()
 
     const { asFragment } = renderWithTheme(<Pagination onChange={mockOnClick} page={0} pageCount={2} />)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -81,7 +87,8 @@ describe('pagination', () => {
     const mockOnClick = vi.fn()
 
     const { asFragment } = renderWithTheme(<Pagination onChange={mockOnClick} page={3} pageCount={2} />)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -93,6 +100,7 @@ describe('pagination', () => {
     const backButton = screen.getByRole('button', { name: 'Back' })
     await userEvent.click(nextButton)
     await userEvent.click(backButton)
+
     expect(mockOnClick).toHaveBeenCalledTimes(2)
 
     const page3Button = screen.getByRole('button', { name: '3' })
@@ -114,7 +122,8 @@ describe('pagination', () => {
     )
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -135,7 +144,8 @@ describe('pagination', () => {
     )
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
 
     expect(asFragment()).toMatchSnapshot()
   })
@@ -158,14 +168,16 @@ describe('pagination', () => {
     )
     const nextButton = screen.getByRole('button', { name: 'Next' })
     await userEvent.click(nextButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
 
     const selectInput = screen.getByTestId('select-input-select-items-per-page')
     await userEvent.click(selectInput)
 
     const elementsPerPage25 = screen.getByTestId('option-25')
     await userEvent.click(elementsPerPage25)
-    expect(mockOnClickPerPage).toHaveBeenCalledOnce()
+
+    expect(mockOnClickPerPage).toHaveBeenCalledTimes(1)
   })
 
   it('should render correctly with hideFirstPage', () => {
@@ -174,11 +186,13 @@ describe('pagination', () => {
     const { asFragment } = renderWithTheme(<Pagination onChange={mockOnClick} page={6} pageCount={10} hideFirstPage />)
 
     const page5Button = screen.getByRole('button', { name: '5' })
+
     expect(page5Button).toBeVisible()
 
     expect(screen.queryByRole('button', { name: '1' })).not.toBeInTheDocument()
 
     const page10Button = screen.getByRole('button', { name: '10' })
+
     expect(page10Button).toBeVisible()
 
     expect(asFragment()).toMatchSnapshot()
@@ -190,11 +204,13 @@ describe('pagination', () => {
     const { asFragment } = renderWithTheme(<Pagination onChange={mockOnClick} page={6} pageCount={10} hideLastPage />)
 
     const page5Button = screen.getByRole('button', { name: '5' })
+
     expect(page5Button).toBeVisible()
 
     expect(screen.queryByRole('button', { name: '10' })).not.toBeInTheDocument()
 
     const page1Button = screen.getByRole('button', { name: '1' })
+
     expect(page1Button).toBeVisible()
 
     expect(asFragment()).toMatchSnapshot()

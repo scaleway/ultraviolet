@@ -61,6 +61,7 @@ describe('infoTable', () => {
         </InfoTable.Row>
       </InfoTable>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -89,6 +90,7 @@ describe('infoTable', () => {
         </InfoTable.Row>
       </InfoTable>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -126,6 +128,7 @@ describe('infoTable', () => {
         </InfoTable.Row>
       </InfoTable>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 

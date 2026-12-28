@@ -7,6 +7,7 @@ import { renderWithTheme } from '../../../__tests__/helpers'
 describe('customerSatisfaction', () => {
   it('should work with parameters', () => {
     const { asFragment } = renderWithTheme(<CustomerSatisfaction onChange={vi.fn()} value={4} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -16,6 +17,7 @@ describe('customerSatisfaction', () => {
     )
     await userEvent.hover(screen.getByTestId('customer-satisfaction-1'))
     await userEvent.unhover(screen.getByTestId('customer-satisfaction-1'))
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

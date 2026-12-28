@@ -66,6 +66,7 @@ describe('table', () => {
       ),
     ).toThrow('Error')
     expect(consoleErrMock).toHaveBeenCalled()
+
     consoleErrMock.mockRestore()
   })
 
@@ -105,6 +106,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -132,8 +134,10 @@ describe('table', () => {
     const firstRowCheckbox = checkboxes.find(({ value }) => value === '1')
     const secondRowCheckbox = checkboxes.find(({ value }) => value === '2')
     const allCheckbox = checkboxes.find(({ value }) => value === 'all')
+
     expect(firstRowCheckbox).toBeInTheDocument()
     expect(allCheckbox).toBeInTheDocument()
+
     if (!firstRowCheckbox) {
       throw new Error('First checkbox is not defined')
     }
@@ -141,15 +145,22 @@ describe('table', () => {
       throw new Error('Select all checkbox is not defined')
     }
     await userEvent.click(firstRowCheckbox)
+
     expect(firstRowCheckbox).toBeChecked()
+
     await userEvent.click(firstRowCheckbox)
+
     expect(firstRowCheckbox).not.toBeChecked()
+
     await userEvent.click(firstRowCheckbox)
     //  mixed | indeterminated state
     await userEvent.click(allCheckbox)
+
     expect(firstRowCheckbox).not.toBeChecked()
     expect(allCheckbox).not.toBeChecked()
+
     await userEvent.click(allCheckbox)
+
     expect(firstRowCheckbox).toBeChecked()
     expect(secondRowCheckbox).toBeChecked()
     expect(allCheckbox).toBeChecked()
@@ -220,17 +231,24 @@ describe('table', () => {
     const tableHeaderCells = screen.queryAllByRole<HTMLTableCellElement>('button', {
       queryFallbacks: true,
     })
+
     expect(tableHeaderCells).toHaveLength(columns.length)
 
     expect(tableHeaderCells[0]?.getAttribute('aria-sort')).toBeNull()
+
     await userEvent.click(tableHeaderCells[0])
+
     expect(tableHeaderCells[0]?.getAttribute('aria-sort')).toBe('ascending')
+
     if (tableHeaderCells[0]) {
       fireEvent.keyDown(tableHeaderCells[0], { key: 'Enter' })
     }
+
     expect(tableHeaderCells[0]?.getAttribute('aria-sort')).toBe('descending')
+
     fireEvent.keyDown(tableHeaderCells[0], { key: 'Space' })
     await userEvent.click(tableHeaderCells[1])
+
     expect(tableHeaderCells[0]?.getAttribute('aria-sort')).toBeNull()
     expect(tableHeaderCells[1]?.getAttribute('aria-sort')).toBe('ascending')
     expect(asFragment()).toMatchSnapshot()
@@ -258,6 +276,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -314,6 +333,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -333,6 +353,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -352,6 +373,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -371,6 +393,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -390,6 +413,7 @@ describe('table', () => {
         </Table.Body>
       </Table>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -419,6 +443,7 @@ describe('table', () => {
     const thirdRowCheckbox = checkboxes.find(({ value }) => value === '3')
 
     expect(firstRowCheckbox).toBeInTheDocument()
+
     if (!firstRowCheckbox) {
       throw new Error('First checkbox is not defined')
     }
@@ -433,6 +458,7 @@ describe('table', () => {
     await userEvent.click(firstRowCheckbox)
 
     fireEvent.click(thirdRowCheckbox, { shiftKey: true })
+
     expect(thirdRowCheckbox).toBeChecked()
 
     expect(asFragment()).toMatchSnapshot()

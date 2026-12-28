@@ -81,6 +81,7 @@ describe('alert', () => {
     )
 
     const alert = screen.getByTestId('alert')
+
     expect(alert).toBeVisible()
 
     const closeButton = screen.getByRole('button')

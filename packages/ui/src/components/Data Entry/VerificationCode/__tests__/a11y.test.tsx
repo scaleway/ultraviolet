@@ -20,6 +20,7 @@ describe('verificationCode - A11y', { tags: ['a11y'] }, () => {
   describe('single field with simulated boxes', () => {
     it('renders one single field instead of one per box', () => {
       renderWithTheme(<VerificationCode fields={4} />)
+
       expect(screen.getAllByRole('textbox')).toHaveLength(1)
     })
 
@@ -34,11 +35,13 @@ describe('verificationCode - A11y', { tags: ['a11y'] }, () => {
   describe('labelling (WCAG 2.4.6 / 4.1.2)', () => {
     it('uses the visible label as the accessible name', () => {
       renderWithTheme(<VerificationCode label="Enter code" />)
+
       expect(screen.getByRole('textbox')).toHaveAccessibleName('Enter code')
     })
 
     it('uses accessibleLabel as the accessible name when no label is provided', () => {
       renderWithTheme(<VerificationCode accessibleLabel="Verification code" />)
+
       expect(screen.getByRole('textbox')).toHaveAccessibleName('Verification code')
     })
   })
@@ -46,6 +49,7 @@ describe('verificationCode - A11y', { tags: ['a11y'] }, () => {
   describe('input purpose (WCAG 1.3.5)', () => {
     it('enables one-time-code autofill', () => {
       renderWithTheme(<VerificationCode />)
+
       expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'one-time-code')
     })
   })
@@ -53,6 +57,7 @@ describe('verificationCode - A11y', { tags: ['a11y'] }, () => {
   describe('numeric input', () => {
     it('shows the numeric keypad via inputmode on a text input', () => {
       renderWithTheme(<VerificationCode />)
+
       expect(screen.getByRole('textbox')).toHaveAttribute('type', 'text')
       expect(screen.getByRole('textbox')).toHaveAttribute('inputmode', 'numeric')
     })

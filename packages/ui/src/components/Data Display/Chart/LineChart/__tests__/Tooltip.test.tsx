@@ -4,7 +4,7 @@ import { shouldMatchSnapshot } from '../../../../../__tests__/helpers'
 import { LineChartTooltip } from '../Tooltip'
 
 describe('lineChart Tooltip', () => {
-  it('renders correctly ', () =>
+  it('renders correctly', () =>
     shouldMatchSnapshot(
       <LineChartTooltip
         point={

@@ -134,6 +134,7 @@ describe('checkbox', () => {
       hidden: true,
     })
     await userEvent.click(input)
+
     expect(input.checked).toBe(true)
   })
 })

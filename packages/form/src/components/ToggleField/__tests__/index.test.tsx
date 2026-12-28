@@ -6,11 +6,13 @@ import { renderWithForm } from '../../../__tests__/helpers'
 describe('toggleField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<ToggleField name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly disabled', () => {
     const { asFragment } = renderWithForm(<ToggleField disabled name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -21,6 +23,7 @@ describe('toggleField', () => {
       },
     })
     const element = screen.getByRole<HTMLInputElement>('checkbox')
+
     expect(element.checked).toBe(true)
     expect(asFragment()).toMatchSnapshot()
   })
@@ -31,6 +34,7 @@ describe('toggleField', () => {
         test: true,
       },
     })
+
     expect(asFragment()).toMatchSnapshot()
   })
 })

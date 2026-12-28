@@ -26,6 +26,7 @@ describe('contentCard - A11y', { tags: ['a11y'] }, () => {
 
   it('hides the decorative image from assistive technology', () => {
     const { container } = renderWithTheme(<ContentCard image={illustration} title="test" />)
+
     expect(container.querySelector('img')).toHaveAttribute('alt', '')
   })
 })

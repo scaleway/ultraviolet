@@ -131,6 +131,7 @@ describe('selectableCard', () => {
       )
 
       const description = screen.getByText('description 2')
+
       expect(description.tagName).toBe('P')
       expect(description.classList.toString()).toMatch('bodySmall')
       expect(description.classList.toString()).toMatch('neutral')
@@ -154,6 +155,7 @@ describe('selectableCard', () => {
       )
 
       const radio = screen.getByRole(type === 'toggle' ? 'checkbox' : type)
+
       expect(radio).toHaveAccessibleName('test')
       expect(screen.getByText('description')).toBeInTheDocument()
       expect(screen.getByText('child')).toBeInTheDocument()

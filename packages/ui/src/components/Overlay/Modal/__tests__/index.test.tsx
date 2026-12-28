@@ -28,6 +28,7 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -37,16 +38,19 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders with default Props and function children', () => {
     const { asFragment } = renderWithTheme(<Modal>{() => <div>test</div>}</Modal>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders with default Props and function children open', () => {
     const { asFragment } = renderWithTheme(<Modal open>{() => <div>test</div>}</Modal>)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -56,6 +60,7 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -65,6 +70,7 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -74,6 +80,7 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -83,6 +90,7 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -92,6 +100,7 @@ describe('modal', () => {
         <div>test</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -101,6 +110,7 @@ describe('modal', () => {
         <div>modal</div>
       </Modal>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -156,6 +166,7 @@ describe('modal', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open modal' }))
     const closeButton = screen.getByRole('button', { name: 'close' })
     await userEvent.click(closeButton)
+
     expect(count).toBe(1)
     expect(asFragment()).toMatchSnapshot()
   })
@@ -176,6 +187,7 @@ describe('modal', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open modal' }))
 
     const closeButton = screen.getByRole('button', { name: 'close' })
+
     expect(closeButton.className).toContain('sentiment_white')
   })
 
@@ -195,7 +207,8 @@ describe('modal', () => {
     )
     const modalButton = screen.getByRole('button')
     await userEvent.click(modalButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it('disclosure function render onClick props is call with toggle', async () => {
@@ -220,7 +233,8 @@ describe('modal', () => {
     )
     const modalButton = screen.getByRole('button')
     await userEvent.click(modalButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it(`should call 'close' prop from render props`, async () => {
@@ -241,7 +255,8 @@ describe('modal', () => {
     )
     const modalButton = screen.getByRole('button', { name: 'Close' })
     await userEvent.click(modalButton)
-    expect(mockOnClick).toHaveBeenCalledOnce()
+
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it('disclosure Component render onClick props is call', async () => {
@@ -261,7 +276,7 @@ describe('modal', () => {
     const modalButton = screen.getByRole('button')
     await userEvent.click(modalButton)
 
-    expect(mockOnClick).toHaveBeenCalledOnce()
+    expect(mockOnClick).toHaveBeenCalledTimes(1)
   })
 
   it('test hideOnEsc is true', async () => {
@@ -274,7 +289,7 @@ describe('modal', () => {
     await userEvent.click(screen.getByRole('dialog'))
     await userEvent.keyboard('{Escape}')
 
-    expect(mockOnClose).toHaveBeenCalledOnce()
+    expect(mockOnClose).toHaveBeenCalledTimes(1)
   })
 
   it('test hideOnEsc is false', async () => {
@@ -306,12 +321,14 @@ describe('modal', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open' }))
 
     const dialog = screen.queryByRole('dialog')
+
     expect(dialog).toBeVisible()
 
     await userEvent.click(screen.getByTestId('test-backdrop'))
 
     await waitFor(() => expect(dialog).not.toBeInTheDocument())
-    expect(mockOnBeforeClose).toHaveBeenCalledOnce()
+
+    expect(mockOnBeforeClose).toHaveBeenCalledTimes(1)
   })
 
   it('should not close when clicking on the backdrop with hideOnClickOutside=false', async () => {
@@ -331,6 +348,7 @@ describe('modal', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open' }))
 
     const dialog = screen.queryByRole('dialog')
+
     expect(dialog).toBeVisible()
 
     await userEvent.click(screen.getByTestId('test-backdrop'))
@@ -359,6 +377,7 @@ describe('modal', () => {
 
     const backdrop = screen.getByTestId('test-backdrop')
     const dialog = screen.getByRole('dialog')
+
     expect(dialog).toBeVisible()
 
     await userEvent.pointer([
@@ -391,6 +410,7 @@ describe('modal', () => {
 
     const backdrop = screen.getByTestId('test-backdrop')
     const dialog = screen.getByRole('dialog')
+
     expect(dialog).toBeVisible()
 
     await userEvent.pointer([

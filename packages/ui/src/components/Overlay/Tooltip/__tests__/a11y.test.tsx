@@ -48,6 +48,7 @@ describe('tooltip - A11y', { tags: ['a11y'] }, () => {
 
       const textTrigger = screen.getByText('Hover me')
       const trigger = textTrigger.parentElement
+
       expect(trigger).toHaveAttribute('tabindex', '0')
       expect(trigger).not.toHaveAccessibleDescription()
 
@@ -80,10 +81,12 @@ describe('tooltip - A11y', { tags: ['a11y'] }, () => {
       )
 
       const trigger = screen.getByRole('button', { name: 'Hover me' })
+
       // don't render the tooltip at page load to avoid flooding the DOM
       expect(trigger).not.toHaveAccessibleDescription()
 
       await userEvent.hover(trigger)
+
       expect(trigger).toHaveAccessibleDescription('description')
       expect(trigger).toHaveAccessibleName('Hover me')
     })
@@ -98,10 +101,12 @@ describe('tooltip - A11y', { tags: ['a11y'] }, () => {
       )
 
       const trigger = screen.getByRole('button')
+
       expect(trigger).toHaveAccessibleName('the label')
       expect(trigger).not.toHaveAccessibleDescription()
 
       await userEvent.hover(trigger)
+
       expect(trigger).toHaveAccessibleName('the label')
       expect(trigger).not.toHaveAccessibleDescription()
     })
@@ -114,9 +119,11 @@ describe('tooltip - A11y', { tags: ['a11y'] }, () => {
       )
 
       const trigger = screen.getByRole('textbox', { name: 'Label' })
+
       expect(trigger).toHaveAccessibleDescription('existing description')
 
       await userEvent.hover(trigger)
+
       expect(trigger).toHaveAccessibleDescription('existing description tooltip')
     })
 

@@ -16,10 +16,10 @@ $ pnpm add @ultraviolet/form @ultraviolet/themes
 To use the library you need to put a `ThemeProvider` from `@ultraviolet/themes` with the theme that comes from the same package or from `@ultraviolet/ui` then wrap all your fields inside a `Form`:
 
 ```tsx
-import { ThemeProvider } from '@ultraviolet/themes'
 import { Form, TextInputField } from '@ultraviolet/form'
-import { theme } from '@ultraviolet/ui' // or import { theme } from "@ultraviolet/themes
 import { useForm } from '@ultraviolet/form'
+import { ThemeProvider } from '@ultraviolet/themes'
+import { theme } from '@ultraviolet/ui' // or import { theme } from "@ultraviolet/themes
 import '@ultraviolet/ui/styles'
 
 // Here are the input types of your form
@@ -151,10 +151,10 @@ pnpm add zod @hookform/resolvers
 Here's how you can do it:
 
 ```tsx
-import { ThemeProvider, theme } from '@ultraviolet/themes'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Form, TextInputField } from '@ultraviolet/form'
 import { useForm } from '@ultraviolet/form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { ThemeProvider, theme } from '@ultraviolet/themes'
 import * as z from 'zod'
 
 // Define your Zod schema for validation

@@ -48,10 +48,12 @@ describe('avatar', () => {
           const avatar = screen.getByTestId('avatar')
 
           await userEvent.hover(avatar)
+
           expect(asFragment()).toMatchSnapshot()
 
           await userEvent.click(avatar)
-          expect(onClick).toHaveBeenCalledOnce()
+
+          expect(onClick).toHaveBeenCalledTimes(1)
         })
       },
     )

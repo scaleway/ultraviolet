@@ -74,6 +74,7 @@ describe('switchButton', () => {
     resizeCallback([{ target: buttonLeft } as unknown as ResizeObserverEntry], {} as ResizeObserver)
 
     expect(asFragment()).toMatchSnapshot()
+
     window.ResizeObserver = tempResizeObserver
   })
 

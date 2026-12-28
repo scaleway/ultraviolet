@@ -42,6 +42,7 @@ describe('orderSummary', () => {
 
   it('should work with an empty list of item', () => {
     const { asFragment } = renderWithTheme(<OrderSummary items={[]} />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -49,6 +50,7 @@ describe('orderSummary', () => {
     const { asFragment } = renderWithTheme(
       <OrderSummary currency="EUR" header="summary" hideTimeUnit items={mockItems} localeFormat="en-EN" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -65,9 +67,11 @@ describe('orderSummary', () => {
       />,
     )
     const unitInput = screen.getByTestId('unit-input')
+
     expect(screen.getByTestId('total-price').textContent).toBe('€120.00')
 
     await userEvent.type(unitInput, '[Backspace]1')
+
     expect(screen.getByTestId('total-price').textContent).toBe('€60.00')
 
     const unitInputUnit = screen.getByTestId('select-input--unit')
@@ -75,6 +79,7 @@ describe('orderSummary', () => {
 
     const hours = screen.getByTestId('option-hours')
     await userEvent.click(hours)
+
     expect(screen.getByTestId('total-price').textContent).toBe('€2.50')
   })
 
@@ -84,6 +89,7 @@ describe('orderSummary', () => {
         children
       </OrderSummary>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -91,6 +97,7 @@ describe('orderSummary', () => {
     const { asFragment } = renderWithTheme(
       <OrderSummary currency="EUR" footer="footer" header="summary" items={mockItems} localeFormat="en-EN" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -105,6 +112,7 @@ describe('orderSummary', () => {
         priceInformation="Information"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -119,6 +127,7 @@ describe('orderSummary', () => {
         priceInformation
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -126,6 +135,7 @@ describe('orderSummary', () => {
     const { asFragment } = renderWithTheme(
       <OrderSummary currency="EUR" footer="footer" header="summary" items={[rangePriceContent]} localeFormat="en-EN" />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -139,6 +149,7 @@ describe('orderSummary', () => {
         totalPriceInfo="total price info"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -153,6 +164,7 @@ describe('orderSummary', () => {
         totalPriceInfoPlacement="right"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -168,6 +180,7 @@ describe('orderSummary', () => {
         children
       </OrderSummary>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -181,6 +194,7 @@ describe('orderSummary', () => {
         totalPriceInfo="total price info"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -190,6 +204,7 @@ describe('orderSummary', () => {
     )
 
     const price = screen.getByTestId('total-price').textContent
+
     expect(price).toBe('€2.50')
 
     expect(asFragment()).toMatchSnapshot()
@@ -201,6 +216,7 @@ describe('orderSummary', () => {
     )
 
     const price = screen.getByTestId('total-price').textContent
+
     expect(price).toBe('€0.00')
 
     expect(asFragment()).toMatchSnapshot()
@@ -220,6 +236,7 @@ describe('orderSummary', () => {
     )
 
     const price = screen.getByTestId('total-price').textContent
+
     expect(price).toBe('€2.50')
 
     expect(asFragment()).toMatchSnapshot()
@@ -231,6 +248,7 @@ describe('orderSummary', () => {
     )
 
     const price = screen.getByTestId('total-price').textContent
+
     expect(price).toBe('€0.00')
 
     expect(asFragment()).toMatchSnapshot()
@@ -249,6 +267,7 @@ describe('orderSummary', () => {
     )
 
     const price = screen.getByTestId('total-price').textContent
+
     expect(price).toBe('€3')
 
     expect(asFragment()).toMatchSnapshot()
@@ -261,6 +280,7 @@ describe('orderSummary', () => {
         <OrderSummary discount={0.5} header="summary" hideDetails items={[categoryAZ]} />
       </>,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -268,6 +288,7 @@ describe('orderSummary', () => {
     const { asFragment } = renderWithTheme(
       <OrderSummary header="summary" items={[categoryAZ]} compact backgroundProminence="strong" calculatorIcon />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -275,6 +296,7 @@ describe('orderSummary', () => {
     const { asFragment } = renderWithTheme(
       <OrderSummary header="summary" items={[categoryAZ]} compact backgroundProminence="default" calculatorIcon />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -290,12 +312,14 @@ describe('orderSummary', () => {
         totalPriceInfoPlacement="left"
       />,
     )
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('works with negative category price', () => {
     const { asFragment } = renderWithTheme(<OrderSummary header="summary" items={[categoryAZ, negativeItem]} />)
     const price = screen.getByTestId('total-price').textContent
+
     expect(price).toBe('€0.00')
 
     expect(asFragment()).toMatchSnapshot()

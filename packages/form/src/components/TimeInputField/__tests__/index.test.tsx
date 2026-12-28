@@ -7,11 +7,13 @@ import { renderWithForm } from '../../../__tests__/helpers'
 describe('textInputField', () => {
   it('should render correctly', () => {
     const { asFragment } = renderWithForm(<TimeInputField label="Test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
   it('should render correctly disabled', () => {
     const { asFragment } = renderWithForm(<TimeInputField label="Test" name="test" />)
+
     expect(asFragment()).toMatchSnapshot()
   })
 
@@ -30,14 +32,15 @@ describe('textInputField', () => {
     await userEvent.click(hours)
     await userEvent.keyboard('[ArrowUp]')
     await waitFor(() => {
-      expect(onChange).toHaveBeenCalledOnce()
+      expect(onChange).toHaveBeenCalledTimes(1)
     })
 
     await waitFor(() => {
-      expect(onFocus).toHaveBeenCalledOnce()
+      expect(onFocus).toHaveBeenCalledTimes(1)
     })
 
     await userEvent.click(screen.getByText('blur'))
-    expect(onBlur).toHaveBeenCalledOnce()
+
+    expect(onBlur).toHaveBeenCalledTimes(1)
   })
 })

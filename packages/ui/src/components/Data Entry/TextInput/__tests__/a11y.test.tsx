@@ -42,6 +42,7 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
       renderWithTheme(<TextInput label="Password" type="password" />)
 
       const toggle = screen.getByRole('button', { name: 'Show Password' })
+
       expect(toggle).toHaveAttribute('aria-pressed', 'false')
 
       await user.click(toggle)
@@ -51,6 +52,7 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
 
     it('has descriptive labels that reflect the action', () => {
       renderWithTheme(<TextInput label="Password" type="password" />)
+
       expect(screen.getByRole('button', { name: 'Show Password' })).toBeVisible()
     })
   })
@@ -58,6 +60,7 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
   describe('clear button (WCAG 4.1.2)', () => {
     it('has a descriptive accessible name', () => {
       renderWithTheme(<TextInput clearable defaultValue="value" label="Search" />)
+
       expect(screen.getByRole('button', { name: 'Clear Search' })).toBeVisible()
     })
   })
@@ -65,11 +68,13 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
   describe('labelling (WCAG 2.4.6 / 4.1.2 / RFC 6585)', () => {
     it('uses accessibleLabel as the accessible name when no label is provided', () => {
       renderWithTheme(<TextInput accessibleLabel="Search" />)
+
       expect(screen.getByRole('textbox')).toHaveAccessibleName('Search')
     })
 
     it('falls back the deprecated aria-label to accessibleLabel', () => {
       renderWithTheme(<TextInput aria-label="Search" />)
+
       expect(screen.getByRole('textbox')).toHaveAccessibleName('Search')
     })
   })
@@ -88,6 +93,7 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
       )
 
       const input = screen.getByRole('searchbox')
+
       expect(input).toHaveAttribute('aria-controls', 'results')
       expect(input).toHaveAttribute('aria-live', 'polite')
       expect(input).toHaveAttribute('aria-atomic', 'true')
@@ -97,6 +103,7 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
     it('does not set aria-live, aria-atomic or role when not provided', () => {
       renderWithTheme(<TextInput label="Search" />)
       const input = screen.getByRole('textbox')
+
       expect(input).not.toHaveAttribute('aria-live')
       expect(input).not.toHaveAttribute('aria-atomic')
       expect(input).not.toHaveAttribute('role')
@@ -106,11 +113,13 @@ describe('textInput - A11y', { tags: ['a11y'] }, () => {
   describe('loading state (WCAG 4.1.3)', () => {
     it('marks the input as busy while loading', () => {
       renderWithTheme(<TextInput label="Search" loading />)
+
       expect(screen.getByRole('textbox')).toHaveAttribute('aria-busy', 'true')
     })
 
     it('does not mark the input as busy when not loading', () => {
       renderWithTheme(<TextInput label="Search" />)
+
       expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-busy')
     })
   })
