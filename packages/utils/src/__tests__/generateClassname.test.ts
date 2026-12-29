@@ -18,12 +18,12 @@ describe('generateClassname', () => {
     expect(cn('foo', undefined, '', 'bar')).toBe('foo bar')
   })
 
-  it('should return empty string for no arguments', () => {
-    expect(cn()).toBe('')
+  it('should return undefined for no arguments', () => {
+    expect(cn()).toBeUndefined()
   })
 
-  it('should return empty string for undefined, null, empty string', () => {
-    expect(cn('', null, undefined)).toBe('')
+  it('should return undefined for undefined, null, empty string', () => {
+    expect(cn('', null, undefined)).toBeUndefined()
   })
 
   it('should handle mixed truthy and falsy values', () => {
