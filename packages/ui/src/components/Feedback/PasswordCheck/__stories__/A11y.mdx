@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Feedback/PasswordCheck/A11y" />
+
+# PasswordCheck - Accessibility
+
+## Description
+
+A feedback component that displays a list of password rules, each prefixed by a check icon (rule valid) or a cross icon (rule invalid). It is rendered alongside a password field and is typically updated dynamically while the user types.
+
+## Summary
+
+1. ❌ **Perceivable**: the validity of each rule is conveyed only by the icon (shape + color); the icons are `aria-hidden` and no text alternative or programmatic state conveys validity, so screen reader users cannot know whether a rule is satisfied. Color and text contrast themselves are correct.
+2. ✅ **Operable**: the component is not interactive, no keyboard interaction or focus management required.
+3. ✅ **Understandable**: rule text is readable and content is static; no language or consistency concerns.
+4. ❌ **Robust**: the list is not exposed with list semantics and the validity state is not programmatically determinable; when the rules update over time no live region announces the change.
+
+## ARIA Pattern
+
+There is no dedicated WAI-ARIA Authoring Practices pattern for a "password rules checklist". The component is fundamentally a list and should use native HTML list semantics. The dynamic "valid/invalid" feedback on each rule is a status message and should follow the guidance of [WCAG 4.1.3 - Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) when rules change while the user types.
+
+## Rules
+
+Enforced by the component:
+
+- ❌ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - the check/cross icons are `aria-hidden` by default and the valid/invalid information they convey is not reproduced as text, so the rule validity is not available to assistive technology.
+- ❌ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - the rules are rendered as a `<div>` grid of `<p>` elements, not a semantic `<ul>`/`<li>` list, so the list relationship is not programmatically determinable.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - each rule is exposed only as a paragraph with no programmatic indication of whether the rule is satisfied or not.
+- ⚠️ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - when the `rules` are updated (e.g. as the user types a password), the validity changes are not announced because there is no live region.
+- ✅ [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - validity is conveyed by the icon shape (check vs cross) in addition to color, so sighted users who cannot distinguish the colors can still perceive the state.
+- ✅ [WCAG 1.4.3 - Contrast (Minimum) (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) - the rule text inherits the default body text color, which exceeds 4.5:1 against the background.
+- ✅ [WCAG 1.4.11 - Non-text Contrast (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) - the success check icon and the neutral cross icon both maintain a contrast ratio above 3:1.
+
+To apply when using the component:
+
+- [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) / [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - until the component exposes validity programmatically, consumers should provide the validity in accessible text (e.g. an `aria-live` region or `VisuallyHidden` "valid"/"invalid" label) so the rule state is available to assistive technology.
+
+## Accessibility issues
+
+**Critical:**
+
+- **Rule validity is never conveyed to assistive technology.** The check/cross icons are `aria-hidden` and the valid/invalid state exists only visually. A screen reader user hears the rule text but never whether the rule is satisfied. Fix: expose the validity as text on each rule, and/or give the informative icons an `accessibleLabel` instead of leaving them decorative.
+
+**High:**
+
+- **Rules are not rendered as a semantic list.** Each rule is a `<div>` containing a `<p>`, so assistive technology cannot determine that the items form a list. Fix: render a `<ul>`/`<li>` structure.
+
+**Medium:**
+
+- **No live region for dynamic updates.** When the `rules` prop changes (a password strength check that updates as the user types), there is no `aria-live` region so screen reader users are not notified of the changes. Consider wrapping the list in an `aria-live="polite"` region (or letting consumers opt in).
+- **No accessible name for the component itself.** There is no prop to describe the purpose of the block. If the component is referenced from the password field, an `id` prop would be needed.
+
+**Low:**
+
+- **No `role="list"`/`listitem` fallback.** If switching to `<ul>`/`<li>` is not desired, the equivalent roles could be applied explicitly, though native elements are preferred.
+
+## Dependencies
+
+- `Icon` - icons are `aria-hidden` by default and only expose a label when `accessibleLabel` is provided; informative icons need an `accessibleLabel` or a text alternative on the parent.
