@@ -2,12 +2,13 @@
 
 import { cn } from '@ultraviolet/utils'
 import { forwardRef } from 'react'
-import type { CSSProperties, ReactNode, Ref } from 'react'
+import type { ReactNode, Ref } from 'react'
+import type { CommonProps } from '../../../types'
 import { Text } from '../../Typography/Text'
 import { Stack } from '../Stack'
 import { cardStyle } from './styles.css'
 
-type CardProps = {
+type CardProps = CommonProps & {
   children: ReactNode
   /**
    * Header can be a string but also a component if you need more complex header.
@@ -19,9 +20,6 @@ type CardProps = {
    */
   active?: boolean
   disabled?: boolean
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**
@@ -36,6 +34,7 @@ export const Card = forwardRef(
       active = false,
       children,
       className,
+      id,
       'data-testid': dataTestId,
       style,
     }: CardProps,
@@ -47,6 +46,7 @@ export const Card = forwardRef(
         data-disabled={disabled}
         data-testid={dataTestId}
         gap={1}
+        id={id}
         ref={ref}
         style={style}
       >
@@ -80,6 +80,7 @@ export const Card = forwardRef(
         data-disabled={disabled}
         data-is-active={active}
         data-testid={dataTestId}
+        id={id}
         ref={ref}
         style={style}
       >

@@ -32,6 +32,7 @@ export const ContentCard = forwardRef<HTMLAnchorElement & HTMLButtonElement & HT
       disabled,
       loading,
       className,
+      id,
       style,
     },
     ref,
@@ -62,6 +63,7 @@ export const ContentCard = forwardRef<HTMLAnchorElement & HTMLButtonElement & HT
       <Container
         className={cn(className, contentCardStyle.card({ active: !!(onClick || href) }))}
         disabled={disabled}
+        id={id}
         href={disabled ? undefined : href}
         onClick={disabled ? undefined : onClick}
         ref={ref}

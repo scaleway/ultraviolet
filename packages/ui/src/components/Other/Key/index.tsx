@@ -2,21 +2,17 @@
 
 import { cn } from '@ultraviolet/utils'
 import { useMemo } from 'react'
-import type { CSSProperties } from 'react'
+import type { CommonProps } from '../../../types'
 import { Text } from '../../Typography/Text'
 import { KEYS_MATCH } from './constants'
 import { keyStyle } from './styles.css'
 
-type KeyProps = {
+type KeyProps = CommonProps & {
   children: string
   prominence?: 'strong' | 'default'
   disabled?: boolean
   size?: 'small' | 'medium'
   sentiment?: 'neutral' | 'primary'
-  id?: string
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**

@@ -1,5 +1,6 @@
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import type { UnitInput } from '../../components/Data Entry/UnitInput'
+import type { CommonProps } from '../../types'
 import type orderSummaryLocales from './locales/en'
 
 export type TimeUnit = 'seconds' | 'minutes' | 'hours' | 'days' | 'months'
@@ -114,7 +115,7 @@ export type CurrencyType = 'EUR'
 
 export type LocalesFormatType = Intl.LocalesArgument
 
-export type OrderSummaryProps = {
+export type OrderSummaryProps = CommonProps & {
   items: ItemsType[]
   header?: string
   locales?: Record<keyof typeof orderSummaryLocales, string>
@@ -153,8 +154,5 @@ export type OrderSummaryProps = {
   ) => void
   hideDetails?: boolean
   calculatorIcon?: boolean
-  className?: string
-  ['data-testid']?: string
-  style?: CSSProperties
 } & PeriodProps &
   CompactProps

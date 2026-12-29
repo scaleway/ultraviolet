@@ -7,17 +7,16 @@ import { cn } from '@ultraviolet/utils'
 import { useCallback, useMemo } from 'react'
 import type { ComponentProps } from 'react'
 import { getDataColors } from '../../../../helpers/treeMap'
+import type { CommonProps } from '../../../../types'
 import { Tooltip } from './Tooltip'
 import type { DataType } from './types'
 import { treeMapChartStyle } from './styles.css'
 
-type TreeMapChartProps = {
+type TreeMapChartProps = CommonProps & {
   height?: string | number
   data: DataType
-  className?: string
   tooltipFunction?: (props: TooltipProps<DataType>['node']['data']) => ComponentProps<typeof Tooltip>
   chartProps?: Partial<TreeMapSvgProps<DataType>>
-  'data-testid'?: string
 }
 
 /**
@@ -30,6 +29,8 @@ export const TreeMapChart = ({
   tooltipFunction,
   chartProps,
   className,
+  id,
+  style,
   'data-testid': dataTestId,
 }: TreeMapChartProps) => {
   // Generate colors to be used by the TreeMap
@@ -58,7 +59,12 @@ export const TreeMapChart = ({
   )
 
   return (
-    <div className={cn(className, treeMapChartStyle.container)} data-testid={dataTestId} style={{ height }}>
+    <div
+      className={cn(className, treeMapChartStyle.container)}
+      data-testid={dataTestId}
+      id={id}
+      style={{ height, ...style }}
+    >
       <ResponsiveTreeMapHtml
         animate={false}
         borderColor={theme.colors.neutral.background}

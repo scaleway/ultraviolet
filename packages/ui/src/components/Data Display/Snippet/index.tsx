@@ -3,9 +3,10 @@
 import { ArrowDownIcon } from '@ultraviolet/icons/ArrowDownIcon'
 import { theme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { useId, useReducer } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { CopyButton } from '../../Action/CopyButton'
 import { Expandable } from '../../Action/Expandable'
 import { Stack } from '../../Layout/Stack'
@@ -19,8 +20,7 @@ import { snippetStyle } from './styles.css'
 
 const LINES_BREAK_REGEX = /\r\n|\r|\n/v
 
-type SnippetProps = {
-  className?: string
+type SnippetProps = CommonProps & {
   children: string
   /**
    * prefix display an element at the beginning of the snippet that is not copiable or selectable.
@@ -30,12 +30,10 @@ type SnippetProps = {
   prefix?: Prefixes
   showText?: string
   hideText?: string
-  'data-testid'?: string
   initiallyExpanded?: boolean
   rows?: number
   noExpandable?: boolean
   onCopy?: () => void
-  style?: CSSProperties
   helper?: ReactNode
   label?: string
   labelDescription?: ReactNode
@@ -59,6 +57,7 @@ export const Snippet = ({
   hideText = 'Hide',
   prefix,
   className,
+  id,
   'data-testid': dataTestId,
   initiallyExpanded,
   rows = 4,
@@ -101,6 +100,7 @@ export const Snippet = ({
       <div
         className={cn(className, snippetStyle.container[multiline ? 'multiline' : 'oneLine'])}
         data-testid={dataTestId}
+        id={id}
         style={style}
       >
         <Stack

@@ -5,7 +5,8 @@ import { ArrowUpIcon } from '@ultraviolet/icons/ArrowUpIcon'
 import { theme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { Children, useCallback, useEffect, useRef } from 'react'
-import type { CSSProperties, HTMLAttributes, ReactNode, RefObject } from 'react'
+import type { HTMLAttributes, ReactNode, RefObject } from 'react'
+import type { CommonProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { Checkbox } from '../../Data Entry/Checkbox'
 import { Tooltip } from '../../Overlay/Tooltip'
@@ -15,12 +16,10 @@ import { useTableContext } from './TableContext'
 import { listStyle } from '../List/styles.css'
 import { tableStyle } from './styles.css'
 
-type RowProps = {
+type RowProps = CommonProps & {
   children: ReactNode
   expandable?: ReactNode
-  className?: string
   id: string
-  'data-testid'?: string
   /**
    * Row cannot be selected if this prop is provided. boolean true disabled selection, a string disable selection and a tooltip will be displayed on checkbox hover.
    */
@@ -31,7 +30,6 @@ type RowProps = {
    * Highlight the row for a stronger visual emphasis
    */
   highlighted?: boolean
-  style?: CSSProperties
 } & Pick<HTMLAttributes<HTMLTableRowElement>, 'aria-current'>
 
 export const Row = ({

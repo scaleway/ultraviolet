@@ -15,6 +15,7 @@ export const Expandable = ({
   opened,
   minHeight,
   className,
+  id,
   'data-testid': dataTestId,
   animationDuration = ANIMATION_DURATION,
   style,
@@ -25,6 +26,7 @@ export const Expandable = ({
         animationDuration={animationDuration}
         className={className}
         data-testid={dataTestId}
+        id={id}
         minHeight={minHeight}
         opened={opened}
         style={style}
@@ -38,6 +40,7 @@ export const Expandable = ({
     <NoAnimationExpandable
       className={className}
       data-testid={dataTestId}
+      id={id}
       minHeight={minHeight}
       opened={opened}
       style={style}

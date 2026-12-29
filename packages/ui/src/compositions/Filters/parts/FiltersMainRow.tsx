@@ -5,13 +5,14 @@ import type { ComponentProps, ComponentType } from 'react'
 import { Button } from '../../../components/Action/Button'
 import { Row } from '../../../components/Layout/Row'
 import { Stack } from '../../../components/Layout/Stack'
+import type { CommonProps } from '../../../types'
 import type { AnyObject, FilterComponentProps, FilterConfig } from '../types'
 import { AbstractFilter } from './AbstractFilter'
 import { useFiltersContext } from './FiltersProvider'
 import { getValueWithDefaultIfEmptyString, isFilterConfigGroup } from './helpers'
 import { filterStyles } from './styles.css'
 
-export type MainRowProps<V extends AnyObject = AnyObject> = {
+export type MainRowProps<V extends AnyObject = AnyObject> = CommonProps & {
   config: FilterConfig<V>[]
   components?: Record<string, ComponentType<FilterComponentProps>>
   labels: {
@@ -24,7 +25,6 @@ export type MainRowProps<V extends AnyObject = AnyObject> = {
     templateColumns?: ComponentProps<typeof Row>['templateColumns']
     hideClearAll?: boolean
   }
-  className?: string
 }
 
 export const FiltersMainRow = <V extends AnyObject>({
@@ -33,6 +33,7 @@ export const FiltersMainRow = <V extends AnyObject>({
   labels,
   layout,
   className,
+  id,
 }: MainRowProps<V>) => {
   const { filters, openDrawer } = useFiltersContext()
 
@@ -66,6 +67,7 @@ export const FiltersMainRow = <V extends AnyObject>({
       className={cn(filterStyles.mainRow, className)}
       alignItems="end"
       gap={2}
+      id={id}
       templateColumns={layout?.templateColumns ?? 'repeat(auto-fit, minmax(200px, 1fr))'}
     >
       {mainFilters.map(configItem => (

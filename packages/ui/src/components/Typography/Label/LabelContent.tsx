@@ -16,6 +16,7 @@ export const LabelRequiredOrNot = ({
   disabled,
   style,
   className,
+  'data-testid': dataTestId,
 }: LabelProps) => {
   const textPointerValue = useMemo(() => {
     if (disabled) {
@@ -31,7 +32,14 @@ export const LabelRequiredOrNot = ({
 
   if (required) {
     return (
-      <Stack alignItems="flex-start" className={className} direction="row" gap="0.5" style={style}>
+      <Stack
+        alignItems="flex-start"
+        className={className}
+        data-testid={dataTestId}
+        direction="row"
+        gap="0.5"
+        style={style}
+      >
         <Text
           as={as === 'label' ? 'label' : 'legend'}
           className={labelStyle.textPointer[textPointerValue]}
@@ -60,6 +68,7 @@ export const LabelRequiredOrNot = ({
     <Text
       as={as === 'label' ? 'label' : 'legend'}
       className={cn(labelStyle.textPointer[textPointerValue], className)}
+      data-testid={dataTestId}
       disabled={disabled}
       htmlFor={htmlFor}
       id={id}

@@ -7,6 +7,7 @@ import { cn } from '@ultraviolet/utils'
 import { forwardRef, useCallback, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import type { ChangeEvent, ComponentType, ForwardedRef, InputHTMLAttributes, Ref } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Tooltip } from '../../Overlay/Tooltip'
@@ -40,36 +41,35 @@ type InputProps = Partial<
 > &
   Partial<DescriptionProps>
 
-type PhoneInputProps = PhoneInputLabelProps & {
-  'data-testid'?: string | null
-  value?: string
-  label?: string
-  accessibleLabel?: string
-  required?: boolean
-  /**
-   * @deprecated use `tooltipDescription` instead
-   */
-  tooltip?: string
-  /**
-   * @deprecated use `accessibleLabel` instead
-   */
-  'aria-label'?: string
-  tooltipDescription?: string
-  className?: string
-  defaultCountry?: string
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void
-  error?: string
-  onParsingError?: ({ error, inputValue }: { error: Error; inputValue: string }) => void
-  disableAutoFormat?: boolean
-  onValueChange?: (value: {
-    inputValue: string
-    formatted: string
-    country: string | null
-    valid: boolean
-    e164: string | null
-    international: string | null
-  }) => void
-} & InputProps
+type PhoneInputProps = CommonProps &
+  PhoneInputLabelProps & {
+    value?: string
+    label?: string
+    accessibleLabel?: string
+    required?: boolean
+    /**
+     * @deprecated use `tooltipDescription` instead
+     */
+    tooltip?: string
+    /**
+     * @deprecated use `accessibleLabel` instead
+     */
+    'aria-label'?: string
+    tooltipDescription?: string
+    defaultCountry?: string
+    onChange?: (event: ChangeEvent<HTMLInputElement>) => void
+    error?: string
+    onParsingError?: ({ error, inputValue }: { error: Error; inputValue: string }) => void
+    disableAutoFormat?: boolean
+    onValueChange?: (value: {
+      inputValue: string
+      formatted: string
+      country: string | null
+      valid: boolean
+      e164: string | null
+      international: string | null
+    }) => void
+  } & InputProps
 
 type PhoneInputType = ComponentType<PhoneInputProps>
 
@@ -104,6 +104,7 @@ export const PhoneInput: PhoneInputType = forwardRef(
       placeholder,
       readOnly,
       required,
+      style,
       value,
     },
     ref: ForwardedRef<HTMLInputElement>,
@@ -181,7 +182,7 @@ export const PhoneInput: PhoneInputType = forwardRef(
     const tooltipText = tooltipDescription ?? tooltip
 
     return (
-      <Stack className={className} gap={0.5}>
+      <Stack className={className} gap={0.5} style={style}>
         {label ? (
           <Label htmlFor={localId} required={required} size={size}>
             {label}

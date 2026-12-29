@@ -2,22 +2,20 @@
 
 import { cn } from '@ultraviolet/utils'
 import { useMemo } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Card, Text } from '../../components'
+import type { CommonProps } from '../../types'
 import { InfoTableCell } from './components/Cell'
 import { CellWithCopyButton } from './components/CellWithCopyButton'
 import { InfoTableRow } from './components/Row'
 import { InfoTableContext } from './Context'
 import { infoTableStyle } from './styles.css'
 
-type InfoTableProps = {
+type InfoTableProps = CommonProps & {
   children: ReactNode
   width?: string
   size?: 'small' | 'large'
-  className?: string
-  'data-testid'?: string
   header?: ReactNode
-  style?: CSSProperties
 }
 
 /**
@@ -28,6 +26,7 @@ const BaseInfoTable = ({
   children,
   width,
   className,
+  id,
   style,
   'data-testid': dataTestId,
   header,
@@ -55,12 +54,12 @@ const BaseInfoTable = ({
             )
           }
         >
-          <dl className={cn(className, infoTableStyle.dl)} data-testid={dataTestId} style={style}>
+          <dl className={cn(className, infoTableStyle.dl)} data-testid={dataTestId} id={id} style={style}>
             {children}
           </dl>
         </Card>
       ) : (
-        <dl className={cn(className, infoTableStyle.dl)} data-testid={dataTestId} style={style}>
+        <dl className={cn(className, infoTableStyle.dl)} data-testid={dataTestId} id={id} style={style}>
           {children}
         </dl>
       )}

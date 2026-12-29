@@ -1,5 +1,6 @@
 import type { UltravioletUITheme } from '@ultraviolet/themes'
 import type { ComponentPropsWithoutRef, ComponentPropsWithRef, CSSProperties, ElementType } from 'react'
+import type { CommonProps } from '../../../types'
 import type { alignItemsValues, justifyContentValues } from './helpers'
 
 type MainProps<E extends ElementType> = {
@@ -25,7 +26,7 @@ export type AlignItemsType = (typeof alignItemsValues)[number]
 
 export type JustifyContentType = (typeof justifyContentValues)[number]
 
-export type CommonLayoutProps = {
+export type CommonLayoutProps = CommonProps & {
   gap?: ResponsiveProp<keyof UltravioletUITheme['space'] | ToNumber<keyof UltravioletUITheme['space']>>
   alignItems?: ResponsiveProp<AlignItemsType>
   justifyContent?: ResponsiveProp<JustifyContentType>
@@ -33,8 +34,4 @@ export type CommonLayoutProps = {
   width?: CSSProperties['width']
   maxWidth?: CSSProperties['maxWidth']
   minWidth?: CSSProperties['minWidth']
-  style?: CSSProperties
-  className?: string
-  'data-testid'?: string
-  id?: string
 }

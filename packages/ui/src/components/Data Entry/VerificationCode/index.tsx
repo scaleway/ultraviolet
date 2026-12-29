@@ -2,8 +2,9 @@
 
 import { cn, toCharacterArray } from '@ultraviolet/utils'
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { ChangeEvent, CSSProperties, FocusEventHandler, KeyboardEvent, MouseEvent, ReactNode } from 'react'
+import type { ChangeEvent, FocusEventHandler, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Description } from '../../Typography/Description'
@@ -11,10 +12,9 @@ import { Label } from '../../Typography/Label'
 import { Text } from '../../Typography/Text'
 import { verificationCodeStyle } from './styles.css'
 
-type VerificationCodeProps = {
+type VerificationCodeProps = CommonProps & {
   disabled?: boolean
   error?: boolean | string
-  className?: string
   /**
    * Amount of field you want
    */
@@ -37,7 +37,6 @@ type VerificationCodeProps = {
    * Type of the field
    */
   type?: 'text' | 'number'
-  'data-testid'?: string
   /**
    * @deprecated Use `accessibleLabel` instead.
    */
@@ -47,7 +46,6 @@ type VerificationCodeProps = {
   labelDescription?: ReactNode
   helper?: ReactNode
   success?: boolean | string
-  style?: CSSProperties
   'aria-describedby'?: string
 }
 
@@ -72,13 +70,14 @@ export const VerificationCode = ({
   accessibleLabel,
   label,
   labelDescription,
+  id: propId,
   helper,
   success,
   style,
   'aria-describedby': ariaDescribedBy,
 }: VerificationCodeProps) => {
   const uniqueId = useId()
-  const id = inputId ?? uniqueId
+  const id = propId ?? inputId ?? uniqueId
   const helperId = useId()
 
   const [value, setValue] = useState(initialValue.slice(0, fields))

@@ -2,22 +2,20 @@
 
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { separatorStyle, thicknessSeparator } from './styles.css'
 
-type SeparatorProps = {
+type SeparatorProps = CommonProps & {
   direction?: 'horizontal' | 'vertical'
   sentiment?: 'danger' | 'info' | 'neutral' | 'primary' | 'secondary' | 'success' | 'warning'
   thickness?: number
-  className?: string
-  'data-testid'?: string
   /**
    * @private
    */
   'data-flip-id'?: string
   'aria-hidden'?: boolean
   children?: ReactNode
-  style?: CSSProperties
 }
 
 /**
@@ -28,6 +26,7 @@ export const Separator = ({
   thickness = 1,
   sentiment = 'neutral',
   className,
+  id,
   'data-testid': dataTestId,
   'data-flip-id': flipId,
   'aria-hidden': ariaHidden,
@@ -39,6 +38,7 @@ export const Separator = ({
       aria-orientation={direction}
       className={cn(className, separatorStyle.iconWraper({ direction, sentiment }))}
       data-testid={dataTestId}
+      id={id}
       data-flip-id={flipId}
       role="separator"
       style={style}
@@ -63,6 +63,7 @@ export const Separator = ({
       aria-orientation={direction}
       className={cn(className, separatorStyle.hr({ direction, sentiment }))}
       data-testid={dataTestId}
+      id={id}
       data-flip-id={flipId}
       style={{
         ...assignInlineVars({

@@ -37,6 +37,7 @@ export const Tag = ({
   keyValue,
   closeButtonText = 'Remove tag',
   'data-testid': dataTestId,
+  id,
 }: TagProps) => {
   const stringChildren = useMemo(() => {
     if (typeof children === 'string') {
@@ -96,6 +97,7 @@ export const Tag = ({
               }),
             )}
             data-testid={dataTestId}
+            id={id}
             style={style}
             onClick={() => {
               if (isCopiable) {

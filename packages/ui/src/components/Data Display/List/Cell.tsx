@@ -3,7 +3,8 @@
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { forwardRef } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { useColumnProvider } from './ColumnProvider'
 import { useListContext } from './ListContext'
 import { listStyle } from './styles.css'
@@ -17,16 +18,13 @@ import {
   widthChildrenCell,
 } from './variables.css'
 
-type CellProps = {
+type CellProps = CommonProps & {
   children?: ReactNode
-  className?: string
-  'data-testid'?: string
   colSpan?: number
-  style?: CSSProperties
 }
 
 export const Cell = forwardRef<HTMLTableCellElement, CellProps>(
-  ({ children, className, 'data-testid': dataTestid, colSpan, style }, ref) => {
+  ({ children, className, 'data-testid': dataTestid, colSpan, style, id }, ref) => {
     const context = useColumnProvider()
     const { colMode } = useListContext()
     const width = context?.width
@@ -59,6 +57,7 @@ export const Cell = forwardRef<HTMLTableCellElement, CellProps>(
           }),
           ...style,
         }}
+        id={id}
       >
         {children}
       </td>

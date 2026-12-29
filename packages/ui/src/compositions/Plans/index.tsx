@@ -1,17 +1,18 @@
 import { CheckCircleIcon } from '@ultraviolet/icons/CheckCircleIcon'
 import { CloseIcon } from '@ultraviolet/icons/CloseIcon'
+import { cn } from '@ultraviolet/utils'
 import { useState } from 'react'
-import type { CSSProperties } from 'react'
 import { Badge } from '../../components/Badges/Badge'
 import { Stack } from '../../components/Layout/Stack'
 import { Text } from '../../components/Typography/Text'
+import type { CommonProps } from '../../types'
 import { FeatureHint } from './FeatureHint'
 import PlansLocales from './locales/en'
 import { PlanHeader } from './PlanHeader'
 import type { Feature, PlanType } from './types'
 import { plansStyle } from './styles.css'
 
-type PlansProps<T extends string> = {
+type PlansProps<T extends string> = CommonProps & {
   fieldName?: string
   onChange?: (newPlanValue: string | undefined) => void
   value?: string
@@ -20,7 +21,6 @@ type PlansProps<T extends string> = {
   hideFeatureText?: boolean
   hideLabels?: boolean
   locales?: Record<keyof typeof PlansLocales, string>
-  style?: CSSProperties
   /** Highlights a plan. Use plan value and define the content of the highlight badge */
   highlight?: { plan: string; content: string }
 }
@@ -37,14 +37,17 @@ export const Plans = <T extends string>({
   hideFeatureText = false,
   hideLabels = false,
   locales = PlansLocales,
+  id,
   style,
   highlight,
+  className,
+  'data-testid': dataTestId,
 }: PlansProps<T>) => {
   const hasCardBehavior = !!(fieldName && onChange)
   const [hoveredPlan, setHoveredPlan] = useState<string>()
 
   return (
-    <table className={plansStyle.plans} style={style}>
+    <table className={cn(plansStyle.plans, className)} id={id} style={style} data-testid={dataTestId}>
       <thead>
         <tr>
           <td className={plansStyle.cell({ hide: hideLabels })}>

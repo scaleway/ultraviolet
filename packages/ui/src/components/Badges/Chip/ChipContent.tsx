@@ -12,6 +12,7 @@ type ChipContentType = ChipType & {
 export const ChipContent = ({
   className,
   'data-testid': dataTestId,
+  id,
   onClick,
   chipRef,
   style,
@@ -24,6 +25,7 @@ export const ChipContent = ({
     alignItems="center"
     className={cn(className, chipStyle.contentStack({ disabled }))}
     data-testid={dataTestId}
+    id={id}
     direction="row"
     gap={1}
     justifyContent="center"

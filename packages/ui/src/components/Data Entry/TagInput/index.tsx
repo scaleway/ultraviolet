@@ -5,8 +5,9 @@ import { CheckCircleOutlineIcon } from '@ultraviolet/icons/CheckCircleOutlineIco
 import { CloseIcon } from '@ultraviolet/icons/CloseIcon'
 import { cn, getUUID } from '@ultraviolet/utils'
 import { useId, useRef, useState } from 'react'
-import type { ChangeEvent, ComponentProps, CSSProperties, KeyboardEventHandler, ReactNode } from 'react'
+import type { ChangeEvent, ComponentProps, KeyboardEventHandler, ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { Tag } from '../../Badges/Tag'
 import { Stack } from '../../Layout/Stack'
@@ -35,15 +36,12 @@ const convertTagArrayToTagStateArray = (tags?: TagInputProp) =>
 
 type TagInputProp = (string | { label: string; index: string })[]
 
-type TagInputProps = {
+type TagInputProps = CommonProps & {
   disabled?: boolean
-  id?: string
   name?: string
   onChange?: (tags: string[]) => void
   placeholder?: string
   value?: TagInputProp
-  className?: string
-  'data-testid'?: string
   label?: string
   /**
    * Label description displayed right next to the label. It allows you to customize the label content.
@@ -58,7 +56,6 @@ type TagInputProps = {
   readOnly?: boolean
   tooltip?: string
   clearable?: boolean
-  style?: CSSProperties
   'aria-describedBy'?: string
 } & Pick<ComponentProps<typeof Tag>, 'sentiment' | 'variant'>
 

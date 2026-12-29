@@ -1,9 +1,10 @@
 'use client'
 
 import { useId } from 'react'
-import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react'
+import type { HTMLAttributes, ReactNode, Ref } from 'react'
 import { createPortal } from 'react-dom'
 import { isHeadlessTestEnvironment } from '../../../helpers/isHeadlessTestEnvironment'
+import type { CommonProps } from '../../../types'
 import { TooltipChildren } from './TooltipChildren'
 import { TooltipElement } from './TooltipElement'
 import type { TooltipPlacement } from './types'
@@ -27,11 +28,10 @@ export type TooltipRenderProps = Pick<
   ref?: Ref<any>
 }
 
-export type TooltipProps = {
+export type TooltipProps = CommonProps & {
   /**
    * id of the tooltip element
    */
-  id?: string
   /**
    * The trigger element of the tooltip. If a function is provided, it receives
    * the props (including `aria-describedby`, event handlers and `ref`) to spread
@@ -59,7 +59,6 @@ export type TooltipProps = {
   /**
    * className added on the tooltip element
    */
-  className?: string
   /**
    * @deprecated use relation instead
    */
@@ -71,7 +70,6 @@ export type TooltipProps = {
    * @default 'description'
    */
   relation?: 'description' | 'label'
-  'data-testid'?: string
   /**
    * It will add `width: 100%` to the tooltip trigger container.
    */
@@ -105,7 +103,6 @@ export type TooltipProps = {
   /**
    * style added on the tooltip element
    */
-  style?: CSSProperties
   /**
    * Called when the tooltip visibility changes (open/close, including Escape dismiss).
    */

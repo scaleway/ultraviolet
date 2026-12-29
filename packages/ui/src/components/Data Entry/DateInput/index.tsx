@@ -4,7 +4,8 @@ import { CalendarRangeIcon } from '@ultraviolet/icons/CalendarRangeIcon'
 import { cn } from '@ultraviolet/utils'
 import type { Locale } from 'date-fns'
 import { useMemo, useRef, useState } from 'react'
-import type { ChangeEvent, CSSProperties, FocusEvent, ReactNode } from 'react'
+import type { ChangeEvent, FocusEvent, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Card } from '../../Layout/Card'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
@@ -17,7 +18,7 @@ import { createDate, createDateRange, formatValue } from './helpers'
 import { getDays, getLocalizedMonths, getMonths } from './helpersLocale'
 import { dateInputStyle } from './styles.css'
 
-type DateInputProps<IsRange extends undefined | boolean = false> = {
+type DateInputProps<IsRange extends undefined | boolean = false> = CommonProps & {
   autoFocus?: boolean
   locale?: string | Locale
   disabled?: boolean
@@ -34,11 +35,7 @@ type DateInputProps<IsRange extends undefined | boolean = false> = {
    */
   label?: string
   value?: Date | null
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
   excludeDates?: Date[]
-  id?: string
   labelDescription?: string
   success?: string | boolean
   helper?: ReactNode

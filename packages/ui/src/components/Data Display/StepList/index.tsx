@@ -1,23 +1,21 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Item } from './Item'
 import { stepListStyle } from './styles.css'
 
-type StepListProps = {
+type StepListProps = CommonProps & {
   children: ReactNode
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**
  * StepList component is used to display a list of steps.
  * @experimental This component is experimental and may be subject to breaking changes in the future.
  */
-export const StepList = ({ children, className, style, 'data-testid': dataTestId }: StepListProps) => (
-  <ul className={cn(className, stepListStyle.steps)} data-testid={dataTestId} style={style}>
+export const StepList = ({ children, className, id, style, 'data-testid': dataTestId }: StepListProps) => (
+  <ul className={cn(className, stepListStyle.steps)} data-testid={dataTestId} id={id} style={style}>
     {children}
   </ul>
 )

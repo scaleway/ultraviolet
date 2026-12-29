@@ -1,5 +1,6 @@
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import type { SelectInput } from '../../components/Data Entry/SelectInput'
+import type { CommonProps } from '../../types'
 
 export type SelectorOption = {
   content: ReactNode
@@ -29,10 +30,7 @@ export type SelectorProps = Pick<
   | 'aria-label'
 > & { options: SelectorOption[]; tooltip?: string }
 
-export type OptionSelectorProps = {
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
+export type OptionSelectorProps = CommonProps & {
   firstSelector: SelectorProps
   secondSelector?: SelectorProps
   size?: ComponentProps<typeof SelectInput>['size']

@@ -1,15 +1,15 @@
 'use client'
 
 import { Fragment, useCallback, useContext, useId, useRef, useState } from 'react'
-import type { CSSProperties, ReactElement, ReactNode, RefObject } from 'react'
+import type { ReactElement, ReactNode, RefObject } from 'react'
+import type { CommonProps } from '../../../types'
 import { DialogOriginContext, useDialogOrigin } from '../DialogOriginContext'
 import { Disclosure } from './components/Disclosure'
 import { ModalContent } from './ModalContent'
 import { ModalContext, ModalProvider } from './ModalProvider'
 import type { ModalPlacement, ModalSize, ModalState } from './types'
 
-export type ModalProps = {
-  id?: string
+export type ModalProps = CommonProps & {
   hideOnEsc?: boolean
   hideOnClickOutside?: boolean
   preventBodyScroll?: boolean
@@ -40,8 +40,6 @@ export type ModalProps = {
   placement?: ModalPlacement
   size?: ModalSize
   children: ReactNode | ((args: ModalState) => ReactNode)
-  className?: string
-  'data-testid'?: string
   backdropClassName?: string
   /**
    * Add an image a the top of the modal.
@@ -49,7 +47,6 @@ export type ModalProps = {
   image?: string
   /** Alternative text of the `image`. Defaults to `''` (decorative). */
   imageAlt?: string
-  style?: CSSProperties
   ref?: RefObject<HTMLDialogElement | null>
   /** When set to true, the modal is not counted in the nested-modals count */
   isDrawer?: boolean

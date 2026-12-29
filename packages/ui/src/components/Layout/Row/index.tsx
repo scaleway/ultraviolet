@@ -5,12 +5,13 @@ import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { forwardRef } from 'react'
 import type { ReactNode, Ref } from 'react'
+import type { CommonProps } from '../../../types'
 import { mapResponsiveBreakpointKeys, mapResponsiveGap } from '../Stack/helpers'
 import type { CommonLayoutProps, ResponsiveProp } from '../Stack/types'
 import { rowStyle, sprinkles } from './styles.css'
 import { maxWidthVar, minWidthVar, paddings, templateColumn, widthVar } from './variables.css'
 
-type RowProps = {
+type RowProps = CommonProps & {
   children: ReactNode
   templateColumns: ResponsiveProp<string>
 } & CommonLayoutProps

@@ -2,14 +2,15 @@
 
 import { cn } from '@ultraviolet/utils'
 import { useMemo } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
 import { StepBullet } from './Bullet'
 import { useStepper } from './StepperProvider'
 import { stepperStyle } from './styles.css'
 
-type StepProps = {
+type StepProps = CommonProps & {
   onClick?: (index: number) => void
   /**
    * Automatically attribued by the parent Stepper
@@ -28,9 +29,6 @@ type StepProps = {
    * Use prop `title` to properly name the step
    */
   children?: ReactNode
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 export const Step = ({
@@ -42,6 +40,7 @@ export const Step = ({
   className,
   style,
   'data-testid': dataTestId,
+  id,
 }: StepProps) => {
   const { separator, labelPosition, animated, size, interactive, step, setStep } = useStepper()
   const isActive = index === step
@@ -77,6 +76,7 @@ export const Step = ({
         isActive && separator && animated ? stepperStyle.animationStepperContainer[size] : '',
         interactiveDone && !disabled ? stepperStyle.interactive[isActive ? 'active' : 'inactive'] : '',
       )}
+      id={id}
       data-testid={dataTestId ?? `stepper-step-${index}`}
       direction={labelPosition === 'right' ? 'row' : 'column'}
       gap={labelPosition === 'right' ? 1 : 0}

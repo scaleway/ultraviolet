@@ -1,14 +1,15 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Link } from '../../Action/Link'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
 import { emptyStateStyle } from './styles.css'
 import type { SizesTypes } from './styles.css'
 
-type EmptyStateProps = {
+type EmptyStateProps = CommonProps & {
   title?: string
   description: ReactNode
   /**
@@ -30,10 +31,7 @@ type EmptyStateProps = {
     target?: string
   }
   bordered?: boolean
-  className?: string
   children?: ReactNode
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**
@@ -48,6 +46,7 @@ export const EmptyState = ({
   secondaryButton,
   learnMore,
   className,
+  id,
   bordered,
   children,
   'data-testid': dataTestId,
@@ -56,6 +55,7 @@ export const EmptyState = ({
   <Stack
     className={cn(className, emptyStateStyle.container({ bordered, size }))}
     data-testid={dataTestId}
+    id={id}
     style={style}
   >
     <Stack

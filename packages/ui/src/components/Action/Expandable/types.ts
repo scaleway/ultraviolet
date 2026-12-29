@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 
-export type ExpandableProps = {
+export type ExpandableProps = CommonProps & {
   /**
    * The content to display
    */
@@ -13,11 +14,8 @@ export type ExpandableProps = {
    * The minimum height of the content
    */
   minHeight?: number | string
-  className?: string
-  'data-testid'?: string
   /**
    * The duration of the animation in ms. If set to 0, the animation will be disabled.
    */
   animationDuration?: number
-  style?: CSSProperties
 }

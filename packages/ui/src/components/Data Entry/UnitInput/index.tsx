@@ -7,7 +7,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { useId, useMemo, useState } from 'react'
 import type { ComponentProps, CSSProperties, InputHTMLAttributes, ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
-import type { BaseFormComponentProps } from '../../../types'
+import type { BaseFormComponentProps, CommonProps } from '../../../types'
 import { Row } from '../../Layout/Row'
 import { Stack } from '../../Layout/Stack'
 import { Description } from '../../Typography/Description'
@@ -18,27 +18,28 @@ import { unitInputStyle, widthSelectInput } from './styles.css'
 
 type UnitInputValue = { inputValue: number; unit: string }
 
-type UnitInputProps = BaseFormComponentProps<HTMLInputElement> & {
-  max?: number
-  min?: number
-  value?: UnitInputValue['inputValue']
-  unitValue?: UnitInputValue['unit']
-  onChange?: (value: UnitInputValue['inputValue']) => void
-  onChangeUnitValue?: (values: string) => void
-  options: OptionType[]
-  selectInputWidth?: number | string
-  size?: 'small' | 'medium' | 'large'
-  unitError?: string
-  width?: CSSProperties['width']
-  maxWidth?: CSSProperties['maxWidth']
-  placeholderUnit?: string
-  error?: boolean | string
-  success?: boolean | string
-  labelInformation?: ReactNode
-  step?: number | string
-  dropdownAlign?: ComponentProps<typeof SelectInput>['dropdownAlign']
-  templateColumns?: ComponentProps<typeof Row>['templateColumns']
-} & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'readOnly'>
+type UnitInputProps = CommonProps &
+  BaseFormComponentProps<HTMLInputElement> & {
+    max?: number
+    min?: number
+    value?: UnitInputValue['inputValue']
+    unitValue?: UnitInputValue['unit']
+    onChange?: (value: UnitInputValue['inputValue']) => void
+    onChangeUnitValue?: (values: string) => void
+    options: OptionType[]
+    selectInputWidth?: number | string
+    size?: 'small' | 'medium' | 'large'
+    unitError?: string
+    width?: CSSProperties['width']
+    maxWidth?: CSSProperties['maxWidth']
+    placeholderUnit?: string
+    error?: boolean | string
+    success?: boolean | string
+    labelInformation?: ReactNode
+    step?: number | string
+    dropdownAlign?: ComponentProps<typeof SelectInput>['dropdownAlign']
+    templateColumns?: ComponentProps<typeof Row>['templateColumns']
+  } & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'readOnly'>
 
 export const UnitInput = ({
   id,

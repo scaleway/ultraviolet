@@ -4,6 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { useId, useMemo } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
@@ -12,11 +13,10 @@ import { CheckboxGroupContext } from './Context'
 import { CheckboxGroupCheckbox } from './SingleCheckbox'
 import { checkboxGroupStyle } from './styles.css'
 
-type CheckboxGroupProps = {
+type CheckboxGroupProps = CommonProps & {
   legend?: string
   legendDescription?: ReactNode
   value?: string[]
-  className?: string
   helper?: ReactNode
   error?: ReactNode
   direction?: 'row' | 'column'
@@ -34,6 +34,7 @@ const CheckboxGroup = ({
   legendDescription,
   value,
   className,
+  id,
   helper,
   error,
   direction = 'column',
@@ -43,6 +44,7 @@ const CheckboxGroup = ({
   description,
   required = false,
   style,
+  'data-testid': dataTestId,
   'aria-describedby': ariaDescribedBy,
 }: CheckboxGroupProps) => {
   const contextValue = useMemo(
@@ -63,6 +65,8 @@ const CheckboxGroup = ({
       <Stack gap={1}>
         <fieldset
           className={cn(className, checkboxGroupStyle.fieldset)}
+          data-testid={dataTestId}
+          id={id}
           style={style}
           aria-describedby={ariaDescribedBy || (hasHelperText(helper, error) ? helperId : undefined)}
         >

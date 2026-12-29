@@ -5,18 +5,17 @@ import { useResolvedTheme } from '@ultraviolet/themes'
 import { cn, renderElement } from '@ultraviolet/utils'
 import type { RenderProp } from '@ultraviolet/utils'
 import { forwardRef, useMemo } from 'react'
-import type { AriaRole, ButtonHTMLAttributes, CSSProperties, MouseEventHandler, ReactNode, Ref } from 'react'
+import type { AriaRole, ButtonHTMLAttributes, MouseEventHandler, ReactNode, Ref } from 'react'
+import type { CommonProps } from '../../../types'
 import { Loader } from '../../Feedback/Loader'
 import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { buttonStyle } from './styles.css'
 
-type CommonProps = {
+type ButtonCommonProps = {
   type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
   autoFocus?: ButtonHTMLAttributes<HTMLButtonElement>['autoFocus']
   role?: AriaRole
-  className?: string
-  'data-testid'?: string
   /**
    * @private
    */
@@ -63,7 +62,6 @@ type CommonProps = {
   onMouseLeave?: MouseEventHandler<HTMLElement>
   onPointerDown?: ButtonHTMLAttributes<HTMLButtonElement>['onPointerDown']
   onKeyDown?: ButtonHTMLAttributes<HTMLButtonElement>['onKeyDown']
-  style?: CSSProperties
   disabled?: boolean
   fullWidth?: boolean
   sentiment?: 'danger' | 'info' | 'neutral' | 'primary' | 'secondary' | 'success' | 'warning' | 'black' | 'white'
@@ -71,10 +69,11 @@ type CommonProps = {
   variant?: 'filled' | 'outlined' | 'ghost'
 }
 
-type BaseButtonProps = CommonProps & {
-  children: ReactNode
-  name?: string
-} & XOR<
+type BaseButtonProps = CommonProps &
+  ButtonCommonProps & {
+    children: ReactNode
+    name?: string
+  } & XOR<
     [
       {
         href?: string
@@ -110,6 +109,7 @@ export const Button = forwardRef<Element, BaseButtonProps>(
     {
       type = 'button' as const,
       className,
+      id,
       'data-testid': dataTestId,
       'data-flip-id': dataFlipId,
       sentiment = 'primary',
@@ -196,6 +196,7 @@ export const Button = forwardRef<Element, BaseButtonProps>(
       'aria-roledescription': ariaRoledescription,
       autoFocus,
       className: computedClassName,
+      id,
       'data-testid': dataTestId,
       'data-flip-id': dataFlipId,
       onBlur,

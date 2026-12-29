@@ -1,5 +1,6 @@
 import type { ReactCodeMirrorProps } from '@uiw/react-codemirror'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../types'
 
 type CodeEditorLanguageName =
   | 'c'
@@ -230,7 +231,7 @@ type CodeEditorLanguageName =
   | 'solidity'
   | 'svelte'
 
-export type CodeEditorProps = {
+export type CodeEditorProps = CommonProps & {
   value: string
   onChange: ReactCodeMirrorProps['onChange']
   extensions: CodeEditorLanguageName
@@ -255,14 +256,10 @@ export type CodeEditorProps = {
   showText?: string
   /** Text for the "hide" button when maxLines is defined */
   hideText?: string
-  id?: string
   labelDescription?: ReactNode
   'aria-label'?: string
-  'data-testid'?: string
-  className?: string
   error?: string
   lineNumbers?: boolean
-  style?: CSSProperties
   required?: boolean
   'aria-describedby'?: string
 }

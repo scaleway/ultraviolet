@@ -1,13 +1,12 @@
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { conversationStyle } from '../styles.css'
 
-type MessageProps = {
-  className?: string
+type MessageProps = CommonProps & {
   children: ReactNode
   avatar: ReactNode
   align?: 'left' | 'right'
-  style?: CSSProperties
 }
 
 export const Message = ({ className, children, avatar, align = 'right', style }: MessageProps) => (

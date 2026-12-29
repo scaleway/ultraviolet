@@ -1,24 +1,21 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties } from 'react'
+import type { CommonProps } from '../../../types'
 import { Tooltip } from '../../Overlay/Tooltip'
 import type { SENTIMENTS } from './constant'
 import { statusStyle } from './styles.css'
 
 type StatusSentiment = (typeof SENTIMENTS)[number]
 
-type StatusProps = {
+type StatusProps = CommonProps & {
   animated?: boolean
-  className?: string
   sentiment: StatusSentiment
   tooltip?: string
-  'data-testid'?: string
   /**
    * This prop will set status as a notification and make it absolute to its parent displayed on top right.
    */
   notification?: boolean
-  style?: CSSProperties
 }
 
 /**
@@ -30,11 +27,17 @@ export const Status = ({
   tooltip,
   sentiment,
   'data-testid': dataTestId,
+  id,
   notification,
   style,
 }: StatusProps) => (
   <Tooltip text={tooltip}>
-    <span className={cn(className, statusStyle.status({ notification }))} data-testid={dataTestId} style={style}>
+    <span
+      className={cn(className, statusStyle.status({ notification }))}
+      data-testid={dataTestId}
+      id={id}
+      style={style}
+    >
       {animated ? <span className={statusStyle.animatedCircle({ sentiment })} /> : null}
       <span className={statusStyle.circle({ sentiment })} />
     </span>

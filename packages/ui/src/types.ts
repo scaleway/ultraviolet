@@ -1,4 +1,4 @@
-import type { AllHTMLAttributes, AriaAttributes, HTMLAttributes, ReactNode } from 'react'
+import type { AllHTMLAttributes, AriaAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react'
 
 /**
  * Enforces that at least one of the given keys is provided.
@@ -79,3 +79,10 @@ export type BaseFormComponentProps<E extends HTMLElement = HTMLInputElement> = D
   StyleBaseProps<E> &
   BaseAriaProps &
   PartialLabelProps
+
+export type CommonProps = {
+  className?: string
+  id?: string
+  style?: CSSProperties
+  'data-testid'?: string
+}

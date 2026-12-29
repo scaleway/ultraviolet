@@ -4,6 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { useId, useMemo } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
@@ -12,11 +13,10 @@ import { RadioGroupContext } from './Context'
 import { RadioGroupRadio } from './SingleRadio'
 import { radioGRoupStyle } from './styles.css'
 
-type RadioGroupProps = {
+type RadioGroupProps = CommonProps & {
   legend?: string
   legendDescription?: ReactNode
   value: string | number
-  className?: string
   helper?: ReactNode
   error?: ReactNode
   direction?: 'row' | 'column'
@@ -34,6 +34,7 @@ const RadioGroupComponent = ({
   legendDescription,
   value,
   className,
+  id,
   helper,
   error,
   direction = 'column',
@@ -43,6 +44,8 @@ const RadioGroupComponent = ({
   description,
   required = false,
   size = 'medium',
+  style,
+  'data-testid': dataTestId,
   'aria-describedby': ariaDescribedBy,
 }: RadioGroupProps) => {
   const contextValue = useMemo(
@@ -63,6 +66,9 @@ const RadioGroupComponent = ({
       <Stack gap={1}>
         <fieldset
           className={cn(className, radioGRoupStyle.fieldset)}
+          data-testid={dataTestId}
+          id={id}
+          style={style}
           aria-describedby={ariaDescribedBy || (hasHelperText(helper, error) ? helperId : undefined)}
         >
           <Stack gap={1.5}>

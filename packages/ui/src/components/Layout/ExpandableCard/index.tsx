@@ -6,7 +6,8 @@ import { DragIcon } from '@ultraviolet/icons/DragIcon'
 import { theme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { forwardRef, useCallback, useRef, useState } from 'react'
-import type { CSSProperties, DetailsHTMLAttributes, DragEvent, ForwardedRef, KeyboardEvent, ReactNode } from 'react'
+import type { DetailsHTMLAttributes, DragEvent, ForwardedRef, KeyboardEvent, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Stack } from '../Stack'
 import { ExpandableCardTitle } from './components/Title'
@@ -39,20 +40,22 @@ type DraggableProps =
       index?: never
       onKeyDown?: never
     }
-type CommonProps = {
+type ExpandableCardCommonProps = {
   header: ReactNode
   size?: ExpandableCardSize
   name?: string
   children: ReactNode
   disabled?: boolean
-  'data-testid'?: string
-  className?: string
   /** Uncontrolled but open by default */
   open?: DetailsHTMLAttributes<HTMLDetailsElement>['open']
-  style?: CSSProperties
 } & DraggableProps
 
-type ExpandableCardProps = XOR<[CommonProps & { expanded: boolean; onToggleExpand: () => void }, CommonProps]>
+type ExpandableCardProps = XOR<
+  [
+    CommonProps & ExpandableCardCommonProps & { expanded: boolean; onToggleExpand: () => void },
+    CommonProps & ExpandableCardCommonProps,
+  ]
+>
 const BaseExpandableCard = forwardRef(
   (
     {
@@ -64,6 +67,7 @@ const BaseExpandableCard = forwardRef(
       expanded,
       onToggleExpand,
       className,
+      id,
       draggable,
       value,
       draggableTooltip = 'Click and drag to move',
@@ -182,6 +186,7 @@ const BaseExpandableCard = forwardRef(
           className={cn(className, expandableCardStyle.details)}
           data-clicking={clicking}
           data-testid={dataTestId}
+          id={id}
           key={clicking ? 'closed' : 'open'}
           name={name}
           open={open ?? expanded}

@@ -7,7 +7,8 @@ import { InformationIcon } from '@ultraviolet/icons/InformationIcon'
 import { LightBulbIcon } from '@ultraviolet/icons/LightBulbIcon'
 import { cn } from '@ultraviolet/utils'
 import { useState } from 'react'
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
@@ -28,7 +29,7 @@ type AlertRenderProps = {
   buttonProps: AlertActionButtonProps
 }
 
-type AlertProps = {
+type AlertProps = CommonProps & {
   /**
    * Alert message. Pass a function to render content with a Button using `buttonProps`.
    */
@@ -53,13 +54,10 @@ type AlertProps = {
   onClickButton?: () => void
   onClose?: () => void
   closable?: boolean
-  className?: string
-  'data-testid'?: string
   /**
    * Disabled the alert button.
    */
   disabled?: boolean
-  style?: CSSProperties
   size?: 'medium' | 'small'
 }
 
@@ -78,6 +76,7 @@ export const Alert = ({
   className,
   disabled,
   'data-testid': dataTestId,
+  id,
   size = 'medium',
   style,
 }: AlertProps) => {
@@ -108,6 +107,7 @@ export const Alert = ({
     <Stack
       className={cn(className, alertStyle.alert({ sentiment, size }))}
       data-testid={dataTestId}
+      id={id}
       direction="row"
       gap={1}
       style={style}

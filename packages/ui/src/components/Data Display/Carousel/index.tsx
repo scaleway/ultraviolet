@@ -3,19 +3,24 @@
 import { cn } from '@ultraviolet/utils'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { CarouselItem } from './Item'
 import { carouselStyle } from './styles.css'
 
-type CarouselProps = {
-  className?: string
+type CarouselProps = CommonProps & {
   children?: ReactNode
-  'data-testid'?: string
 }
 
 /**
  * Carousel component allows you to scroll horizontally through a list of items.
  */
-export const Carousel = ({ children, className, 'data-testid': dataTestId = 'scrollbar' }: CarouselProps) => {
+export const Carousel = ({
+  children,
+  className,
+  id,
+  style,
+  'data-testid': dataTestId = 'scrollbar',
+}: CarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null)
   const intervalLeftRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
   const intervalRightRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
@@ -51,7 +56,7 @@ export const Carousel = ({ children, className, 'data-testid': dataTestId = 'scr
   const [deltaX, setDeltaX] = useState(0)
 
   return (
-    <div className={cn(className, carouselStyle.wrapper)} data-testid={dataTestId}>
+    <div className={cn(className, carouselStyle.wrapper)} data-testid={dataTestId} id={id} style={style}>
       <span
         className={carouselStyle.beforeScroll}
         data-testid={`${dataTestId}-before`}

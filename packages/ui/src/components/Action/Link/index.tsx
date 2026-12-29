@@ -9,7 +9,6 @@ import type { RenderProp } from '@ultraviolet/utils'
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import type {
   AnchorHTMLAttributes,
-  CSSProperties,
   ForwardedRef,
   HTMLAttributeAnchorTarget,
   KeyboardEventHandler,
@@ -17,11 +16,12 @@ import type {
   ReactNode,
 } from 'react'
 import recursivelyGetChildrenString from '../../../helpers/recursivelyGetChildrenString'
+import type { CommonProps } from '../../../types'
 import { Tooltip } from '../../Overlay/Tooltip'
 import type { LinkProminence, LinkSentiment, LinkSize } from './constants'
 import { linkStyle } from './styles.css'
 
-type LinkProps = {
+type LinkProps = CommonProps & {
   children: ReactNode
   target?: HTMLAttributeAnchorTarget
   download?: string | boolean
@@ -33,7 +33,6 @@ type LinkProps = {
   size?: LinkSize
   iconPosition?: 'left' | 'right'
   rel?: AnchorHTMLAttributes<HTMLAnchorElement>['rel']
-  className?: string
   // For react router shouldn't be used directly
   onClick?: MouseEventHandler<HTMLAnchorElement>
   onKeyDown?: KeyboardEventHandler<HTMLAnchorElement>
@@ -41,35 +40,33 @@ type LinkProps = {
   'aria-current'?: AnchorHTMLAttributes<HTMLAnchorElement>['aria-current']
   'aria-keyshortcuts'?: string
   oneLine?: boolean
-  'data-testid'?: string
   /**
    * @deprecated the "variant" property has been removed and has no effect.
    */
   variant?: 'inline' | 'standalone'
-  style?: CSSProperties
 } & XOR<
-  [
-    {
-      href?: string
-    },
-    {
-      /**
-       * Custom element or render function to use instead of the default anchor.
-       *
-       * Element form (props auto-merged):
-       * ```tsx
-       * <Link render={<NextLink href="/about" />}>About</Link>
-       * ```
-       *
-       * Function form (you control prop merging):
-       * ```tsx
-       * <Link render={(props) => <NextLink {...props} href="/about" />}>About</Link>
-       * ```
-       */
-      render: RenderProp
-    },
-  ]
->
+    [
+      {
+        href?: string
+      },
+      {
+        /**
+         * Custom element or render function to use instead of the default anchor.
+         *
+         * Element form (props auto-merged):
+         * ```tsx
+         * <Link render={<NextLink href="/about" />}>About</Link>
+         * ```
+         *
+         * Function form (you control prop merging):
+         * ```tsx
+         * <Link render={(props) => <NextLink {...props} href="/about" />}>About</Link>
+         * ```
+         */
+        render: RenderProp
+      },
+    ]
+  >
 
 const ICON_SIZE = 'small'
 
@@ -96,6 +93,7 @@ export const Link = forwardRef(
       'aria-current': ariaCurrent,
       'aria-keyshortcuts': ariaKeyshortcuts,
       oneLine = false,
+      id,
       'data-testid': dataTestId,
       style,
       render,
@@ -135,6 +133,7 @@ export const Link = forwardRef(
             children,
             className: computedClassName,
             'data-testid': dataTestId,
+            id,
             ref: elementRef,
             style,
           })}
@@ -152,6 +151,7 @@ export const Link = forwardRef(
           data-testid={dataTestId}
           download={download}
           href={href}
+          id={id}
           onClick={onClick}
           onKeyDown={onKeyDown}
           ref={elementRef}

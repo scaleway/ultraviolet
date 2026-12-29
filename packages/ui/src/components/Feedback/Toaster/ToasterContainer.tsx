@@ -1,13 +1,13 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties } from 'react'
 import { ToastContainer as BaseToastContainer, Slide } from 'react-toastify'
 import type { ToastOptions } from 'react-toastify'
+import type { CommonProps } from '../../../types'
 import { AUTOCLOSE_DELAY } from './constants'
 import { toasterStyle } from './styles.css'
 
-type ToastContainerProps = {
+type ToastContainerProps = CommonProps & {
   /**
    * Whether to display the newest toast on top.
    * `Default: false`
@@ -21,8 +21,6 @@ type ToastContainerProps = {
    * Position of the toast container
    */
   position?: ToastOptions['position']
-  'data-testid'?: string
-  className?: string
   /**
    * Delay in milliseconds before the toast is automatically closed
    * @default 6000
@@ -33,7 +31,6 @@ type ToastContainerProps = {
    * Set a custom containerId to be able to define multiple ToastContainers
    */
   containerId?: string
-  style?: CSSProperties
 }
 
 /**

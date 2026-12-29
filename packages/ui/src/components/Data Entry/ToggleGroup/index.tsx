@@ -4,6 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { useId, useMemo } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
@@ -12,11 +13,10 @@ import { ToggleGroupContext } from './Context'
 import { ToggleGroupToggle } from './SingleToggle'
 import { toggleGroupStyle } from './styles.css'
 
-type ToggleGroupProps = {
+type ToggleGroupProps = CommonProps & {
   legend?: string
   legendDescription?: ReactNode
   value?: string[]
-  className?: string
   helper?: ReactNode
   error?: ReactNode
   direction?: 'row' | 'column'
@@ -24,13 +24,14 @@ type ToggleGroupProps = {
   required?: boolean
   description?: ReactNode
 } & Required<Pick<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'name'>> &
-  Pick<InputHTMLAttributes<HTMLInputElement>, 'required' | 'style' | 'aria-describedby'>
+  Pick<InputHTMLAttributes<HTMLInputElement>, 'required' | 'aria-describedby'>
 
 const ToggleGroupComponent = ({
   legend,
   legendDescription,
   value,
   className,
+  id,
   helper,
   error,
   direction = 'column',
@@ -40,6 +41,7 @@ const ToggleGroupComponent = ({
   description,
   required = false,
   style,
+  'data-testid': dataTestId,
   'aria-describedby': ariaDescribedBy,
 }: ToggleGroupProps) => {
   const contextValue = useMemo(
@@ -58,6 +60,8 @@ const ToggleGroupComponent = ({
       <Stack gap={1}>
         <fieldset
           className={cn(className, toggleGroupStyle.fieldset)}
+          data-testid={dataTestId}
+          id={id}
           style={style}
           aria-describedby={ariaDescribedBy || (hasHelperText(helper, error) ? helperId : undefined)}
         >

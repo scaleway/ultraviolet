@@ -4,7 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import { forwardRef, useId } from 'react'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
-import type { LabelProp } from '../../../types'
+import type { CommonProps, LabelProp } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Description } from '../../Typography/Description'
@@ -12,13 +12,11 @@ import { Text } from '../../Typography/Text'
 import { RadioMarkedIcon } from './MarkedIcon'
 import { radioStyle } from './styles.css'
 
-type RadioProps = {
+type RadioProps = CommonProps & {
   error?: ReactNode
   value: string | number
   helper?: ReactNode
-  className?: string
   size?: 'small' | 'medium'
-  'data-testid'?: string
   tooltip?: string
 } & Required<Pick<InputHTMLAttributes<HTMLInputElement>, 'onChange'>> &
   Pick<
@@ -28,13 +26,11 @@ type RadioProps = {
     | 'disabled'
     | 'autoFocus'
     | 'onKeyDown'
-    | 'id'
     | 'name'
     | 'required'
     | 'tabIndex'
     | 'checked'
     | 'onClick'
-    | 'style'
     | 'aria-describedby'
   > &
   LabelProp

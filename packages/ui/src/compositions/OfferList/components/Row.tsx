@@ -6,29 +6,30 @@ import { theme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { Children, useCallback, useMemo, useState } from 'react'
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { Button } from '../../../components/Action/Button'
 import type { Badge as BadgeUV } from '../../../components/Badges/Badge'
 import { List } from '../../../components/Data Display/List'
+import type { CommonProps } from '../../../types'
 import { useOfferListContext } from '../OfferListProvider'
 import { Banner } from './Banner'
 import { OfferListRowContext } from './OfferListRowProvider'
 import { SelectableCell } from './SelectableCell'
 import { expandablePadding as expandablePaddingVar, offerListStyle } from '../styles.css'
 
-type RowProps = ComponentProps<typeof List.Row> & {
-  banner?: {
-    text: ReactNode
-    sentiment?: 'neutral' | 'primary' | 'warning' | 'danger'
+type RowProps = CommonProps &
+  ComponentProps<typeof List.Row> & {
+    banner?: {
+      text: ReactNode
+      sentiment?: 'neutral' | 'primary' | 'warning' | 'danger'
+    }
+    offerName: string
+    badge?: {
+      text: string
+      sentiment?: ComponentProps<typeof BadgeUV>['sentiment']
+      prominence?: ComponentProps<typeof BadgeUV>['prominence']
+    }
   }
-  offerName: string
-  badge?: {
-    text: string
-    sentiment?: ComponentProps<typeof BadgeUV>['sentiment']
-    prominence?: ComponentProps<typeof BadgeUV>['prominence']
-  }
-  style?: CSSProperties
-}
 
 export const Row = ({
   children,

@@ -1,21 +1,19 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Text } from '../../Typography/Text'
 import { TEXT_VARIANT } from './constant'
 import { badgeStyle } from './styles.css'
 
-type BadgeProps = {
+type BadgeProps = CommonProps & {
   disabled?: boolean
   prominence?: 'default' | 'strong'
   sentiment?: 'danger' | 'info' | 'success' | 'warning' | 'neutral' | 'black' | 'white' | 'primary' | 'secondary'
   size?: 'medium' | 'small' | 'large' | 'xsmall'
-  className?: string
   role?: 'status' | 'alert'
   children: ReactNode
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**
@@ -29,6 +27,7 @@ export const Badge = ({
   className,
   children,
   'data-testid': dataTestId,
+  id,
   role,
   style,
 }: BadgeProps) => (
@@ -36,6 +35,7 @@ export const Badge = ({
     as="span"
     className={cn(className, badgeStyle.badge({ disabled, prominence, sentiment, size }))}
     data-testid={dataTestId}
+    id={id}
     prominence={disabled ? 'weak' : 'default'}
     role={role}
     style={style}

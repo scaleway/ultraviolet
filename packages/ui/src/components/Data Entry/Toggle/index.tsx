@@ -4,6 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import { forwardRef, useId } from 'react'
 import type { InputHTMLAttributes, ReactNode, Ref } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Row } from '../../Layout/Row'
 import { Stack } from '../../Layout/Stack'
 import { Tooltip } from '../../Overlay/Tooltip'
@@ -11,7 +12,7 @@ import { Description } from '../../Typography/Description'
 import { Text } from '../../Typography/Text'
 import { toggleStyle } from './styles.css'
 
-type ToggleProps = {
+type ToggleProps = CommonProps & {
   checked?: boolean
   tooltip?: string
   size?: 'large' | 'small'
@@ -19,25 +20,21 @@ type ToggleProps = {
   label?: ReactNode
   'aria-label'?: string
   helper?: ReactNode
-  className?: string
   error?: boolean | string
-  'data-testid'?: string
 } & Pick<
-  InputHTMLAttributes<HTMLInputElement>,
-  | 'id'
-  | 'disabled'
-  | 'name'
-  | 'tabIndex'
-  | 'required'
-  | 'onChange'
-  | 'onKeyDown'
-  | 'onFocus'
-  | 'onBlur'
-  | 'value'
-  | 'checked'
-  | 'style'
-  | 'aria-describedby'
->
+    InputHTMLAttributes<HTMLInputElement>,
+    | 'disabled'
+    | 'name'
+    | 'tabIndex'
+    | 'required'
+    | 'onChange'
+    | 'onKeyDown'
+    | 'onFocus'
+    | 'onBlur'
+    | 'value'
+    | 'checked'
+    | 'aria-describedby'
+  >
 
 export const Toggle = forwardRef(
   (

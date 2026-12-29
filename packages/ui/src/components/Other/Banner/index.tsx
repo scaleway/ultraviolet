@@ -4,7 +4,8 @@ import { CloseIcon } from '@ultraviolet/icons/CloseIcon'
 import { useResolvedTheme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { useMemo, useState } from 'react'
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { Link } from '../../Action/Link'
 import { Stack } from '../../Layout/Stack'
@@ -13,7 +14,7 @@ import defaultIllustrationSmall from './assets/default-image-small.svg'
 import defaultIllustration from './assets/default-image.svg'
 import { bannerStyle } from './styles.css'
 
-type BannerProps = {
+type BannerProps = CommonProps & {
   title: string
   children: ReactNode
   direction?: 'row' | 'column'
@@ -28,9 +29,6 @@ type BannerProps = {
    */
   image?: ReactNode
   closable?: boolean
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
   size?: 'small' | 'medium'
   variant?: 'intro' | 'promotional'
 }
@@ -51,6 +49,7 @@ export const Banner = ({
   linkHref,
   image,
   className,
+  id,
   closable = true,
   'data-testid': dataTestId,
   style,
@@ -77,6 +76,7 @@ export const Banner = ({
     <Stack
       className={cn(className, bannerStyle.banner({ size, variant }))}
       data-testid={dataTestId}
+      id={id}
       direction="row"
       gap={2}
       justifyContent="space-between"

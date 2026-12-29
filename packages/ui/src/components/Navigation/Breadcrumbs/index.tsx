@@ -1,21 +1,19 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Item } from './components/Item'
 import { breadcrumbsStyle } from './styles.css'
 
-type BreadcrumbsProps = {
+type BreadcrumbsProps = CommonProps & {
   children: ReactNode
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**
  * Breadcrumbs component is used to display a navigation path with links to the parent pages.
  */
-export const Breadcrumbs = ({ children, className, 'data-testid': dataTestId, style }: BreadcrumbsProps) => (
-  <nav aria-label="breadcrumb" className={className} data-testid={dataTestId} style={style}>
+export const Breadcrumbs = ({ children, className, id, 'data-testid': dataTestId, style }: BreadcrumbsProps) => (
+  <nav aria-label="breadcrumb" className={className} data-testid={dataTestId} id={id} style={style}>
     <ol className={breadcrumbsStyle.breadcrumbs}>{children}</ol>
   </nav>
 )

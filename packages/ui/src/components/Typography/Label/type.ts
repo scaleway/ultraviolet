@@ -1,7 +1,8 @@
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import type { Text } from '../Text'
 
-export type LabelProps = {
+export type LabelProps = CommonProps & {
   /**
    * As can help you to define a label or a legend in case you are using it inside a fieldset
    */
@@ -11,9 +12,6 @@ export type LabelProps = {
   required?: boolean
   size?: 'small' | 'medium' | 'large'
   htmlFor?: string
-  id?: string
   sentiment?: ComponentProps<typeof Text>['sentiment']
   disabled?: boolean
-  style?: CSSProperties
-  className?: string
 }

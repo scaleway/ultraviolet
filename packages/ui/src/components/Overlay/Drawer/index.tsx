@@ -3,6 +3,7 @@
 import { cn } from '@ultraviolet/utils'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef } from 'react'
 import type { ComponentProps, RefObject } from 'react'
+import type { CommonProps } from '../../../types'
 import { Separator } from '../../Layout/Separator'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
@@ -13,31 +14,21 @@ import { DrawerContent } from './DrawerContent'
 import { drawerStyle } from './styles.css'
 import type { SizeProp } from './styles.css'
 
-type DrawerProps = Pick<
-  ComponentProps<typeof Modal>,
-  | 'ariaLabel'
-  | 'children'
-  | 'className'
-  | 'data-testid'
-  | 'disclosure'
-  | 'hideOnClickOutside'
-  | 'hideOnEsc'
-  | 'id'
-  | 'onClose'
-  | 'open'
-  | 'isClosable'
-  | 'style'
-> & {
-  header?: ModalProps['children']
-  size?: SizeProp
-  /**
-   * Fixed info at the bottom of the
-   */
-  footer?: ModalProps['children']
-  separator?: boolean
-  noPadding?: boolean
-  push?: RefObject<HTMLDivElement | null> | 'body'
-}
+type DrawerProps = CommonProps &
+  Pick<
+    ComponentProps<typeof Modal>,
+    'ariaLabel' | 'children' | 'disclosure' | 'hideOnClickOutside' | 'hideOnEsc' | 'onClose' | 'open' | 'isClosable'
+  > & {
+    header?: ModalProps['children']
+    size?: SizeProp
+    /**
+     * Fixed info at the bottom of the
+     */
+    footer?: ModalProps['children']
+    separator?: boolean
+    noPadding?: boolean
+    push?: RefObject<HTMLDivElement | null> | 'body'
+  }
 
 export const BaseDrawer = ({
   size = 'medium',

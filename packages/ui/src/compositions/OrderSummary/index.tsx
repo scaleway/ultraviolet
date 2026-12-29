@@ -37,6 +37,7 @@ export const OrderSummary = ({
   totalPriceDescription,
   additionalInfo,
   className,
+  id,
   totalPriceInfoPlacement = 'left',
   hideBeforePrice = false,
   'data-testid': dataTestId,
@@ -121,6 +122,7 @@ export const OrderSummary = ({
           }),
         )}
         data-testid={dataTestId}
+        id={id}
         justifyContent={hideDetails ? 'flex-start' : 'space-between'}
         style={style}
       >

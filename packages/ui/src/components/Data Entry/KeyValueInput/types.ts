@@ -1,5 +1,6 @@
 import type { XOR } from '@scaleway/types'
-import type { ComponentProps, CSSProperties } from 'react'
+import type { ComponentProps } from 'react'
+import type { CommonProps } from '../../../types'
 import type { Button } from '../../Action/Button'
 import type { SelectInput } from '../SelectInput'
 import type { TextInput } from '../TextInput'
@@ -38,7 +39,7 @@ export type KeyValuePair = {
   value: string
 }
 
-export type KeyValueInputProps = {
+export type KeyValueInputProps = CommonProps & {
   name?: string
   keyvalues?: KeyValuePair[]
   size?: 'small' | 'medium' | 'large'
@@ -57,7 +58,5 @@ export type KeyValueInputProps = {
   onChange?: (keyValues: KeyValuePair[], index?: number, operationType?: 'change' | 'add' | 'remove') => void
   onBlur?: (keyValues: KeyValuePair[], index?: number) => void
   onFocus?: (keyValues: KeyValuePair[], index?: number) => void
-  style?: CSSProperties
-  className?: string
   'aria-describedby'?: string
 }

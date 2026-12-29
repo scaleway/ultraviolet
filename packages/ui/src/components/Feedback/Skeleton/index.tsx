@@ -1,7 +1,7 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties } from 'react'
+import type { CommonProps } from '../../../types'
 import { Block } from './Block'
 import { Blocks } from './Blocks'
 import { BoxWithIcon } from './BoxWithIcon'
@@ -25,14 +25,11 @@ const variants = {
 
 type SkeletonVariant = keyof typeof variants
 
-type SkeletonProps = {
+type SkeletonProps = CommonProps & {
   variant?: SkeletonVariant
   length?: number
   col?: number
-  className?: string
   'aria-label'?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 /**
@@ -47,6 +44,7 @@ export const Skeleton = ({
   className,
   'aria-label': ariaLabel,
   'data-testid': dataTestId,
+  id,
   style,
 }: SkeletonProps) => {
   const Component = variants[variant]
@@ -58,6 +56,7 @@ export const Skeleton = ({
       aria-live="polite"
       className={cn(className, skeletonStyle.container)}
       data-testid={dataTestId}
+      id={id}
       style={style}
     >
       <Component col={col} length={length} />
