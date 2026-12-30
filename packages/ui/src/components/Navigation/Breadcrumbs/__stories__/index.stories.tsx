@@ -8,10 +8,10 @@ export default {
   title: 'UI/Navigation/Breadcrumbs',
   parameters: {
     a11yStatus: {
-      perceivable: undefined,
-      operable: undefined,
-      understandable: undefined,
-      robust: undefined,
+      perceivable: false,
+      operable: true,
+      understandable: false,
+      robust: false,
     },
   },
 } as Meta
