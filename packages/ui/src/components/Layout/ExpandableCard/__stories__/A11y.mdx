@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Layout/ExpandableCard/A11y" />
+
+# ExpandableCard - Accessibility
+
+## Description
+
+An expandable card that shows or hides its content. It is built on native `<details>`/`<summary>` elements, so the disclosure trigger, expanded state, and Enter/Space toggling are provided by the browser. It also supports controlled and uncontrolled open state, a `disabled` mode, and an optional `draggable` mode that reorders cards with drag and drop or with consumer-supplied keyboard handling.
+
+## Summary
+
+1. ⚠️ **Perceivable**: the drop target of the `draggable` mode is indicated only by a border color change; nothing else conveys where a card will land while dragging
+2. ❌ **Operable**: disabled cards keep a focusable disclosure trigger and can still toggle or participate in dragging; the `draggable` mode provides no single-pointer alternative to dragging; the `key={clicking ? 'closed' : 'open'}` remount destroys the `<details>` subtree and loses focus/DOM state
+3. ✅ **Understandable**: no labels, instructions, or language requirements apply
+4. ⚠️ **Robust**: the keyboard-focusable drag handle has no role or accessible name, and the `disabled` state is never exposed to assistive technology
+
+## ARIA Pattern
+
+The component follows the [ARIA Disclosure (Show/Hide) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) (native `<details>`/`<summary>`), which becomes the [ARIA Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) when several cards share the same `name` (browsers make same-`name` `<details>` groups mutually exclusive). There is no ARIA pattern for drag-and-drop reordering; pointer reordering falls under WCAG 2.5.7 Dragging Movements. Native disclosure semantics do not provide an explicit `aria-controls` relationship, and the component does not add one.
+
+## Rules
+
+Enforced by the component:
+
+- ✅ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - the non-draggable disclosure uses native `<details>`/`<summary>`, so the button role, accessible name (summary contents), `aria-expanded` and `aria-controls` are exposed automatically in controlled and uncontrolled modes.
+- ⚠️ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - the disclosure is toggled with Enter/Space by native `<summary>` in uncontrolled mode and handled explicitly in controlled mode. The draggable handle is keyboard-focusable and Enter/Space toggles its pick-up state, but movement is delegated entirely to the consumer's `onKeyDown`; no move handling or instructions are included by the component.
+- ✅ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - the `ArrowDownIcon` and `DragIcon` are decorative SVGs rendered `aria-hidden` (no `accessibleLabel`), so they are correctly ignored by assistive technology.
+- ⚠️ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) - when `disabled`, `tabIndex={-1}` is set on `<details>` but not on `<summary>` (the actual focusable element), so a disabled card's trigger stays in the tab order. Additionally, the `key` swap on the `<details>` element destroys and recreates the whole subtree, which can drop focus.
+- ❌ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - a disabled card's `<summary>` remains focusable and can operate the native disclosure. In controlled mode the click handler also invokes `onToggleExpand` for a disabled card. The disabled state is not exposed to assistive technology.
+- ❌ [WCAG 2.5.7 - Dragging Movements (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) - the `draggable` mode only provides a keyboard alternative (ArrowUp/ArrowDown), which is assessed independently and does not satisfy 2.5.7. There is no single-pointer (click/tap) way to reorder a card without dragging.
+- ⚠️ [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - the drag-and-drop target is highlighted only by switching its border to the primary color; no shape, text, or other non-color cue indicates the drop position.
+
+To apply when using the component:
+
+- [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - when passing a complex `header` (ReactNode), ensure it contains accessible text; an icon-only header leaves the disclosure trigger without an accessible name.
+- [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - the keyboard reorder handler (`onKeyDown`) is consumer-supplied; announce the new position after a move (with a live region) so screen reader users get feedback.
+
+## Accessibility issues
+
+**High:**
+
+- Disabled cards remain keyboard-focusable and interactive. `tabIndex={-1}` is applied to the `<details>` element, but the actual focusable trigger is the `<summary>`, which keeps its implicit tab stop. In uncontrolled mode it can still toggle the native disclosure; in controlled mode the click handler invokes `onToggleExpand` even when `disabled` is true. No `aria-disabled` is exposed.
+  - Fix: prevent both native and controlled toggle behavior while disabled, remove the `<summary>` from the tab order, and expose `aria-disabled="true"` so assistive technology announces the state.
+
+- Disabled draggable cards can still be dragged. The outer card remains `draggable={draggable}` and the drag handle remains interactive even when `disabled` is true.
+  - Fix: disable native dragging and keyboard/pointer reordering for disabled cards, or omit the draggable affordance and behavior.
+
+- No single-pointer alternative to dragging. The `draggable` mode reorders cards by drag & drop (pointer) or by keyboard arrows, but WCAG 2.5.7 requires a single-pointer (click/tap) option that does not involve a dragging movement, which is a requirement _separate_ from keyboard accessibility. Users who cannot perform a drag have no pointer-based way to move a card.
+  - Fix: provide move-up/move-down controls on each card, or make the keyboard reorder reachable by a simple click activation.
+
+- The `<details>` subtree is remounted on every drag interaction. `key={clicking ? 'closed' : 'open'}` makes React destroy and recreate the whole card (summary + content) whenever `clicking` toggles. In uncontrolled mode this remounts it closed and loses any uncontrolled DOM state inside the content; in both modes it can drop focus.
+  - Fix: remove the `key` remount and keep the card's open state stable while dragging, or manage the drag visuals without remounting the `<details>`.
+
+**Medium:**
+
+- The keyboard-focusable drag handle has no role and no accessible name. The handle is a focusable `div` produced by `Tooltip` around the `DragIcon`; the icon is decorative and the tooltip supplies a description rather than a control name. Screen readers can announce a generic, unnamed focusable element instead of an operable control with a purpose.
+  - Fix: use an explicitly named button-like control (or a native button), provide keyboard instructions, and expose a stable pressed/picked-up state as appropriate. Do not rely on `aria-grabbed`.
+
+- The `disabled` state is not conveyed programmatically. Disabled cards render `data-disabled` styling only; no `aria-disabled` is set on the `<details>` or `<summary>`, so assistive technology has no indication the card is inactive.
+
+- Drop-target indication relies on color alone. While dragging, the drop position is shown only by turning a near-invisible border primary-colored; there is no text, icon, or shape change. Color-blind users cannot tell where the card will be inserted.
+  - Fix: add a non-color indicator in addition to the color change.
+
+**Low:**
+
+- The drag handle is a small target (a 16px icon with reduced padding) and is hidden (`opacity: 0`) until hover/focus, which can make it hard to discover and to hit. Keep it at least 24x24 CSS px and consider making it always visible when the card is focusable/interactive.
+- The default title renders `h2` inside the `<summary>`; heading levels are not configurable, which can break the document outline if the card is used at a different nesting depth. Pass a custom header with the appropriate `Text as` level if needed.
+
+## Dependencies
+
+None
