@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Feedback/Notification/A11y" />
+
+# Notification - Accessibility
+
+## Description
+
+A feedback component that displays short, transient, non-blocking messages in a floating container (top-right by default). It is split in two parts: the `NotificationContainer` renders the notifications and the `notification()` API triggers them. Each notification shows an optional icon, a title (rendered as a heading), optional children (text or actions) and an optional close button. It is built on **react-toastify**.
+
+## Summary
+
+1. ✅ **Perceivable**: text contrast uses theme colors and passes AA; no sentiment variants, so meaning is not conveyed by color alone.
+2. ⚠️ **Operable**: close and action buttons are keyboard accessible, but focus is lost when a notification closes, the focusable toast wrapper only shows the browser's weak default outline, and a global shortcut is silent and not platform-aware.
+3. ✅ **Understandable**: content is readable and delivered through a predictable, non-blocking pattern; the close button has an accessible name.
+4. ✅ **Robust**: notifications are programmatically announced as live regions (`role="alert"`) when dynamically inserted.
+
+## ARIA Pattern
+
+There is no dedicated "toast" pattern in the WAI-ARIA APG. The closest references are:
+
+- [ARIA Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
+- [WCAG 2.2 Understanding 4.1.3 - Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+react-toastify renders a container `<section aria-live="polite" aria-atomic="false" aria-relevant="additions text">` and each toast as a `<div role="alert" tabindex="0">`. The `Notification` component does not override react-toastify's default toast `role` or `aria-label`. The container and toast therefore have both polite live-region markup and an assertive alert role, which results in duplicated announcements.
+
+## Rules
+
+Enforced by the component:
+
+- ⚠️ [WCAG 4.1.3 - Status Messages (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) - Notifications are inserted into a polite live region and each toast has `role="alert"`. They are therefore announced without taking focus, but the combination of polite live-region markup and an assertive alert role may cause duplicated or competing announcements.
+- ✅ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - The close button uses the native `<Button>` component with an `accessibleLabel` (RFC #6585) and the toast has `role="alert"`.
+- ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - The close button is a native button and action buttons in children are native controls, all fully operable from the keyboard.
+- ✅ [WCAG 1.4.3 - Contrast (Minimum) (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) - Text uses `neutral.text` on the raised background from the theme, which meets AA contrast.
+- ⚠️ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - The close button has a focus ring, but the toast wrapper (`tabindex="0"`) only shows the browser's default outline, which is weak and low-contrast against the raised background.
+- ⚠️ [WCAG 2.4.3 - Focus Order (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) - When a focused notification closes (close button or auto-close), focus is not managed and falls back to the document body.
+- ⚠️ [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - The container defaults to `autoClose={false}`. If auto-close is enabled, the timer pauses on hover and via the platform shortcut, but not on plain keyboard focus; the shortcut is not announced.
+
+To apply when using the component:
+
+- [WCAG 2.2.1 - Timing Adjustable (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) - If you enable `autoClose`, keep messages short and give enough time to read and act; use a longer `autoClose` for notifications containing actions.
+- [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - Notifications have no sentiment variants, so any meaning must be conveyed by the message text, not by color or icon alone.
+
+## Accessibility issues
+
+**High:**
+
+- Focus lost when a notification closes - When a keyboard user's focus is inside a notification (close button or an action button in children) and the notification closes, focus is not redirected and falls back to `<body>`. Keyboard users lose their place, which undermines keyboard operability. Consider tracking the previously focused element and restoring focus, or not auto-closing notifications still holding focus.
+
+**Medium:**
+
+- Notifications combine assertive and polite announcements - `notification()` does not pass `role` in its `ToastOptions`, so each toast relies on react-toastify's default `role="alert"` (assertive), while the container has a polite live region. For non-critical status messages, the assertive role may interrupt the screen reader user's current task and the two mechanisms may duplicate announcements. Consider defaulting to a polite status role or exposing an explicit consumer option for the politeness level.
+- Hardcoded `aria-label="Notifications Alt+T"` on each toast - react-toastify applies its default `aria-label` to every toast as well as the container. Because each toast is focusable (`tabindex="0"`), receiving focus announces the generic name "Notifications Alt+T" in addition to exposing the notification content. The `Notification` component does not override this.
+- Focusable toast wrapper without semantics - react-toastify gives the toast wrapper `tabindex="0"`, making it a tab stop, but it is not interactive. It only displays the browser's default outline, which is weak and low-contrast against the raised background (2.4.7). It should either be excluded from the tab order or given a visible focus treatment.
+- Generic, hardcoded close label - The close button uses `accessibleLabel="close"` (good practice via RFC #6585), but "close" does not identify which notification is being dismissed and is not localizable. The declared `CloseButtonProps.ariaLabel` prop is unused. Consider deriving the label from the title (e.g. `Close {title} notification`) or exposing an `accessibleLabel` prop that falls back to a default, per RFC #6585.
+- Global shortcut is silent and not platform-aware - react-toastify registers a global `Alt+T`/`Option+T` shortcut to focus and pause the first toast. Announce the shortcut when a notification appears, and describe the platform-specific keys (for example, `Option+T` on macOS or `Alt+T` on Windows/Linux). Alternatively, disable the global shortcut with `hotKeys={() => false}`.
+- Timer does not pause on keyboard focus - When auto-close is enabled, hovering pauses the timer and the shortcut pauses it programmatically, but tabbing into a toast does not. Keyboard users therefore have less time to read or act.
+
+**Low:**
+
+- Container `aria-label` - `NotificationContainer` does not override react-toastify's default `aria-label="Notifications Alt+T"` on the live region, which can surface a confusing label to assistive technology.
+- No reduced-motion support - The `Slide` transition always plays; there is no `prefers-reduced-motion` handling.
