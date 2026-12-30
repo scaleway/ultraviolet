@@ -6,10 +6,10 @@ export default {
   title: 'UI/Feedback/Notification',
   parameters: {
     a11yStatus: {
-      perceivable: undefined,
-      operable: undefined,
-      understandable: undefined,
-      robust: undefined,
+      perceivable: true,
+      operable: false,
+      understandable: true,
+      robust: true,
     },
   },
 } as Meta<typeof NotificationContainer>
