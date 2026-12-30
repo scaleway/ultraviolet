@@ -28,3 +28,5 @@ export type {
   FilterConfigItemText,
   FilterComponentProps,
 } from './Filters'
+
+export type { ItemsType } from './OrderSummary/types'
