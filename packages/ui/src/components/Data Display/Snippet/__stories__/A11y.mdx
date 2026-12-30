@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Data Display/Snippet/A11y" />
+
+# Snippet - Accessibility
+
+## Description
+
+A data display component that renders a code snippet in a semantic `<pre>` element with an optional copy button, an optional show/hide toggle for long snippets, optional line-number or `$` command prefixes, optional syntax highlighting, and optional label/helper text.
+
+## Summary
+
+1. ❌ **Perceivable**: line numbers and the command prompt are generated with CSS `::before`, so they are not reliably exposed to assistive technology, and collapsed content is never removed from the accessibility tree.
+2. ✅ **Operable**: all interactive elements (copy button, show/hide button) are native buttons, fully keyboard accessible with a visible focus indicator.
+3. ✅ **Understandable**: the visible label and helper text make the purpose of the snippet understandable.
+4. ❌ **Robust**: the show/hide control exposes a misleading `aria-expanded` state because the collapsed content is still announced; `aria-describedby` combined with `helper` produces duplicate IDs.
+
+## ARIA Pattern
+
+[ARIA Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) - the show/hide button expands and collapses the snippet content and must correctly reflect that state to assistive technology.
+
+## Rules
+
+Enforced by the component:
+
+- ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - the copy button and show/hide button are native `<button>` elements, operable by keyboard.
+- ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - the show/hide button keeps the browser default focus indicator (no `outline: none`).
+- ⚠️ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - the snippet is a semantic `<pre>`, but line numbers and the `$` command prefix are rendered through CSS `::before` and are not programmatically determinable.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - `aria-expanded` is set on the show/hide button, but the collapsed content remains fully present in the accessibility tree, making the state announcement misleading.
+- ⚠️ HTML/ARIA relationship - combining `aria-describedby` with `helper` renders duplicate `id` values on the page. The duplicate identifier breaks reliable association and can cause incorrect description computation.
+
+To apply when using the component:
+
+- [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - if the line numbers or command prefix are meaningful, they are not announced; provide that information in surrounding text.
+- [WCAG 2.4.4 - Link Purpose (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) - `label` should clearly describe what the snippet contains.
+
+## Accessibility issues
+
+**High:**
+
+- **Collapsed content is not hidden from assistive technology.** When a long snippet is collapsed (`aria-expanded="false"`), the `Expandable` clips the content visually (`max-height` + `overflow: hidden`) but the content stays fully present in the accessibility tree. Screen reader users hear the whole snippet regardless of the collapsed state, so the show/hide control has no effect for them and its `aria-expanded` state is misleading. The collapsed content should be removed from the accessibility tree when not expanded.
+
+**Medium:**
+
+- **Duplicate `id` when `aria-describedby` and `helper` are combined.** The Stack uses `helperId` and `Description` is rendered with `id={ariaDescribedBy ?? helperId}`. If a consumer passes `aria-describedby` pointing at an existing element and also provides `helper`, the internal `Description` reuses the same `id`, producing two elements with `id="my-desc"`. The duplicate identifier breaks reliable association and can cause incorrect name/description computation. The internal `Description` should always use its own generated `helperId`, and the consumer-provided `aria-describedby` should only be forwarded to the Stack.
+- **Line numbers and command prefix are not reliably exposed to assistive technology.** `prefix="lines"` and `prefix="command"` are rendered with CSS `::before`. CSS-generated content is not consistently read by screen readers, so line numbers and the `$` prompt may be omitted or announced inconsistently. If the prefix conveys information, render it as real text (or in a `VisuallyHidden` element); otherwise it is decorative-only.
+
+**Low:**
+
+- **Label is rendered as an unassociated `<label>` element.** `label` is passed to `<Label>` which defaults to `as="label"` with no `htmlFor` and no associated control. A `<label>` that does not reference a control is semantically inappropriate; render the caption as a `Text` element using an appropriate non-label element such as `span` or a heading.
+- **Show/hide button has no `aria-controls`.** The button sets `aria-expanded` but does not point to the expandable content it controls. Add `aria-controls` referencing the code container to strengthen the disclosure relationship.
+- **`aria-describedby` is set on a generic `div`.** The `Stack` wrapping the snippet is not focusable and has no role, so the `aria-describedby` association may not be announced consistently by assistive technology. The helper text remains visible, but the association should be moved to an element that users can encounter as part of the snippet's accessible semantics, or otherwise retained only if the described relationship is useful.
+
+## Dependencies
+
+- `CopyButton` / `Button` - the copy button's accessible name comes from `tooltipLabel`, wired through `aria-labelledby` while the tooltip is mounted.
+- `Expandable` - the animated variant never removes collapsed content from the accessibility tree, which is the root cause of the collapsed-content issue above - already audited.
