@@ -6,6 +6,8 @@ import { renderWithTheme } from '../../../__tests__/helpers'
 
 describe('richTextInput', () => {
   beforeAll(() => {
+    Range.prototype.getClientRects = () => Object.assign([], { item: () => null })
+    Range.prototype.getBoundingClientRect = () => new DOMRect()
     Object.defineProperty(document, 'elementFromPoint', {
       value: vi.fn().mockReturnValue(null),
       writable: true,
@@ -57,11 +59,11 @@ describe('richTextInput', () => {
     renderWithTheme(<RichTextInput aria-label="Test" onChange={onChange} value="" />)
 
     const italicButton = screen.getByRole('button', { name: 'Italic' })
-    await userEvent.click(italicButton)
 
     const doc = screen.getByRole('textbox')
     await userEvent.click(doc)
-    await userEvent.type(doc, 'hello')
+    await userEvent.click(italicButton)
+    await userEvent.keyboard('hello')
 
     expect(onChange).toHaveBeenCalled()
     expect(onChange).toHaveBeenLastCalledWith('<p><em>hello</em></p>')

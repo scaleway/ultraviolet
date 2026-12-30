@@ -80,12 +80,11 @@ describe('richTextInputField', () => {
 
     const editor = doc!
 
-    // Click buttons before focusing editor to avoid prose mirror state issues in test
-    await userEvent.click(italicButton)
     await userEvent.click(editor)
-    await userEvent.type(editor, 'Styled ')
+    await userEvent.click(italicButton)
+    await userEvent.keyboard('Styled ')
     await userEvent.click(bulletListButton)
-    await userEvent.type(editor, 'item')
+    await userEvent.keyboard('item')
     await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
 
     await waitFor(() => {
