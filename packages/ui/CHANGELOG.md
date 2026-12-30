@@ -1,5 +1,19 @@
 # Change Log
 
+## 3.34.1
+
+### Patch Changes
+
+- [#7293](https://github.com/scaleway/ultraviolet/pull/7293) [`65e9e8d`](https://github.com/scaleway/ultraviolet/commit/65e9e8d8e84c1e84caf199020063b2345c07f44e) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@handlewithcare/react-prosemirror` to `3.4.1`.
+  Updated dependency `prosemirror-commands` to `1.7.3`.
+  Updated dependency `prosemirror-model` to `1.26.0`.
+  Updated dependency `prosemirror-view` to `1.45.0`.
+
+- [#7284](https://github.com/scaleway/ultraviolet/pull/7284) [`c60ae9c`](https://github.com/scaleway/ultraviolet/commit/c60ae9cb21abff27bbbd1f8c9d0f8f09186c6f8e) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `sugar-high` to `2.8.1`.
+
+- [#7283](https://github.com/scaleway/ultraviolet/pull/7283) [`c86012a`](https://github.com/scaleway/ultraviolet/commit/c86012a514872261f091df61108215173fcb348d) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@uiw/codemirror-theme-material` to `4.25.15`.
+  Updated dependency `@uiw/react-codemirror` to `4.25.15`.
+
 ## 3.34.0
 
 ### Minor Changes

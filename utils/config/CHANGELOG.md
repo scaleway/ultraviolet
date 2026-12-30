@@ -1,5 +1,11 @@
 # @repo/config
 
+## 0.0.11
+
+### Patch Changes
+
+- [#7285](https://github.com/scaleway/ultraviolet/pull/7285) [`8c4efd0`](https://github.com/scaleway/ultraviolet/commit/8c4efd0a35c6ce6fe5f5c8fa018dcd65dc37cea7) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `vite` to `8.4.5`.
+
 ## 0.0.10
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.6.16
+
+### Patch Changes
+
+- [#7279](https://github.com/scaleway/ultraviolet/pull/7279) [`b30308d`](https://github.com/scaleway/ultraviolet/commit/b30308dc883945874b9b06eb08cfef45ab7af36b) Thanks [@lisalupi](https://github.com/lisalupi)! - `TextInputField`, `NumberInputField`: fix deprecation message on `aria-label`
+
+- [#7286](https://github.com/scaleway/ultraviolet/pull/7286) [`cda71fd`](https://github.com/scaleway/ultraviolet/commit/cda71fdf86abf6e1bde421cfb78544bf0c02ab52) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `react-hook-form` to `7.94.0`.
+- Updated dependencies [[`65e9e8d`](https://github.com/scaleway/ultraviolet/commit/65e9e8d8e84c1e84caf199020063b2345c07f44e), [`c60ae9c`](https://github.com/scaleway/ultraviolet/commit/c60ae9cb21abff27bbbd1f8c9d0f8f09186c6f8e), [`c86012a`](https://github.com/scaleway/ultraviolet/commit/c86012a514872261f091df61108215173fcb348d)]:
+  - @ultraviolet/ui@3.34.1
+
 ## 6.6.15
 
 ### Patch Changes
