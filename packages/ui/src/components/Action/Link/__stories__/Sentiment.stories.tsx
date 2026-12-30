@@ -13,6 +13,10 @@ export const Sentiment = (props: ComponentProps<typeof Link>) => (
   </Stack>
 )
 
+Sentiment.args = {
+  href: '#',
+}
+
 Sentiment.parameters = {
   docs: {
     description: {

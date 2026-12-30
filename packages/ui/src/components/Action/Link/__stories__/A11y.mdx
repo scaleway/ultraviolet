@@ -11,9 +11,9 @@ A navigation component that renders a native HTML anchor (`<a href>`) to navigat
 ## Summary
 
 1. ✅ **Perceivable**: icons are decorative (aria-hidden), links are distinguished by more than color (dotted underline), color tokens backed by the theme.
-2. ⚠️ **Operable**: keyboard accessible as a native link, focus indicator preserved. Opening in a new tab is not announced to screen reader users.
-3. ✅ **Understandable**: no change of context on focus or input; link behavior is predictable (except the unannounced new-window opening, see issues).
-4. ⚠️ **Robust**: native anchor exposes proper name/role/value, but the `render` prop drops the accessibility-related props passed to `Link`.
+2. ✅ **Operable**: keyboard accessible as a native link, focus indicator preserved. Links opening in a new tab are announced via a visually hidden "Opens in a new tab" text.
+3. ✅ **Understandable**: no change of context on focus or input; link behavior is predictable.
+4. ✅ **Robust**: native anchor exposes proper name/role/value, and the `render` prop now forwards the accessibility-related props (including the accessible name).
 
 ## ARIA Pattern
 
@@ -27,8 +27,8 @@ Enforced by the component:
 - ✅ [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - Links have a dotted underline by default, so color is never the only indicator.
 - ✅ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - Native links with `href` are keyboard accessible (Tab + Enter).
 - ✅ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - The default browser focus outline is preserved (no `outline: none`), styled further by underline/color change on `:focus`.
-- ⚠️ [WCAG 2.4.4 - Link Purpose (In Context) (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) - The purpose of `target="_blank"` links (opening a new tab) is only conveyed visually through the icon; no text alternative announces it.
-- ⚠️ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - Correct when using the default anchor, but `aria-label`/`aria-current` are dropped when the `render` prop is used.
+- ✅ [WCAG 2.4.4 - Link Purpose (In Context) (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) - The purpose of `target="_blank"` links (opening a new tab) is announced through a visually hidden "Opens in a new tab" text (G201).
+- ✅ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - Correct when using the default anchor, and the `render` prop now forwards `aria-current`, `aria-keyshortcuts`, `onClick`, `onKeyDown`, `target`, `rel`, `download` and the accessible name.
 
 To apply when using the component:
 
@@ -37,22 +37,20 @@ To apply when using the component:
 - [WCAG 2.4.9 - Link Purpose (Link Only) (Level AAA)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html) - Prefer self-describing link text without needing surrounding context.
 - [WCAG 2.5.3 - Label in Name (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html) - When providing an `accessibleLabel`, ensure it contains the visible text of the link.
 
-## Accessibility issues
+<details>
+  <summary>Past accessibility issues</summary>
 
-**High:**
+- ✅ The `render` prop dropped the accessibility-related props passed to `Link` (`aria-label`, `aria-current`, `aria-keyshortcuts`, `onClick`, `onKeyDown`, `target`, `rel`, `download` were silently ignored), and the automatic `rel="noopener noreferrer"` for `target="_blank"` was lost.
+  - **Resolved** by building shared `content` and `commonProps` forwarded to both the native `<a>` and the `renderElement` branch.
+- ✅ `target="_blank"` links were not announced as opening in a new tab/window. The automatically added icon is decorative and only conveyed this visually, violating the intent of 2.4.4.
+  - **Resolved** by adding a visually hidden "Opens in a new tab" text to `target="_blank"` links.
+- ✅ The component exposed an `aria-label` prop but no `accessibleLabel` prop. Per [RFC #6585](https://github.com/scaleway/ultraviolet/discussions/6585), add an `accessibleLabel` property to set the accessible name, deprecate the `aria-label` property, and use its value as a fallback for the accessible name.
+  - **Resolved** with the `accessibleLabel` prop (deprecating `aria-label` and falling back to it), now also applied in the `render` branch.
+- ✅ `oneLine` + `Tooltip` minor overlap — When truncated, the full string remains the accessible name (good) and the same string was duplicated as `aria-describedby` description on focus/hover, causing redundant announcements.
+  - **Resolved** by passing `relation="none"` to the `Tooltip` in `Link`, so the truncation tooltip is purely visual and not exposed to assistive technologies. `Tooltip` gained a `none` relation option that skips attaching `aria-describedby`/`aria-labelledby`.
 
-- The `render` prop drops the accessibility-related props passed to `Link`. In the `render` branch only `children`, `className`, `data-testid`, `ref` and `style` are forwarded; `aria-label`, `aria-current`, `aria-keyshortcuts`, `onClick`, `onKeyDown`, `target`, `rel` and `download` are silently ignored. Consumers using `render` cannot set an accessible name/current state through `Link` props, and the automatic `rel="noopener noreferrer"` for `target="_blank"` is lost.
-- `target="_blank"` links are not announced as opening in a new tab/window. The automatically added `OpenInNewIcon` is decorative (`aria-hidden`) and visually conveys this information only. Screen reader users are not warned, violating the intent of 2.4.4 and the G201 technique. Consider adding a visually hidden text (e.g. "Opens in a new tab") or an `accessibleLabel` on the icon.
+</details>
 
-**Medium:**
+**Accessibility issues**
 
-- The component exposes an `aria-label` prop but no `accessibleLabel` prop. Per [RFC #6585](https://github.com/scaleway/ultraviolet/discussions/6585), add an `accessibleLabel` property to set the accessible name, deprecate the `aria-label` property, and use its value as a fallback for the accessible name.
-- `oneLine` + `Tooltip` minor overlap — When truncated, the full string remains the accessible name (good) and the same string is duplicated as `aria-describedby` description on focus/hover, causing redundant announcements.
-
-**Low:**
-
-- `href` is optional in the public type, and anchors without an `href` (e.g. `href={undefined}`) are not keyboard focusable and expose no link semantics. `href` should be required to guarantee keyboard access and a proper link role.
-
-## Dependencies
-
-- `Tooltip`: Already accessible (opens on hover + focus, `role="tooltip"`, `aria-describedby`) but might need some changes to avoid the redundant description announcement.
+- ❌ `href` is optional in the public type, and anchors without an `href` (e.g. `href={undefined}`) are not keyboard focusable and expose no link semantics. Unresolved: `href` is kept optional to avoid a breaking API change; **consumers should always provide an `href`**.

@@ -17,6 +17,7 @@ import type {
   ReactNode,
 } from 'react'
 import recursivelyGetChildrenString from '../../../helpers/recursivelyGetChildrenString'
+import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import { Tooltip } from '../../Overlay/Tooltip'
 import type { LinkProminence, LinkSentiment, LinkSize } from './constants'
 import { linkStyle } from './styles.css'
@@ -37,7 +38,11 @@ type LinkProps = {
   // For react router shouldn't be used directly
   onClick?: MouseEventHandler<HTMLAnchorElement>
   onKeyDown?: KeyboardEventHandler<HTMLAnchorElement>
+  /**
+   * @deprecated use prop `accessibleLabel` instead
+   */
   'aria-label'?: string
+  accessibleLabel?: string
   'aria-current'?: AnchorHTMLAttributes<HTMLAnchorElement>['aria-current']
   'aria-keyshortcuts'?: string
   oneLine?: boolean
@@ -93,6 +98,7 @@ export const Link = forwardRef(
       onClick,
       onKeyDown,
       'aria-label': ariaLabel,
+      accessibleLabel,
       'aria-current': ariaCurrent,
       'aria-keyshortcuts': ariaKeyshortcuts,
       oneLine = false,
@@ -128,47 +134,55 @@ export const Link = forwardRef(
       linkStyle.defaultLink,
     )
 
+    const content = (
+      <>
+        {!isBlank && iconPosition === 'left' ? <ArrowLeftIcon className={linkStyle.iconLeft} size={ICON_SIZE} /> : null}
+
+        {children}
+        {accessibleLabel || ariaLabel ? <VisuallyHidden>{accessibleLabel ?? ariaLabel}</VisuallyHidden> : null}
+
+        {isBlank ? (
+          <>
+            <OpenInNewIcon className={cn(linkStyle.iconRight)} size={ICON_SIZE} />
+            <VisuallyHidden>(Opens in a new tab)</VisuallyHidden>
+          </>
+        ) : null}
+
+        {!isBlank && iconPosition === 'right' ? (
+          <ArrowRightIcon className={linkStyle.iconRight} size={ICON_SIZE} />
+        ) : null}
+      </>
+    )
+
+    const commonProps = {
+      'aria-current': ariaCurrent,
+      'aria-keyshortcuts': ariaKeyshortcuts,
+      className: computedClassName,
+      'data-testid': dataTestId,
+      download,
+      onClick,
+      onKeyDown,
+      rel: rel ?? (isBlank ? 'noopener noreferrer' : undefined),
+      style,
+      target,
+    }
+
     if (render) {
       return (
-        <Tooltip text={oneLine && isTruncated ? finalStringChildren : ''}>
+        <Tooltip relation="none" text={oneLine && isTruncated ? finalStringChildren : ''}>
           {renderElement(render, {
-            children,
-            className: computedClassName,
-            'data-testid': dataTestId,
+            ...commonProps,
+            children: content,
             ref: elementRef,
-            style,
           })}
         </Tooltip>
       )
     }
 
     return (
-      <Tooltip text={oneLine && isTruncated ? finalStringChildren : ''}>
-        <a
-          aria-current={ariaCurrent}
-          aria-keyshortcuts={ariaKeyshortcuts}
-          aria-label={ariaLabel}
-          className={computedClassName}
-          data-testid={dataTestId}
-          download={download}
-          href={href}
-          onClick={onClick}
-          onKeyDown={onKeyDown}
-          ref={elementRef}
-          rel={rel ?? (isBlank ? 'noopener noreferrer' : undefined)}
-          style={style}
-          target={target}
-        >
-          {!isBlank && iconPosition === 'left' ? (
-            <ArrowLeftIcon className={linkStyle.iconLeft} size={ICON_SIZE} />
-          ) : null}
-          {children}
-
-          {isBlank ? <OpenInNewIcon className={cn(linkStyle.iconRight)} size={ICON_SIZE} /> : null}
-
-          {!isBlank && iconPosition === 'right' ? (
-            <ArrowRightIcon className={linkStyle.iconRight} size={ICON_SIZE} />
-          ) : null}
+      <Tooltip relation="none" text={oneLine && isTruncated ? finalStringChildren : ''}>
+        <a href={href} ref={elementRef} {...commonProps}>
+          {content}
         </a>
       </Tooltip>
     )

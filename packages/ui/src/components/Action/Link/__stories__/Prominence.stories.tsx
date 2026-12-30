@@ -51,6 +51,10 @@ export const Prominence = ({ prominence: _prominence, ...props }: ComponentProps
   </Stack>
 )
 
+Prominence.args = {
+  href: '#',
+}
+
 Prominence.parameters = {
   docs: {
     description: {

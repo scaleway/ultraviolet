@@ -10,19 +10,25 @@ type TooltipChildrenProps = {
   isTooltipVisible: boolean
 } & Pick<TooltipProps, 'children' | 'tabIndex' | 'relation' | 'containerFullHeight' | 'containerFullWidth'>
 
+// oxlint-disable-next-line typescript/promise-function-async
 export const TooltipChildren = ({
   children,
   tooltip,
   tooltipId,
   tabIndex = 0,
-  relation,
+  relation = 'description',
   isTooltipVisible,
   containerFullHeight,
   containerFullWidth,
 }: TooltipChildrenProps) => {
   const eventHandlers = tooltip.getReferenceProps()
 
-  const ariaAttributeName = relation === 'label' ? 'aria-labelledby' : 'aria-describedby'
+  const ariaAttributeName: string | null = {
+    description: 'aria-describedby',
+    label: 'aria-labelledby',
+    none: null,
+  }[relation]
+
   const ariaAttributeValue = isTooltipVisible ? tooltipId : null
 
   const tooltipWrapperRef = useRef<HTMLDivElement>(null)
@@ -34,9 +40,18 @@ export const TooltipChildren = ({
 
     const focusableChild = tooltipWrapperRef.current.querySelector<HTMLElement>(FOCUSABLE_ELEMENTS)
     const reference = focusableChild || tooltipWrapperRef.current
-    const existingAriaValue = reference.getAttribute(ariaAttributeName)
 
     tooltip.refs.setReference(reference)
+
+    if (reference === tooltipWrapperRef.current && tooltipWrapperRef.current.tabIndex !== tabIndex) {
+      tooltipWrapperRef.current.tabIndex = tabIndex
+    }
+
+    if (!ariaAttributeName) {
+      return
+    }
+
+    const existingAriaValue = reference.getAttribute(ariaAttributeName)
 
     const clearAriaAttribute = () => {
       if (existingAriaValue) {
@@ -52,17 +67,13 @@ export const TooltipChildren = ({
       clearAriaAttribute()
     }
 
-    if (reference === tooltipWrapperRef.current && tooltipWrapperRef.current.tabIndex !== tabIndex) {
-      tooltipWrapperRef.current.tabIndex = tabIndex
-    }
-
     return clearAriaAttribute
   }, [tooltip.refs, tabIndex, ariaAttributeName, ariaAttributeValue])
 
   if (typeof children === 'function') {
     return children({
       ...eventHandlers,
-      [ariaAttributeName]: ariaAttributeValue,
+      ...(ariaAttributeName ? { [ariaAttributeName]: ariaAttributeValue } : {}),
       ref: node => {
         tooltip.refs.setReference(node)
       },
