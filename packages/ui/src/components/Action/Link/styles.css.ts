@@ -7,6 +7,26 @@ import { globalAlertStyle } from '../../Feedback/GlobalAlert/styles.css'
 
 const TRANSITION_DURATION = 250
 
+function getOutlineColor(sentiment: LinkSentiment, prominence: LinkProminence) {
+  if (prominence === 'strong' && sentiment === 'neutral') {
+    return theme.colors.other.monochrome.black.border
+  }
+
+  if (prominence === 'strong' && sentiment === 'warning') {
+    return theme.colors.warning.border
+  }
+
+  if (prominence === 'strong') {
+    return theme.colors.other.monochrome.white.border
+  }
+
+  if (sentiment === 'neutral' && prominence === 'default') {
+    return theme.colors.neutral.borderStronger
+  }
+
+  return theme.colors[sentiment].border
+}
+
 function getLinkStyle(sentiment: LinkSentiment, prominence: LinkProminence) {
   if (prominence === 'stronger' && sentiment === 'neutral') {
     return {
@@ -15,6 +35,11 @@ function getLinkStyle(sentiment: LinkSentiment, prominence: LinkProminence) {
         '&:hover, &:focus': {
           color: theme.colors.neutral.textStrongerHover,
         },
+        '&:focus-visible': {
+          outline: `2px solid ${theme.colors.other.monochrome.white.border}`,
+          borderRadius: theme.radii.default,
+          outlineOffset: theme.space['0.25'],
+        },
       },
     }
   }
@@ -22,12 +47,18 @@ function getLinkStyle(sentiment: LinkSentiment, prominence: LinkProminence) {
   const definedProminence = prominence === 'strong' ? 'Strong' : ''
   const text = `text${definedProminence}` as const
   const textHover = `text${definedProminence}Hover` as const
+  const outlineColor = getOutlineColor(sentiment, prominence)
 
   return {
     color: theme.colors[sentiment][text] ?? theme.colors.neutral.text,
     selectors: {
       '&:hover, &:focus': {
         color: theme.colors[sentiment][textHover],
+      },
+      '&:focus-visible': {
+        borderRadius: theme.radii.default,
+        outline: `2px solid ${outlineColor}`,
+        outlineOffset: theme.space[0.25],
       },
     },
   }
@@ -58,7 +89,7 @@ const link = recipe({
     position: 'relative',
     cursor: 'pointer',
     selectors: {
-      '&:hover, &:focus, &:active': {
+      '&:hover, &:active': {
         textDecoration: 'underline',
       },
       '&:active': {
