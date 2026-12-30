@@ -1,8 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { Stack } from '../../components/Layout/Stack'
+import type { CommonProps } from '../../types'
 import rating1 from './assets/1-5.svg'
 import rating1NS from './assets/1-5NB.svg'
 import rating2 from './assets/2-5.svg'
@@ -45,12 +45,9 @@ const ratings = [
 
 type Value = (typeof ratings)[number]['value']
 
-type CustomerSatisfactionProps = {
+type CustomerSatisfactionProps = CommonProps & {
   value: Value
   onChange: (rating: Value) => void
-  'data-testid'?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export const CustomerSatisfaction = ({
@@ -58,13 +55,21 @@ export const CustomerSatisfaction = ({
   onChange,
   'data-testid': dataTestId,
   className,
+  id,
   style,
 }: CustomerSatisfactionProps) => {
   const [hoveredValue, setHoveredValue] = useState(0)
   const isHappy = useMemo(() => value > ratings.length / 2, [value])
 
   return (
-    <Stack className={className} data-testid={dataTestId} direction="row" justifyContent="space-between" style={style}>
+    <Stack
+      className={className}
+      data-testid={dataTestId}
+      direction="row"
+      id={id}
+      justifyContent="space-between"
+      style={style}
+    >
       {ratings.map(rating => {
         const isSelected = rating.value === value
         const isOverfly = rating.value <= hoveredValue

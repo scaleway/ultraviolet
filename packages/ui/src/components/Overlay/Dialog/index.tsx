@@ -5,6 +5,7 @@ import { CheckIcon } from '@ultraviolet/icons/CheckIcon'
 import { cn } from '@ultraviolet/utils'
 import { useMemo } from 'react'
 import type { ComponentProps } from 'react'
+import type { CommonProps } from '../../../types'
 import { Bullet } from '../../Badges/Bullet'
 import { Text } from '../../Typography/Text'
 import { Modal } from '../Modal'
@@ -20,26 +21,23 @@ import { dialogStyle } from './styles.css'
 
 const DIALOG_SIZE = 'xsmall'
 
-type DialogProps = Pick<
-  ComponentProps<typeof Modal>,
-  | 'ariaLabel'
-  | 'children'
-  | 'className'
-  | 'data-testid'
-  | 'disclosure'
-  | 'hideOnClickOutside'
-  | 'hideOnEsc'
-  | 'id'
-  | 'isClosable'
-  | 'onBeforeClose'
-  | 'onClose'
-  | 'open'
-  | 'placement'
-  | 'style'
-> & {
-  title: string
-  sentiment: DialogSentiment
-}
+type DialogProps = CommonProps &
+  Pick<
+    ComponentProps<typeof Modal>,
+    | 'ariaLabel'
+    | 'children'
+    | 'disclosure'
+    | 'hideOnClickOutside'
+    | 'hideOnEsc'
+    | 'isClosable'
+    | 'onBeforeClose'
+    | 'onClose'
+    | 'open'
+    | 'placement'
+  > & {
+    title: string
+    sentiment: DialogSentiment
+  }
 
 export const BaseDialog = ({
   ariaLabel,

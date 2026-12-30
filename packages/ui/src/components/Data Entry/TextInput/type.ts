@@ -1,10 +1,9 @@
 import type { InputHTMLAttributes, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import type { TEXTINPUT_SIZE_HEIGHT } from './constants'
 
-export type TextInputProps = {
-  className?: string
+export type TextInputProps = CommonProps & {
   clearable?: boolean
-  'data-testid'?: string
   error?: string | boolean
   helper?: ReactNode
   label?: string
@@ -31,27 +30,25 @@ export type TextInputProps = {
    */
   accessibleLabel?: string
 } & Pick<
-  InputHTMLAttributes<HTMLInputElement>,
-  | 'onFocus'
-  | 'onBlur'
-  | 'name'
-  | 'id'
-  | 'placeholder'
-  | 'aria-labelledby'
-  | 'disabled'
-  | 'readOnly'
-  | 'required'
-  | 'autoFocus'
-  | 'tabIndex'
-  | 'autoComplete'
-  | 'onKeyDown'
-  | 'onKeyUp'
-  | 'role'
-  | 'aria-live'
-  | 'aria-atomic'
-  | 'aria-controls'
-  | 'onChange'
-  | 'style'
-  | 'aria-describedby'
-  | 'onClick'
->
+    InputHTMLAttributes<HTMLInputElement>,
+    | 'onFocus'
+    | 'onBlur'
+    | 'name'
+    | 'placeholder'
+    | 'aria-labelledby'
+    | 'disabled'
+    | 'readOnly'
+    | 'required'
+    | 'autoFocus'
+    | 'tabIndex'
+    | 'autoComplete'
+    | 'onKeyDown'
+    | 'onKeyUp'
+    | 'role'
+    | 'aria-live'
+    | 'aria-atomic'
+    | 'aria-controls'
+    | 'onChange'
+    | 'aria-describedby'
+    | 'onClick'
+  >

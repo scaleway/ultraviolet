@@ -2,7 +2,8 @@
 
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Label } from '../../Typography/Label'
 import { Text } from '../../Typography/Text'
@@ -10,7 +11,7 @@ import type { PROGRESS_BAR_SENTIMENTS } from './constants'
 import { progressBarStyle } from './styles.css'
 import { percentageValue } from './variables.css'
 
-type ProgressBarProps = {
+type ProgressBarProps = CommonProps & {
   sentiment?: (typeof PROGRESS_BAR_SENTIMENTS)[number]
   value?: number
   showProgress?: boolean
@@ -23,11 +24,8 @@ type ProgressBarProps = {
   direction?: 'column' | 'row'
   /** Put ProgressBar in a loading state */
   progress?: boolean
-  className?: string
-  'data-testid'?: string
   'aria-labelledby'?: string
   'aria-label'?: string
-  style?: CSSProperties
 }
 
 /**
@@ -39,6 +37,7 @@ export const ProgressBar = ({
   sentiment = 'primary',
   className,
   'data-testid': dataTestId,
+  id,
   showProgress = false,
   prefix,
   suffix = '%',
@@ -84,6 +83,7 @@ export const ProgressBar = ({
         aria-valuenow={value}
         className={cn(className, progressBarStyle.container({ size }))}
         data-testid={dataTestId}
+        id={id}
         role="progressbar"
         style={style}
       >

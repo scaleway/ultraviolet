@@ -5,6 +5,7 @@ import { CloseIcon } from '@ultraviolet/icons'
 import { cn } from '@ultraviolet/utils'
 import type { RenderProp } from '@ultraviolet/utils'
 import type { ComponentProps, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { CopyButton } from '../../Action/CopyButton'
 import { Link } from '../../Action/Link'
@@ -15,7 +16,7 @@ import { Tag } from '../Tag'
 import { tagStyle } from '../Tag/styles.css'
 import { tagLinkStyle } from './styles.css'
 
-type TagLinkProps = {
+type TagLinkProps = CommonProps & {
   link: string
   prefixText: string
   prefixIcon?: ReactNode
@@ -23,9 +24,9 @@ type TagLinkProps = {
   /** Set loading state with loading text to display next to the loader */
   loading?: string
 } & Pick<
-  ComponentProps<typeof Tag>,
-  'className' | 'copiable' | 'data-testid' | 'onClose' | 'style' | 'variant' | 'isLoading'
-> &
+    ComponentProps<typeof Tag>,
+    'className' | 'copiable' | 'data-testid' | 'id' | 'onClose' | 'style' | 'variant' | 'isLoading'
+  > &
   Pick<ComponentProps<typeof CopyButton>, 'copiedText' | 'copyText' | 'onCopy'> &
   XOR<
     [
@@ -61,6 +62,7 @@ export const TagLink = ({
   renderLink,
   copiable = false,
   'data-testid': dataTestid,
+  id,
   onClose,
   sentiment = 'primary',
   style,
@@ -81,6 +83,7 @@ export const TagLink = ({
       variant={variant === 'code' ? 'code' : 'caption'}
       sentiment={sentiment}
       data-testid={dataTestid}
+      id={id}
       style={style}
     >
       <Stack

@@ -24,6 +24,7 @@ export const Filters = <V extends AnyObject>({
   components,
   labels,
   className,
+  id,
 }: FiltersProps<V>) => (
   <FiltersProvider
     defaultValues={defaultValues}
@@ -32,7 +33,14 @@ export const Filters = <V extends AnyObject>({
     onSubmit={onSubmit}
     onDrawerOpen={onDrawerOpen}
   >
-    <FiltersMainRow config={config} components={components} labels={labels} layout={layout} className={className} />
+    <FiltersMainRow
+      config={config}
+      components={components}
+      labels={labels}
+      layout={layout}
+      className={className}
+      id={id}
+    />
     {hasFullDrawerLabels(labels) ? <FiltersDrawer config={config} components={components} labels={labels} /> : null}
   </FiltersProvider>
 )

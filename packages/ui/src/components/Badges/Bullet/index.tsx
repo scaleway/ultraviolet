@@ -1,16 +1,16 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 import type { SENTIMENTS } from '../../../theme'
+import type { CommonProps } from '../../../types'
 import { Tooltip } from '../../Overlay/Tooltip'
 import type { PROMINENCES, SIZES } from './constants'
 import { bulletStyle } from './styles.css'
 
 type ProminenceType = keyof typeof PROMINENCES
 
-type BulletProps = {
-  className?: string
+type BulletProps = CommonProps & {
   size?: keyof typeof SIZES
   /**
    * @deprecated use `tooltipLabel` instead.
@@ -22,11 +22,9 @@ type BulletProps = {
   tooltipLabel?: string
   tooltipBaseId?: string
   sentiment?: (typeof SENTIMENTS)[number]
-  'data-testid'?: string
   prominence?: ProminenceType
   children?: ReactNode
   disabled?: boolean
-  style?: CSSProperties
 } & Pick<HTMLAttributes<HTMLDivElement>, 'aria-hidden'>
 
 /**
@@ -40,6 +38,7 @@ export const Bullet = ({
   tooltipLabel,
   tooltipBaseId,
   'data-testid': dataTestId,
+  id,
   prominence = 'default',
   children,
   disabled,
@@ -53,6 +52,7 @@ export const Bullet = ({
       <div
         className={cn(className, bulletStyle.bullet({ disabled, prominence, sentiment, size }))}
         data-testid={dataTestId}
+        id={id}
         style={style}
         aria-hidden={ariaHidden}
       >

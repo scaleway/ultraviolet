@@ -4,7 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import { forwardRef, useId } from 'react'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
-import type { BaseFormComponentProps, CheckboxLabelProp } from '../../../types'
+import type { BaseFormComponentProps, CheckboxLabelProp, CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Description } from '../../Typography/Description'
@@ -12,7 +12,8 @@ import { Text } from '../../Typography/Text'
 import { CheckboxIconContainer } from './CheckboxIconContainer'
 import { checkboxStyle } from './styles.css'
 
-type CheckboxProps = BaseFormComponentProps<HTMLInputElement> &
+type CheckboxProps = CommonProps &
+  BaseFormComponentProps<HTMLInputElement> &
   CheckboxLabelProp & {
     error?: ReactNode
     checked?: boolean | 'indeterminate'

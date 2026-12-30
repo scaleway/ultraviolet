@@ -2,7 +2,8 @@
 
 import { cn } from '@ultraviolet/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { ChangeEvent, ChangeEventHandler, CSSProperties, FocusEventHandler, ReactNode } from 'react'
+import type { ChangeEvent, ChangeEventHandler, FocusEventHandler, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { FOCUS_OVERLAY_SCALE_RATIO } from './constant'
@@ -12,7 +13,7 @@ import { SwitchButtonContext } from './SwitchButtonContext'
 import type { RefOptionType } from './SwitchButtonContext'
 import { switchButtonStyle } from './styles.css'
 
-type SwitchButtonProps = {
+type SwitchButtonProps = CommonProps & {
   name?: string
   children: ReactNode
   onBlur?: FocusEventHandler<HTMLInputElement>
@@ -20,11 +21,8 @@ type SwitchButtonProps = {
   onFocus?: FocusEventHandler<HTMLInputElement>
   tooltip?: string
   value: string
-  className?: string
-  'data-testid'?: string
   size?: 'small' | 'medium'
   sentiment?: 'primary' | 'neutral'
-  style?: CSSProperties
 }
 
 /**
@@ -40,6 +38,7 @@ export const SwitchButton = ({
   sentiment = 'primary',
   tooltip,
   className,
+  id,
   children,
   'data-testid': dataTestId,
   style,
@@ -143,6 +142,7 @@ export const SwitchButton = ({
           className={cn(className, switchButtonStyle.container[size])}
           data-testid={dataTestId}
           direction="row"
+          id={id}
           tabIndex={tooltip ? 0 : undefined}
           onMouseDown={event => {
             const rect = event.currentTarget.getBoundingClientRect()

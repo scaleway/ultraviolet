@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
-import type { BaseFormComponentProps } from '../../../types'
+import type { BaseFormComponentProps, CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Description } from '../../Typography/Description'
 import { Label } from '../../Typography/Label'
@@ -29,18 +29,19 @@ export type Time = {
   period?: string
 }
 
-type TimeInputProps = BaseFormComponentProps & {
-  placeholder?: Time
-  readOnly?: boolean
-  value?: Date | null
-  clearable?: boolean
-  labelDescription?: ReactNode
-  error?: boolean | string
-  onChange?: (value: Date | undefined, valuePeriod?: string) => void
-  size?: 'small' | 'medium' | 'large'
-  timeFormat?: 12 | 24
-  'aria-describedby'?: string
-}
+type TimeInputProps = CommonProps &
+  BaseFormComponentProps & {
+    placeholder?: Time
+    readOnly?: boolean
+    value?: Date | null
+    clearable?: boolean
+    labelDescription?: ReactNode
+    error?: boolean | string
+    onChange?: (value: Date | undefined, valuePeriod?: string) => void
+    size?: 'small' | 'medium' | 'large'
+    timeFormat?: 12 | 24
+    'aria-describedby'?: string
+  }
 
 /**
  * A time input component that allows users to type a time in a 24 or 12-hour format.

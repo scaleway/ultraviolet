@@ -20,12 +20,13 @@ export const Label = ({
   disabled,
   style,
   className,
+  'data-testid': dataTestId,
 }: LabelProps) => {
-  const labelProps = { as, disabled, htmlFor, id, required, sentiment, size, style }
+  const labelProps = { as, disabled, htmlFor, id, required, sentiment, size, style, 'data-testid': dataTestId }
 
   if (labelDescription) {
     return (
-      <Stack alignItems="center" className={className} direction="row" gap="1">
+      <Stack alignItems="center" className={className} data-testid={dataTestId} direction="row" gap="1">
         <LabelRequiredOrNot {...labelProps}>{children}</LabelRequiredOrNot>
         {typeof labelDescription === 'string' ? (
           <Text as="span" variant="bodySmall">

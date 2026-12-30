@@ -1,7 +1,7 @@
 'use client'
 
 import { assignInlineVars } from '@vanilla-extract/dynamic'
-import type { CSSProperties } from 'react'
+import type { CommonProps } from '../../../types'
 import { Text } from '../../Typography/Text'
 import { colorMeter, meterStyle } from './styles.css'
 
@@ -16,17 +16,13 @@ type Strength = {
   text: string
 }
 
-type PasswordStrengthMeterProps = {
+type PasswordStrengthMeterProps = CommonProps & {
   /**
    * Strength is used for defining different color and text associated with it.
    */
   strength: Strength[]
   title: string
   value: number
-  className?: string
-  'data-testid'?: string
-  id?: string
-  style?: CSSProperties
 }
 
 /**

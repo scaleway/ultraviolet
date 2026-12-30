@@ -1,4 +1,5 @@
 import type { ComponentProps, DispatchWithoutAction, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import type { Popup } from '../../Overlay/Popup'
 import type { TextInput } from '../TextInput'
 import type { KeyGroup } from './KeyGroup'
@@ -11,7 +12,7 @@ type ChildrenProps = {
 
 export type SearchBarChildrenFunctionProps = ({ searchTerms, isOpen, toggleIsOpen }: ChildrenProps) => ReactNode
 
-export type SearchInputProps = {
+export type SearchInputProps = CommonProps & {
   popupPlacement?: ComponentProps<typeof Popup.Panel>['placement']
   /**
    * Close the results panel when the search string is shorter than the threshold.
@@ -28,6 +29,6 @@ export type SearchInputProps = {
   shortcut?: boolean | ComponentProps<typeof KeyGroup>['keys']
   className?: string
 } & Omit<
-  ComponentProps<typeof TextInput>,
-  'prefix' | 'suffix' | 'clearable' | 'success' | 'onRandomize' | 'onChange' | 'type' | 'onChangeValue' | 'helper'
->
+    ComponentProps<typeof TextInput>,
+    'prefix' | 'suffix' | 'clearable' | 'success' | 'onRandomize' | 'onChange' | 'type' | 'onChangeValue' | 'helper'
+  >

@@ -4,6 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { useId, useMemo } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Row } from '../../Layout/Row'
 import { Stack } from '../../Layout/Stack'
 import { Description } from '../../Typography/Description'
@@ -12,11 +13,10 @@ import { SelectableCardGroupContext } from './Context'
 import { CardSelectableCard } from './SingleCard'
 import { selectableCardGroupStyle } from './styles.css'
 
-type SelectableCardGroupProps = {
+type SelectableCardGroupProps = CommonProps & {
   legend?: string
   legendDescription?: ReactNode
   value: string | number | (string | number)[]
-  className?: string
   helper?: ReactNode
   error?: ReactNode
   columns?: number
@@ -37,6 +37,7 @@ const SelectableCardGroupComponent = ({
   legendDescription,
   value,
   className,
+  id,
   helper,
   error,
   columns = 1,
@@ -47,6 +48,8 @@ const SelectableCardGroupComponent = ({
   type,
   size = 'large',
   showTick = false,
+  style,
+  'data-testid': dataTestId,
   'aria-describedby': ariaDescribedBy,
 }: SelectableCardGroupProps) => {
   const contextValue = useMemo(
@@ -69,6 +72,9 @@ const SelectableCardGroupComponent = ({
       <Stack gap={0.5}>
         <fieldset
           className={cn(className, selectableCardGroupStyle.fieldset)}
+          data-testid={dataTestId}
+          id={id}
+          style={style}
           aria-describedby={ariaDescribedBy || (hasHelperText(helper, error) ? helperId : undefined)}
         >
           <Stack gap={0.5}>

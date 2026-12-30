@@ -2,8 +2,9 @@
 
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { Color } from '../../../theme'
+import type { CommonProps } from '../../../types'
 import { useColumnProvider } from '../List/ColumnProvider'
 import { useTableContext } from './TableContext'
 import { tableStyle } from './styles.css'
@@ -11,17 +12,25 @@ import { maxWidthCell, minWidthCell, widthCell } from './variables.css'
 
 type Align = 'left' | 'center' | 'right'
 
-type CellProps = {
+type CellProps = CommonProps & {
   children?: ReactNode
-  className?: string
   colSpan?: number
   rowSpan?: number
   sentiment?: Color
   align?: Align
-  style?: CSSProperties
 }
 
-export const Cell = ({ children, className, colSpan, rowSpan, sentiment, align = 'left', style }: CellProps) => {
+export const Cell = ({
+  children,
+  className,
+  colSpan,
+  rowSpan,
+  sentiment,
+  align = 'left',
+  id,
+  'data-testid': dataTestId,
+  style,
+}: CellProps) => {
   const context = useColumnProvider()
   const { size } = useTableContext()
 
@@ -31,6 +40,8 @@ export const Cell = ({ children, className, colSpan, rowSpan, sentiment, align =
       className={cn(className, tableStyle.cell({ align, sentiment, size }))}
       colSpan={colSpan}
       rowSpan={rowSpan}
+      data-testid={dataTestId}
+      id={id}
       style={{
         ...assignInlineVars({
           [widthCell]: context?.width ?? 'auto',

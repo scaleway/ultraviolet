@@ -8,12 +8,13 @@ import { Card } from '../../components/Layout/Card'
 import { Row } from '../../components/Layout/Row'
 import { Stack } from '../../components/Layout/Stack'
 import { Text } from '../../components/Typography/Text'
+import type { CommonProps } from '../../types'
 import { Data } from './helper'
 import { SteppedList } from './Step'
 import { SteppedListContent } from './SteppedListContent'
 import { steppedListCardStyle } from './styles.css'
 
-type SteppedListContainerProps = {
+type SteppedListContainerProps = CommonProps & {
   /**
    * Title of the section, introduces the feature.
    */
@@ -31,39 +32,39 @@ type SteppedListContainerProps = {
    */
   onClickHide?: () => void
 } & (
-  | {
-      /**
-       * Show the toggle option
-       */
-      showToggleOption: false
-      hideTooltipText?: never
-      hideText?: never
-      showText?: never
-      showTooltipText?: never
-    }
-  | {
-      /**
-       * Show the toggle option
-       */
-      showToggleOption?: true
-      /**
-       * Text of the tooltip on the hide button
-       */
-      hideTooltipText?: string
-      /**
-       * Text of the "hide" button
-       */
-      hideText?: string
-      /**
-       * Text of the "show" button
-       */
-      showText?: string
-      /**
-       * Text of tooltip on the "show" button
-       */
-      showTooltipText?: string
-    }
-)
+    | {
+        /**
+         * Show the toggle option
+         */
+        showToggleOption: false
+        hideTooltipText?: never
+        hideText?: never
+        showText?: never
+        showTooltipText?: never
+      }
+    | {
+        /**
+         * Show the toggle option
+         */
+        showToggleOption?: true
+        /**
+         * Text of the tooltip on the hide button
+         */
+        hideTooltipText?: string
+        /**
+         * Text of the "hide" button
+         */
+        hideText?: string
+        /**
+         * Text of the "show" button
+         */
+        showText?: string
+        /**
+         * Text of tooltip on the "show" button
+         */
+        showTooltipText?: string
+      }
+  )
 
 /**
  * SteppedListCard is a component created for guiding users through steps in a structured and linear manner.
@@ -71,6 +72,7 @@ type SteppedListContainerProps = {
  */
 const SteppedListCard = ({
   header,
+  id,
   showToggleOption = true,
   hideTooltipText,
   hideText = 'Hide',
@@ -79,6 +81,9 @@ const SteppedListCard = ({
   children,
   steps,
   onClickHide,
+  className,
+  style,
+  'data-testid': dataTestId,
 }: SteppedListContainerProps) => {
   const numberOfSteps = Children.count(children)
   const [currentStep, setCurrentStep] = useState(1)
@@ -108,7 +113,7 @@ const SteppedListCard = ({
 
   return (
     <Data.Provider value={values}>
-      <Stack gap={2} width="100%">
+      <Stack gap={2} id={id} width="100%" className={className} data-testid={dataTestId} style={style}>
         <Stack alignItems="center" direction="row" justifyContent="space-between">
           {typeof header === 'string' ? (
             <Text as="h3" variant="heading">

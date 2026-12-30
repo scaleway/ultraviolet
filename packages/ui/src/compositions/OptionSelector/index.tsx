@@ -41,6 +41,7 @@ const makeSelectInputOptions = (options: SelectorOption[]): ComponentProps<typeo
  */
 export const OptionSelector = ({
   className,
+  id,
   style,
   'data-testid': dataTestId,
   firstSelector,
@@ -124,6 +125,7 @@ export const OptionSelector = ({
       aria-label={ariaLabel}
       className={cn(className, optionSelectorStyle.wrapper({ direction }))}
       data-testid={dataTestId}
+      id={id}
       name={name}
       style={style}
     >

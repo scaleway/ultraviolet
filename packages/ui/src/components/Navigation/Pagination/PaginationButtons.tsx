@@ -25,6 +25,7 @@ type PaginationButtonsProps = {
   pageCount: number
   pageTabCount: number
   className?: string
+  id?: string
   'data-testid'?: string
   hideFirstPage?: boolean
   hideLastPage?: boolean
@@ -42,6 +43,7 @@ export const PaginationButtons = ({
   pageTabCount,
   'data-testid': dataTestId,
   className,
+  id,
   hideFirstPage,
   hideLastPage,
   isSmall,
@@ -90,7 +92,7 @@ export const PaginationButtons = ({
   )
 
   return (
-    <Stack className={className} data-testid={dataTestId} direction="row">
+    <Stack className={className} data-testid={dataTestId} direction="row" id={id}>
       <Stack gap={1}>
         <Button
           accessibleLabel="Back"

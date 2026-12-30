@@ -3,9 +3,10 @@
 import { useMemo } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 import { canDisplay } from '../../../helpers/hasHelperText'
+import type { CommonProps } from '../../../types'
 import { Text } from '../Text'
 
-export type DescriptionProps = {
+export type DescriptionProps = CommonProps & {
   helper?: ReactNode
   success?: string | boolean
   error?: ReactNode
@@ -25,6 +26,7 @@ export const Description = ({
   error,
   style,
   className,
+  'data-testid': dataTestId,
 }: DescriptionProps) => {
   const hasTextError = typeof error === 'string' || canDisplay(error)
   const hasTextSuccess = typeof success === 'string'
@@ -63,6 +65,7 @@ export const Description = ({
       disabled={disabled}
       style={style}
       className={className}
+      data-testid={dataTestId}
       id={id}
     >
       {computedContent}

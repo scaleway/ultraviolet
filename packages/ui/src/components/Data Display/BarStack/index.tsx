@@ -3,7 +3,8 @@
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { useMemo, useState } from 'react'
-import type { CSSProperties, KeyboardEventHandler, MouseEventHandler, ReactNode } from 'react'
+import type { KeyboardEventHandler, MouseEventHandler, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Label } from '../../Typography/Label'
@@ -94,14 +95,11 @@ type BarProps = {
   tooltip?: ReactNode
 }
 
-type BarStackProps = {
+type BarStackProps = CommonProps & {
   data: BarProps[]
   total?: number
-  className?: string
-  'data-testid'?: string
   label?: string
   labelInformation?: ReactNode
-  style?: CSSProperties
   /**
    * Whether to add a legend inside or outside the chart
    */
@@ -116,6 +114,7 @@ export const BarStack = ({
   data,
   total,
   className,
+  id,
   'data-testid': dataTestId,
   style,
   label,
@@ -140,7 +139,7 @@ export const BarStack = ({
         ) : (
           <Label>{label}</Label>
         )}
-        <div className={cn(className, barStackStyle.container)} data-testid={dataTestId} style={style}>
+        <div className={cn(className, barStackStyle.container)} data-testid={dataTestId} id={id} style={style}>
           {data.map(
             ({
               id,

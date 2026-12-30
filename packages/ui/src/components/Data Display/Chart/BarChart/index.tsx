@@ -5,16 +5,17 @@ import type { BarDatum, BarSvgProps, BarTooltipProps } from '@nivo/bar'
 import type { Box, DatumValue, ValueFormat } from '@nivo/core'
 import { theme } from '@ultraviolet/themes'
 import { useCallback } from 'react'
-import type { ComponentProps, CSSProperties } from 'react'
+import type { ComponentProps } from 'react'
 import { getLegendColor } from '../../../../helpers/legend'
 import { getNivoTheme } from '../../../../helpers/nivoTheme'
+import type { CommonProps } from '../../../../types'
 import { BarChartTooltip } from './Tooltip'
 
 type Formatter = ValueFormat<DatumValue>
 
 type TickSpec = NonNullable<ComponentProps<typeof ResponsiveBar>['axisBottom']>['tickValues']
 
-type BarChartProps = {
+type BarChartProps = CommonProps & {
   height?: string | number
   margin?: Box
   data?: BarDatum[]
@@ -22,14 +23,11 @@ type BarChartProps = {
   pointFormatters?: Partial<Record<'x' | 'y', Formatter>>
   tickValues?: Partial<Record<'bottom' | 'left' | 'right' | 'top', TickSpec>>
   keys?: string[]
-  className?: string
   tooltipFunction?: (props: BarTooltipProps<BarDatum>) => ComponentProps<typeof BarChartTooltip>
   chartProps?: Partial<BarSvgProps<BarDatum>> & {
     minValue?: number
     maxValue?: number
   }
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 const DEFAULT_MARGIN = { bottom: 50, left: 60, right: 25, top: 50 }
@@ -52,6 +50,7 @@ export const BarChart = ({
   tooltipFunction,
   chartProps,
   className,
+  id,
   'data-testid': dataTestId,
   style,
 }: BarChartProps) => {
@@ -65,7 +64,7 @@ export const BarChart = ({
   )
 
   return (
-    <div className={className} data-testid={dataTestId} style={{ height, ...style }}>
+    <div className={className} data-testid={dataTestId} id={id} style={{ height, ...style }}>
       <ResponsiveBar
         axisBottom={{
           format: axisFormatters?.bottom,

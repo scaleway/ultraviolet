@@ -3,17 +3,19 @@
 import type { Box } from '@nivo/core'
 import { Pie } from '@nivo/pie'
 import { theme } from '@ultraviolet/themes'
+import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { useCallback, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { getLegendColor } from '../../../../helpers/legend'
 import { getNivoTheme } from '../../../../helpers/nivoTheme'
+import type { CommonProps } from '../../../../types'
 import { Text } from '../../../Typography/Text'
 import { Legends } from './Legends'
 import type { Data } from './types'
 import { heightContainerPie, pieChartStyle } from './styles.css'
 
-type PieChartProps = {
+type PieChartProps = CommonProps & {
   chartProps?: Record<string, unknown>
   data?: Data[]
   height?: number
@@ -23,7 +25,6 @@ type PieChartProps = {
   content?: ReactNode
   withLegend?: boolean
   margin?: Box
-  style?: CSSProperties
 }
 
 const DEFAULT_CHARTPROPS = {}
@@ -44,7 +45,10 @@ export const PieChart = ({
   withLegend = false,
   margin = DEFAULT_MARGIN,
   chartProps = DEFAULT_CHARTPROPS,
+  className,
+  id,
   style,
+  'data-testid': dataTestId,
 }: PieChartProps) => {
   const [currentFocusIndex, setCurrentFocusIndex] = useState<string>()
   const emptyTooltip = useCallback(() => <span />, [])
@@ -54,7 +58,9 @@ export const PieChart = ({
 
   return (
     <div
-      className={pieChartStyle.container}
+      className={cn(className, pieChartStyle.container)}
+      data-testid={dataTestId}
+      id={id}
       style={{
         ...assignInlineVars({
           [heightContainerPie]: height ? `${height}px` : '',

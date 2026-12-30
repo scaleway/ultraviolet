@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 
-type DefaultProps = {
+type DefaultProps = CommonProps & {
   /**
    * Slider name
    */
@@ -71,8 +72,7 @@ type DefaultProps = {
    * @deprecated Use `accessibleLabel` instead.
    */
   'aria-label'?: string
-  'data-testid'?: string
-} & Pick<HTMLAttributes<HTMLInputElement>, 'id' | 'onBlur' | 'onFocus' | 'className' | 'style' | 'aria-describedby'>
+} & Pick<HTMLAttributes<HTMLInputElement>, 'onBlur' | 'onFocus' | 'aria-describedby'>
 
 type SingleProps = {
   /**

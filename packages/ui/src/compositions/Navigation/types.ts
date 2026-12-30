@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../types'
 
 export type DragNDropData = {
   index: number
@@ -20,7 +21,7 @@ export type PinUnPinType = {
   totalPinned?: string[]
 }
 
-export type NavigationProps = {
+export type NavigationProps = CommonProps & {
   children: ReactNode
   /**
    * The logo to be displayed in header of the navigation
@@ -33,14 +34,10 @@ export type NavigationProps = {
    * This function is called when resize occur using the vertical bar on the left of the navigation.
    */
   onWidthResize?: (width: number) => void
-  id?: string
-  className?: string
   /**
    * This function will be called when the user toggle the expand/collapse button or with the slider.
    */
   onToggleExpand?: (expanded: boolean) => void
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 export type ItemType = 'default' | 'pinned' | 'pinnedGroup'

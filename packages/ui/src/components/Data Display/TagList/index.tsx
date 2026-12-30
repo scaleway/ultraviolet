@@ -2,7 +2,8 @@
 
 import { cn, shuffle } from '@ultraviolet/utils'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Tag } from '../../Badges/Tag'
 import { Popover } from '../../Overlay/Popover'
 import { DEFAULT_POPOVER_MAX_HEIGHT, TAGS_GAP_PX } from './constant'
@@ -12,7 +13,7 @@ type TagKeyValue = { key: string; value: string }
 type TagIcon = { label: string; icon: ReactNode }
 export type TagType = string | TagKeyValue | TagIcon
 
-type TagListProps = {
+type TagListProps = CommonProps & {
   /**
    * Maximum character length of all tags before hiding them into a popover.
    */
@@ -40,9 +41,6 @@ type TagListProps = {
    * @default 12.5rem
    */
   popoverMaxHeight?: ComponentProps<typeof Popover>['maxHeight']
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 } & Pick<ComponentProps<typeof Tag>, 'copiable' | 'copyText' | 'copiedText' | 'variant' | 'sentiment'>
 
 const DEFAULT_TAGS: TagListProps['tags'] = []
@@ -98,6 +96,7 @@ export const TagList = ({
   sentiment = 'neutral',
   variant = 'default',
   className,
+  id,
   'data-testid': dataTestId,
   style,
 }: TagListProps) => {
@@ -234,7 +233,13 @@ export const TagList = ({
   }
 
   return (
-    <div className={cn(className, tagListStyle.container)} data-testid={dataTestId} ref={containerRef} style={style}>
+    <div
+      className={cn(className, tagListStyle.container)}
+      data-testid={dataTestId}
+      id={id}
+      ref={containerRef}
+      style={style}
+    >
       <div
         className={cn(tagListStyle.tagContainer({ multiline }))}
         data-testid={`${dataTestId ?? 'taglist'}-container`}

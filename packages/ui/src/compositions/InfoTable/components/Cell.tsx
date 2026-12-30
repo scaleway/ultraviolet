@@ -2,25 +2,33 @@
 
 import { cn } from '@ultraviolet/utils'
 import { useContext } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Stack } from '../../../components/Layout/Stack'
 import { Text } from '../../../components/Typography/Text'
 import { isStringOrNumberArray } from '../../../helpers/isStringOrNumberArray'
+import type { CommonProps } from '../../../types'
 import { InfoTableContext } from '../Context'
 import { infoTableStyle } from '../styles.css'
 
-export type CellProps = {
+export type CellProps = CommonProps & {
   children: ReactNode
   title: ReactNode
   multiline?: boolean
-  style?: CSSProperties
 }
 
-export const InfoTableCell = ({ children, title, multiline = false, style }: CellProps) => {
+export const InfoTableCell = ({
+  children,
+  title,
+  multiline = false,
+  style,
+  className,
+  id,
+  'data-testid': dataTestId,
+}: CellProps) => {
   const { size } = useContext(InfoTableContext)
 
   return (
-    <Stack gap="0.5" minWidth="0" style={style} width="100%">
+    <Stack gap="0.5" minWidth="0" style={style} width="100%" className={className} id={id} data-testid={dataTestId}>
       <Text
         as="dt"
         className={infoTableStyle.term}

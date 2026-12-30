@@ -8,6 +8,7 @@ import { useCallback, useRef } from 'react'
 import recursivelyGetChildrenString from '../../../helpers/recursivelyGetChildrenString'
 import { useIsOverflowing } from '../../../hooks/useIsOverflowing'
 import type { ExtendedColor } from '../../../theme'
+import type { CommonProps } from '../../../types'
 import { Tooltip } from '../../Overlay/Tooltip'
 import type { TooltipRenderProps } from '../../Overlay/Tooltip'
 import type { PROMINENCES } from './constants'
@@ -18,8 +19,7 @@ type ProminenceProps = keyof typeof PROMINENCES
 type PlacementProps = CSSProperties['textAlign']
 type WhiteSpaceProps = CSSProperties['whiteSpace']
 
-type TextProps = {
-  className?: string
+type TextProps = CommonProps & {
   children: ReactNode
   placement?: PlacementProps
   variant: TextVariant
@@ -30,17 +30,14 @@ type TextProps = {
   disabled?: boolean
   italic?: boolean
   underline?: boolean
-  id?: string
   dir?: 'ltr' | 'rtl' | 'auto'
   htmlFor?: string
-  'data-testid'?: string
   'aria-hidden'?: boolean
   'aria-live'?: AriaAttributes['aria-live']
   'aria-atomic'?: AriaAttributes['aria-atomic']
   strikeThrough?: boolean
   whiteSpace?: WhiteSpaceProps
   role?: Extract<AriaRole, 'status' | 'alert'>
-  style?: CSSProperties
 }
 
 /**

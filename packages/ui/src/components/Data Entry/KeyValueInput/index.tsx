@@ -21,6 +21,8 @@ const DEFAULT_KEY_VALUE_LIST: KeyValuePair[] = []
 export const KeyValueInput = ({
   style,
   className,
+  id,
+  'data-testid': dataTestId,
   size = 'large',
   disabled,
   required,
@@ -74,7 +76,7 @@ export const KeyValueInput = ({
   }
 
   return (
-    <Stack gap={3} style={style} className={className}>
+    <Stack gap={3} style={style} className={className} id={id} data-testid={dataTestId}>
       {keyvalues.length > 0 ? (
         <Stack gap={3}>
           {keyvalues.map((_, index) => {

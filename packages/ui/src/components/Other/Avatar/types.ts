@@ -1,4 +1,5 @@
-import type { CSSProperties, MouseEvent, ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import type { SENTIMENTS, Size } from './constants'
 
 // This type defines an array of string that should have a length of 0, 1, or 2
@@ -8,14 +9,11 @@ export type SentimentColors = 'primary' | 'neutral' | 'success' | 'danger' | 'wa
 
 export type Shape = 'circle' | 'square'
 
-type CommonProps = {
+type AvatarCommonProps = {
   shape: Shape
   size?: Size
   upload?: boolean
   onClick?: (event?: MouseEvent<HTMLDivElement>) => void
-  className?: string
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 type VariantUser = {
@@ -69,4 +67,6 @@ type VariantColors = {
   children?: never
 }
 
-export type AvatarProps = CommonProps & (VariantImage | VariantIcon | VariantText | VariantColors | VariantUser)
+export type AvatarProps = CommonProps &
+  AvatarCommonProps &
+  (VariantImage | VariantIcon | VariantText | VariantColors | VariantUser)

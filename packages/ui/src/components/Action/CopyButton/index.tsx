@@ -3,23 +3,21 @@
 import { useClipboard } from '@scaleway/use-clipboard'
 import { CheckIcon } from '@ultraviolet/icons/CheckIcon'
 import { CopyContentIcon } from '@ultraviolet/icons/CopyContentIcon'
-import type { ComponentProps, CSSProperties } from 'react'
+import type { ComponentProps } from 'react'
+import type { CommonProps } from '../../../types'
 import { Button } from '../Button'
 
 const COPY_DURATION = 2500
 
-type CopyButtonProps = {
+type CopyButtonProps = CommonProps & {
   size?: 'xsmall' | 'small' | 'medium' | 'large'
   value: string
   copyText?: string
   copiedText?: string
   sentiment?: ComponentProps<typeof Button>['sentiment']
   bordered?: boolean
-  className?: string
-  'data-testid'?: string
   children?: string
   onCopy?: () => void
-  style?: CSSProperties
 }
 
 /**
@@ -33,6 +31,7 @@ export const CopyButton = ({
   sentiment = 'primary',
   bordered,
   className,
+  id,
   children,
   'data-testid': dataTestId,
   onCopy,
@@ -46,6 +45,7 @@ export const CopyButton = ({
     <Button
       className={className}
       data-testid={dataTestId}
+      id={id}
       onClick={() => {
         setCopied()
           .then(() => {

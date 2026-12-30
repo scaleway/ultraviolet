@@ -3,23 +3,21 @@
 import { CloseIcon } from '@ultraviolet/icons/CloseIcon'
 import { cn } from '@ultraviolet/utils'
 import { useReducer } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { Stack } from '../../Layout/Stack'
 import { Text } from '../../Typography/Text'
 import { GlobalAlertLink } from './GlobalAlertLink'
 import { globalAlertStyle } from './styles.css'
 
-type GlobalAlertProps = {
+type GlobalAlertProps = CommonProps & {
   children: ReactNode
   variant?: 'info' | 'danger' | 'promotional'
   onClose?: () => void
   closable?: boolean
-  className?: string
-  'data-testid'?: string
   buttonText?: string
   onClickButton?: () => void
-  style?: CSSProperties
 }
 
 /**
@@ -35,6 +33,7 @@ export const GlobalAlert = ({
   onClickButton,
   className,
   'data-testid': dataTestId,
+  id,
   style,
 }: GlobalAlertProps) => {
   const [opened, toggleOpened] = useReducer(value => !value, true)
@@ -48,6 +47,7 @@ export const GlobalAlert = ({
       alignItems="center"
       className={cn(className, globalAlertStyle.container[variant])}
       data-testid={dataTestId}
+      id={id}
       data-variant={variant}
       direction="row"
       justifyContent="space-between"

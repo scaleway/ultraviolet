@@ -3,13 +3,14 @@
 import { cn } from '@ultraviolet/utils'
 import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, useState } from 'react'
 import type { ComponentProps, HTMLAttributes, ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Tab } from './Tab'
 import { TabMenu } from './TabMenu'
 import { TabMenuItem } from './TabMenuItem'
 import { TabsContext } from './TabsContext'
 import { tabsStyle } from './styles.css'
 
-type TabsProps = {
+type TabsProps = CommonProps & {
   selected?: string | number
   onChange: (data: string | number) => void
   moreDisclosure?: ReactNode

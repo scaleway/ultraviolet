@@ -4,8 +4,9 @@ import { theme } from '@ultraviolet/themes'
 import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { Children, forwardRef, Fragment, isValidElement, useCallback, useEffect, useId, useRef } from 'react'
-import type { CSSProperties, MouseEventHandler, ReactNode, RefObject } from 'react'
+import type { MouseEventHandler, ReactNode, RefObject } from 'react'
 import type { SENTIMENTS, space } from '../../../theme'
+import type { CommonProps } from '../../../types'
 import { Cell } from './Cell'
 import { ColumnProvider } from './ColumnProvider'
 import { ExpandButtonCell } from './ExpandButtonCell'
@@ -14,7 +15,7 @@ import { SelectRowCell } from './SelectRowCell'
 import { listStyle } from './styles.css'
 import { paddingExpandableCell } from './variables.css'
 
-type RowProps = {
+type RowProps = CommonProps & {
   children: ReactNode
   id: string
   expandable?: ReactNode
@@ -25,14 +26,11 @@ type RowProps = {
   disabled?: boolean
   sentiment?: (typeof SENTIMENTS)[number]
   expanded?: boolean
-  className?: string
   /**
    * Define a custom padding for the content in the expandable
    */
   expandablePadding?: keyof typeof space
   highlightAnimation?: boolean
-  'data-testid'?: string
-  style?: CSSProperties
   'data-dragging'?: boolean
   onMouseEnter?: MouseEventHandler<HTMLTableRowElement>
   onMouseLeave?: MouseEventHandler<HTMLTableRowElement>

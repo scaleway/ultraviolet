@@ -4,7 +4,7 @@ import { cn } from '@ultraviolet/utils'
 import { useId, useRef } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
-import type { BaseFormComponentProps } from '../../../types'
+import type { BaseFormComponentProps, CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { VisuallyHidden } from '../../Other/VisuallyHidden'
 import type { Popup } from '../../Overlay/Popup'
@@ -16,125 +16,126 @@ import { SelectInputProvider } from './SelectInputProvider'
 import type { DataType } from './types'
 import { selectInputStyle } from './styles.css'
 
-type SelectInputProps<IsMulti extends undefined | boolean = false> = BaseFormComponentProps<HTMLDivElement> & {
-  /**
-   * Place holder when no value defined
-   */
-  placeholder?: string
-  /**
-   * Whether the component in readOnly
-   */
-  readOnly?: boolean
-  /**
-   * When searchable, placeholder when no value is searched
-   */
-  placeholderSearch?: string
-  /**
-   * Selectable options
-   */
-  options: DataType
-  /**
-   * Message to show when no option available
-   */
-  emptyState?: ReactNode
-  /**
-   * Whether it is possible to clear the search input
-   */
-  clearable?: boolean
-  /**
-   * Size of the input
-   */
-  size?: 'small' | 'medium' | 'large'
-  /**
-   * More information regarding/description ofs the selectInput
-   */
-  labelDescription?: ReactNode
-  /**
-   * Whether option description is on the right of the option or under it
-   */
-  descriptionDirection?: 'row' | 'column'
-  /**
-   * Where to place the additional info prop
-   */
-  optionalInfoPlacement?: 'left' | 'right'
-  /**
-   * To add custom fixed elements at the bottom of the dropdown
-   */
-  footer?: ((closeDropdown: () => void) => ReactNode) | ReactNode
-  /**
-   * Display an error message under the select bar
-   */
-  error?: string | boolean
-  /**
-   * @deprecated This property is automatically enabled when options.length >= 6, if addOption is enabled or if onSearch is provided.
-   * Otherwise, no search bar
-   */
-  searchable?: boolean
-  /**
-   * When searchable, set a combobox to dynamically add an option
-   */
-  addOption?: { text: string; onClick: (searchText: string) => void }
-  /**
-   * When provided, the search bar does not filter the options locally anymore:
-   * it is called with the search value, debounced by 300 milliseconds,
-   * and the consumer is responsible for updating `options` accordingly (e.g. from an async query).
-   * Please wrap that definition in useCallback.
-   */
-  onSearch?: (search: string) => void
-  /**
-   * Display a success message under the select bar
-   */
-  success?: string
-  /**
-   * Load more button to implement lazy loading
-   */
-  loadMore?: ReactNode
-  /**
-   * When the options are loading, display a skeleton
-   */
-  isLoading?: boolean
-  /**
-   * Add a tooltip around the select bar
-   */
-  tooltip?: string
-  /**
-   * Adds an option to select every selectable options
-   */
-  selectAll?: { label: ReactNode; description?: string }
-  /**
-   * When options are group, define a option to select every selectable options of a group
-   */
-  selectAllGroup?: boolean
-  /**
-   * @deprecated alignment is automatic. The prop is ignored
-   */
-  dropdownAlign?: 'start' | 'center'
-  autofocus?: boolean
-  /**
-   * Whether it is possible to select multiple options
-   */
-  multiselect?: IsMulti
-  /**
-   * Default value, must be one of the options
-   */
-  value?: IsMulti extends true ? string[] : string
-  onChange?: IsMulti extends true ? (value: string[]) => void : (value: string) => void
-  /**
-   * Where the popup is portaled. Pass `null` to render inline.
-   * @default the closest `dialog` parent, or document.body
-   */
-  portalTarget?: ComponentProps<typeof Popup.Panel>['portalTarget']
-  /**
-   * Allow to specify a callback called when option dropdown is open
-   * Please wrap that definition in useCallback
-   */
-  onOpen?: () => void
-  groupError?: Record<string, ReactNode>
-  groupEmptyState?: Record<string, ReactNode>
-  /** @deprecated use prop `accessibleLabel` instead */
-  'aria-label'?: string
-  accessibleLabel?: string
-}
+type SelectInputProps<IsMulti extends undefined | boolean = false> = CommonProps &
+  BaseFormComponentProps<HTMLDivElement> & {
+    /**
+     * Place holder when no value defined
+     */
+    placeholder?: string
+    /**
+     * Whether the component in readOnly
+     */
+    readOnly?: boolean
+    /**
+     * When searchable, placeholder when no value is searched
+     */
+    placeholderSearch?: string
+    /**
+     * Selectable options
+     */
+    options: DataType
+    /**
+     * Message to show when no option available
+     */
+    emptyState?: ReactNode
+    /**
+     * Whether it is possible to clear the search input
+     */
+    clearable?: boolean
+    /**
+     * Size of the input
+     */
+    size?: 'small' | 'medium' | 'large'
+    /**
+     * More information regarding/description ofs the selectInput
+     */
+    labelDescription?: ReactNode
+    /**
+     * Whether option description is on the right of the option or under it
+     */
+    descriptionDirection?: 'row' | 'column'
+    /**
+     * Where to place the additional info prop
+     */
+    optionalInfoPlacement?: 'left' | 'right'
+    /**
+     * To add custom fixed elements at the bottom of the dropdown
+     */
+    footer?: ((closeDropdown: () => void) => ReactNode) | ReactNode
+    /**
+     * Display an error message under the select bar
+     */
+    error?: string | boolean
+    /**
+     * @deprecated This property is automatically enabled when options.length >= 6, if addOption is enabled or if onSearch is provided.
+     * Otherwise, no search bar
+     */
+    searchable?: boolean
+    /**
+     * When searchable, set a combobox to dynamically add an option
+     */
+    addOption?: { text: string; onClick: (searchText: string) => void }
+    /**
+     * When provided, the search bar does not filter the options locally anymore:
+     * it is called with the search value, debounced by 300 milliseconds,
+     * and the consumer is responsible for updating `options` accordingly (e.g. from an async query).
+     * Please wrap that definition in useCallback.
+     */
+    onSearch?: (search: string) => void
+    /**
+     * Display a success message under the select bar
+     */
+    success?: string
+    /**
+     * Load more button to implement lazy loading
+     */
+    loadMore?: ReactNode
+    /**
+     * When the options are loading, display a skeleton
+     */
+    isLoading?: boolean
+    /**
+     * Add a tooltip around the select bar
+     */
+    tooltip?: string
+    /**
+     * Adds an option to select every selectable options
+     */
+    selectAll?: { label: ReactNode; description?: string }
+    /**
+     * When options are group, define a option to select every selectable options of a group
+     */
+    selectAllGroup?: boolean
+    /**
+     * @deprecated alignment is automatic. The prop is ignored
+     */
+    dropdownAlign?: 'start' | 'center'
+    autofocus?: boolean
+    /**
+     * Whether it is possible to select multiple options
+     */
+    multiselect?: IsMulti
+    /**
+     * Default value, must be one of the options
+     */
+    value?: IsMulti extends true ? string[] : string
+    onChange?: IsMulti extends true ? (value: string[]) => void : (value: string) => void
+    /**
+     * Where the popup is portaled. Pass `null` to render inline.
+     * @default the closest `dialog` parent, or document.body
+     */
+    portalTarget?: ComponentProps<typeof Popup.Panel>['portalTarget']
+    /**
+     * Allow to specify a callback called when option dropdown is open
+     * Please wrap that definition in useCallback
+     */
+    onOpen?: () => void
+    groupError?: Record<string, ReactNode>
+    groupEmptyState?: Record<string, ReactNode>
+    /** @deprecated use prop `accessibleLabel` instead */
+    'aria-label'?: string
+    accessibleLabel?: string
+  }
 
 /**
  * SelectInput component is used to select one or many elements from a selection.

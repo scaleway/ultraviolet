@@ -6,7 +6,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic'
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { hasHelperText } from '../../../helpers/hasHelperText'
-import type { BaseFormComponentProps, LabelProps } from '../../../types'
+import type { BaseFormComponentProps, CommonProps, LabelProps } from '../../../types'
 import { Button } from '../../Action/Button'
 import { SIZE_HEIGHT as buttonSizeHeight } from '../../Action/Button/constants'
 import { Stack } from '../../Layout/Stack'
@@ -17,7 +17,8 @@ import { SuccessErrorIcon } from './Icon'
 import { Notice } from './Notice'
 import { paddingRightVar, textAreaStyle } from './styles.css'
 
-type TextAreaProps = BaseFormComponentProps<HTMLTextAreaElement> &
+type TextAreaProps = CommonProps &
+  BaseFormComponentProps<HTMLTextAreaElement> &
   LabelProps & {
     tabIndex?: number
     value?: string

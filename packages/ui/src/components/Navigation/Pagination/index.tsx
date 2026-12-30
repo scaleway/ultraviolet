@@ -2,15 +2,15 @@
 
 import type { XOR } from '@scaleway/types'
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { useBreakpoints } from '../../../hooks/useBreakpoint'
+import type { CommonProps } from '../../../types'
 import { Stack } from '../../Layout/Stack'
 import { PaginationButtons } from './PaginationButtons'
 import type { PaginationRenderLink } from './PaginationButtons'
 import { PerPage } from './PerPage'
 import { paginationStyle } from './styles.css'
 
-type PaginationProps = {
+type PaginationProps = CommonProps & {
   /**
     The current page (must be between 1 and pageCount included, otherwhile onChange will be called with a correct value)
   */
@@ -29,42 +29,39 @@ type PaginationProps = {
     Disable all buttons
   */
   disabled?: boolean
-  className?: string
-  style?: CSSProperties
-  'data-testid'?: string
 } & XOR<
-  [
-    {
-      /**
-       * Number of elements to show per page
-       */
-      perPage: number
-      /**
-       * A function that is triggered when perPage changes
-       */
-      onChangePerPage?: (perPage: number) => void
-      /**
-       * defines the localized text to display when "perPage" is defined"
-       */
-      perPageText?: string
-      /**
-       * Defines the localized text to display the number of items in the list
-       */
-      numberOfItemsText?: string
-      /**
-       * Number of items in the list
-       */
-      numberOfItems: number
-      /**
-       * Defines the target element for the perPage dropdown menu
-       */
-      perPagePortalTarget?: HTMLElement
-    },
-    {
-      size?: 'small' | 'medium'
-    },
-  ]
-> &
+    [
+      {
+        /**
+         * Number of elements to show per page
+         */
+        perPage: number
+        /**
+         * A function that is triggered when perPage changes
+         */
+        onChangePerPage?: (perPage: number) => void
+        /**
+         * defines the localized text to display when "perPage" is defined"
+         */
+        perPageText?: string
+        /**
+         * Defines the localized text to display the number of items in the list
+         */
+        numberOfItemsText?: string
+        /**
+         * Number of items in the list
+         */
+        numberOfItems: number
+        /**
+         * Defines the target element for the perPage dropdown menu
+         */
+        perPagePortalTarget?: HTMLElement
+      },
+      {
+        size?: 'small' | 'medium'
+      },
+    ]
+  > &
   XOR<
     [
       {
@@ -110,6 +107,7 @@ export const Pagination = ({
   renderLink,
   pageTabCount,
   className,
+  id,
   perPage,
   onChangePerPage,
   perPageText,
@@ -168,6 +166,7 @@ export const Pagination = ({
         data-testid={dataTestId}
         disabled={disabled}
         hrefBuilder={hrefBuilder}
+        id={id}
         isSmall={breakpoint.small}
         onChange={onChange}
         page={page}

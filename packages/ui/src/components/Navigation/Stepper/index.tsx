@@ -2,12 +2,13 @@
 
 import { cn } from '@ultraviolet/utils'
 import { Children, Fragment, isValidElement } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import { Step } from './Step'
 import { StepperProvider } from './StepperProvider'
 import { stepperStyle } from './styles.css'
 
-type StepperProps = {
+type StepperProps = CommonProps & {
   animated?: boolean
   /**
    * When true, the user can navigate through the steps by clicking on the bullets
@@ -18,12 +19,9 @@ type StepperProps = {
    */
   selected?: number
   children: ReactNode
-  className?: string
   labelPosition?: 'bottom' | 'right'
   size?: 'small' | 'medium'
-  'data-testid'?: string
   separator?: boolean
-  style?: CSSProperties
 }
 
 export const Stepper = ({
@@ -32,6 +30,7 @@ export const Stepper = ({
   selected = 1,
   animated = false,
   className,
+  id,
   labelPosition = 'bottom',
   size = 'medium',
   'data-testid': dataTestId,
@@ -53,6 +52,7 @@ export const Stepper = ({
       <div
         className={cn(className, stepperStyle.container({ labelPosition, separator }))}
         data-testid={dataTestId}
+        id={id}
         style={style}
       >
         {Children.map(cleanChildren, (child, index) => {

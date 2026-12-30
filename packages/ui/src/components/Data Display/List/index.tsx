@@ -2,7 +2,8 @@
 
 import { cn } from '@ultraviolet/utils'
 import { forwardRef } from 'react'
-import type { CSSProperties, Dispatch, ReactNode, RefAttributes, SetStateAction } from 'react'
+import type { Dispatch, ReactNode, RefAttributes, SetStateAction } from 'react'
+import type { CommonProps } from '../../../types'
 import { Cell } from './Cell'
 import { HeaderCell } from './HeaderCell'
 import { HeaderRow } from './HeaderRow'
@@ -15,7 +16,7 @@ import type { ColumnProps } from './types'
 import { listStyle } from './styles.css'
 
 // Note: Get type optional type from omit values of ListContext
-type ListProps = {
+type ListProps = CommonProps & {
   expandable?: boolean
   selectable?: boolean
   columns: ColumnProps[]
@@ -32,8 +33,6 @@ type ListProps = {
    * Action when selection changes (get the list of selected rows)
    */
   onSelectedChange?: Dispatch<SetStateAction<string[]>>
-  className?: string
-  style?: CSSProperties
   colMode: 'strict' | 'flexible' | undefined
 }
 
@@ -59,7 +58,9 @@ const BaseList = forwardRef<HTMLTableElement, NewListProps | LegacyListProps>(
       autoCollapse = false,
       onSelectedChange,
       className,
+      id,
       style,
+      'data-testid': dataTestId,
       colMode = 'flexible',
     },
     ref,
@@ -73,7 +74,7 @@ const BaseList = forwardRef<HTMLTableElement, NewListProps | LegacyListProps>(
       selectable={selectable}
     >
       <TableContainer>
-        <table className={cn(className, listStyle.list)} ref={ref} style={style}>
+        <table className={cn(className, listStyle.list)} data-testid={dataTestId} id={id} ref={ref} style={style}>
           <HeaderRow hasSelectAllColumn={selectable}>
             {columns.map((column, index) => (
               <HeaderCell

@@ -1,5 +1,6 @@
 import type { XOR } from '@scaleway/types'
 import type { DragEvent, InputHTMLAttributes, ReactNode, RefObject } from 'react'
+import type { CommonProps } from '../../../types'
 
 type ChildrenType = ReactNode | ((inputId: string, inputRef: RefObject<HTMLInputElement | null>) => ReactNode)
 
@@ -48,8 +49,7 @@ export type DropzoneVariantProps = {
   bottom?: ReactNode
 }
 
-export type FileInputProps = {
-  className?: string
+export type FileInputProps = CommonProps & {
   labelDescription?: ReactNode
   helper?: ReactNode
   onDrop?: (event: DragEvent<HTMLElement>, acceptedFiles: File[], errorFiles?: ErrorType[]) => void
@@ -58,9 +58,7 @@ export type FileInputProps = {
   defaultFiles?: FilesType[]
   /** When set to true, multiple files can be added */
   multiple?: boolean
-  'data-testid'?: string
   error?: boolean | string
-  id?: string
   disabledDragndrop?: boolean
   onChange?: (files: FileList) => void
   /**
@@ -79,7 +77,7 @@ export type FileInputProps = {
   LabelType &
   Pick<
     InputHTMLAttributes<HTMLInputElement>,
-    'onFocus' | 'onBlur' | 'name' | 'disabled' | 'required' | 'onKeyDown' | 'onKeyUp' | 'style' | 'aria-describedby'
+    'onFocus' | 'onBlur' | 'name' | 'disabled' | 'required' | 'onKeyDown' | 'onKeyUp' | 'aria-describedby'
   >
 
 type LimitType = { limit: number; textLimit: string } | { limit?: never; textLimit?: never }

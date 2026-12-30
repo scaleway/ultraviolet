@@ -1,11 +1,12 @@
-import type { ComponentProps, CSSProperties, Dispatch, JSX, ReactNode, SetStateAction } from 'react'
+import type { ComponentProps, Dispatch, JSX, ReactNode, SetStateAction } from 'react'
 import type { Alert } from '../../components/Feedback/Alert'
 import type { Text } from '../../components/Typography/Text'
+import type { CommonProps } from '../../types'
 import type EstimateCostLocales from './locales/en'
 
 export type LocalesType = Record<keyof typeof EstimateCostLocales, string>
 
-export type EstimateCostProps = {
+export type EstimateCostProps = CommonProps & {
   /**
    * Text to display into an alert on the top of the EstimateCost component.
    */
@@ -111,7 +112,6 @@ export type EstimateCostProps = {
    * To find out all currencies checkout https://en.wikipedia.org/wiki/ISO_4217#List_of_ISO_4217_currency_codes section "Code" of the table.
    */
   currency?: string
-  style?: CSSProperties
   /**
    * Defines the way we display numbers depending on locale (ex: 1,000.00 or 1 000,00).
    * To understand better please read https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#locales

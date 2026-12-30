@@ -51,6 +51,7 @@ export const EstimateCostContent = ({
   style,
   compact,
   backgroundProminence = 'default',
+  id: userId,
 }: EstimateCostProps) => {
   const [ref, inView] = useInView()
   const { formatNumber } = useEstimateCost()
@@ -203,7 +204,7 @@ export const EstimateCostContent = ({
           backgroundProminence={backgroundProminence}
         />
       ) : null}
-      <Stack className={estimateCostStyle.content[compact ? 'compact' : 'default']} gap={2} style={style}>
+      <Stack className={estimateCostStyle.content[compact ? 'compact' : 'default']} gap={2} id={userId} style={style}>
         {hideOverlay ? null : (
           <OverlayComponent
             disableOverlayLeft={disableOverlayLeft}

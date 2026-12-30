@@ -26,6 +26,7 @@ export const Popover = forwardRef(
       onClose,
       className,
       'data-testid': dataTestId,
+      id,
       portalTarget,
       style,
     }: PopoverProps,
@@ -55,6 +56,7 @@ export const Popover = forwardRef(
           placement={finalPlacement}
           portalTarget={portalTarget}
           data-testid={dataTestId}
+          id={id}
           ref={ref}
           focusTrap
           arrow

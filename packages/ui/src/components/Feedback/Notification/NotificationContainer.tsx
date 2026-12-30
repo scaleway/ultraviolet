@@ -1,12 +1,12 @@
 'use client'
 
 import { cn } from '@ultraviolet/utils'
-import type { CSSProperties } from 'react'
 import { ToastContainer as BaseToastContainer, Slide } from 'react-toastify'
 import type { ToastOptions } from 'react-toastify'
+import type { CommonProps } from '../../../types'
 import { notificationStyle } from './styles.css'
 
-type NotificationContainerProps = {
+type NotificationContainerProps = CommonProps & {
   /**
    * Delay (in ms) before the notification autocloses. To disable autoclose, set to false
    */
@@ -24,13 +24,10 @@ type NotificationContainerProps = {
    * Position on the notification container
    */
   position?: ToastOptions['position']
-  'data-testid'?: string
-  className?: string
   /**
    * Give a personalized containerId in case there are multiple notifications with different styled to display
    */
   containerId?: string
-  style?: CSSProperties
 }
 
 export const NotificationContainer = ({

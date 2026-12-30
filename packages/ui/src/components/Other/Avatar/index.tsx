@@ -25,6 +25,7 @@ export const Avatar = ({
   upload,
   onClick,
   className,
+  id,
   children,
   'data-testid': dataTestId,
   style,
@@ -41,6 +42,7 @@ export const Avatar = ({
       className={cn(className, avatarStyle.container({ sentiment, shape, size }))}
       data-has-background={!['user', 'image'].includes(variant)}
       data-testid={dataTestId}
+      id={id}
       onClick={onClick}
       onKeyDown={event => (event.key === ' ' || event.key === 'Enter' ? onClick?.() : null)}
       role={onClick ? 'button' : undefined}

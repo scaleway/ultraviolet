@@ -2,16 +2,15 @@
 
 import { useDebouncedCallback } from '@ultraviolet/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, ElementType, ReactNode, RefObject } from 'react'
+import type { ElementType, ReactNode, RefObject } from 'react'
+import type { CommonProps } from '../../../types'
 import { Loader } from '../../Feedback/Loader'
 
 // This is the distance from the bottom of the scrollable container where the `onLoadMore` function will be called.
 // Change this value if you want increase or decrease the distance from scroll bottom.
 const HEIGHT_THRESHOLD = 100
 
-type InfiniteScrollProps = {
-  className?: string
-  'data-testid'?: string
+type InfiniteScrollProps = CommonProps & {
   /**
    * Function to be called when the user scrolls to the bottom of the stack. If not set the component will passby the children and nothing else.
    */
@@ -28,7 +27,6 @@ type InfiniteScrollProps = {
    * Use this prop to replace the default loader with a custom one.
    */
   loader?: ReactNode
-  id?: string
   /**
    * The element type to render as the container for the InfiniteScroll component.
    */
@@ -38,7 +36,6 @@ type InfiniteScrollProps = {
    * The distance from the bottom of the scrollable container where the `onLoadMore` function will be called.
    */
   heightThreshold?: number
-  style?: CSSProperties
 }
 
 /**

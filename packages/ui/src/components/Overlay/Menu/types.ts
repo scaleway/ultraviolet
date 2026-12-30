@@ -1,5 +1,6 @@
 import type { Placement } from '@floating-ui/react'
-import type { ButtonHTMLAttributes, CSSProperties, ReactElement, ReactNode, RefAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactElement, ReactNode, RefAttributes } from 'react'
+import type { CommonProps } from '../../../types'
 
 type ChildMenuProps = {
   toggle: () => void
@@ -13,18 +14,15 @@ type DisclosureElement =
 
 export type DisclosureProps = { visible: boolean }
 
-export type MenuProps = {
+export type MenuProps = CommonProps & {
   /**
    * @deprecated the panel id is auto-generated.
    */
-  id?: string
   ariaLabel?: string
   children?: ReactNode | (({ toggle }: ChildMenuProps) => ReactNode)
-  className?: string
   disclosure: DisclosureElement
   hasArrow?: boolean
   visible?: boolean
-  'data-testid'?: string
   maxHeight?: string
   /**
    * By default, the portal target is children container or document.body if children is a function. You can override this
@@ -61,5 +59,4 @@ export type MenuProps = {
    * @deprecated the alignment is now included in the placement prop.
    */
   align?: 'start' | 'center'
-  style?: CSSProperties
 }

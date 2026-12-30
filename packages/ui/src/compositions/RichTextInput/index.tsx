@@ -7,29 +7,27 @@ import { cn } from '@ultraviolet/utils'
 import { assignInlineVars } from '@vanilla-extract/dynamic'
 import type { EditorState } from 'prosemirror-state'
 import { useId, useState } from 'react'
-import type { CSSProperties, DOMAttributes, ReactNode } from 'react'
+import type { DOMAttributes, ReactNode } from 'react'
 import { Stack } from '../../components/Layout/Stack'
 import { Description } from '../../components/Typography/Description'
 import { Label } from '../../components/Typography/Label'
 import { hasHelperText } from '../../helpers/hasHelperText'
+import type { CommonProps } from '../../types'
 import { createEditorState, docFromHtml, editorDocToHtml, editorSchema } from './editorCore'
 import { Toolbar } from './Toolbar'
 import { docRegionMaxHeightVar, docRegionMinHeightVar, richTextInputStyle } from './styles.css'
 
 const RICH_TEXT_EDITOR_LINE_HEIGHT_EM = 1.5
 
-export type RichTextInputProps = {
+export type RichTextInputProps = CommonProps & {
   'aria-label'?: string
   'aria-describedby'?: string
-  className?: string
-  'data-testid'?: string
   disabled?: boolean
   readOnly?: boolean
   error?: string
   helper?: ReactNode
   label?: string
   labelDescription?: ReactNode
-  id?: string
   rows?: number
   size?: 'large' | 'medium' | 'small'
   maxRows?: number
@@ -37,7 +35,6 @@ export type RichTextInputProps = {
   onBlur?: DOMAttributes<HTMLElement>['onBlur']
   onChange?: (value: string) => void
   onFocus?: DOMAttributes<HTMLElement>['onFocus']
-  style?: CSSProperties
   success?: string
   value?: string
   showList?: boolean

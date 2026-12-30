@@ -1,8 +1,9 @@
 'use client'
 
 import { theme } from '@ultraviolet/themes'
-import type { CSSProperties } from 'react'
+import { cn } from '@ultraviolet/utils'
 import type { ExtendedColor } from '../../../theme'
+import type { CommonProps } from '../../../types'
 import { SIZES } from './constants'
 import { loaderStyle } from './styles.css'
 
@@ -11,7 +12,7 @@ const VIEWBOX_HEIGHT = 100
 const HALF_VIEWBOX_WIDTH = VIEWBOX_WIDTH / 2
 const HALF_VIEWBOX_HEIGHT = VIEWBOX_HEIGHT / 2
 
-type LoaderProps = {
+type LoaderProps = CommonProps & {
   active?: boolean
   sentiment?: ExtendedColor
   percentage?: number
@@ -20,7 +21,6 @@ type LoaderProps = {
    * Label should be defined for accessibility, to indicate what is loading
    */
   label?: string
-  style?: CSSProperties
 }
 
 /**
@@ -32,6 +32,9 @@ export const Loader = ({
   sentiment = 'primary',
   active = false,
   label = 'Loading',
+  id,
+  className,
+  'data-testid': dataTestId,
   style,
 }: LoaderProps) => {
   const circleRadius = HALF_VIEWBOX_HEIGHT - 8
@@ -45,7 +48,9 @@ export const Loader = ({
       aria-valuemin={0}
       aria-valuenow={percentage}
       aria-valuetext={`${percentage}%`}
-      className={active ? loaderStyle.loader : undefined}
+      className={cn(className, active ? loaderStyle.loader : undefined)}
+      data-testid={dataTestId}
+      id={id}
       role="progressbar"
       style={{
         height: theme.sizing[SIZES[size]],

@@ -1,6 +1,7 @@
-import type { CSSProperties, MouseEventHandler, ReactNode } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
+import type { CommonProps } from '../../types'
 
-export type ContentCardProps = {
+export type ContentCardProps = CommonProps & {
   direction?: 'row' | 'column'
   /**
    * The image to display at the top of the card (if direction is column) or to the left of the card (if direction is row).
@@ -29,6 +30,4 @@ export type ContentCardProps = {
   onClick?: MouseEventHandler<HTMLElement>
   disabled?: boolean
   loading?: boolean
-  className?: string
-  style?: CSSProperties
 }

@@ -1,23 +1,23 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Bullet } from '../../components/Badges/Bullet'
 import { Card } from '../../components/Layout/Card'
 import { Stack } from '../../components/Layout/Stack'
 import { Text } from '../../components/Typography/Text'
+import type { CommonProps } from '../../types'
 import { faqStyle } from './styles.css'
 
-type FAQProps = {
+type FAQProps = CommonProps & {
   description: string
   productIcon?: ReactNode
   illustrationText?: number | string
   notes?: string
   title: string
-  style?: CSSProperties
 }
 
-export const FAQ = ({ productIcon, illustrationText, title, description, notes, style }: FAQProps) => (
-  <Card className={faqStyle.faq} style={style}>
+export const FAQ = ({ productIcon, illustrationText, title, description, notes, style, id }: FAQProps) => (
+  <Card className={faqStyle.faq} id={id} style={style}>
     <Stack direction="row" gap={2}>
       <div>
         {!productIcon && illustrationText ? <Bullet sentiment="primary">{illustrationText.toString()}</Bullet> : null}

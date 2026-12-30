@@ -6,15 +6,16 @@ import type { AllowedValue, LineSeries, LineSvgProps, Point } from '@nivo/line'
 import type { ScaleSpec } from '@nivo/scales'
 import { theme } from '@ultraviolet/themes'
 import { useState } from 'react'
-import type { ComponentProps, CSSProperties } from 'react'
+import type { ComponentProps } from 'react'
 import { getLegendColor } from '../../../../helpers/legend'
 import { getNivoTheme } from '../../../../helpers/nivoTheme'
+import type { CommonProps } from '../../../../types'
 import { CustomLegend } from './CustomLegend'
 import { getMaxChartValue, getMinChartValue } from './helpers'
 import type { Serie } from './helpers'
 import { LineChartTooltip } from './Tooltip'
 
-type LineChartProps = {
+type LineChartProps = CommonProps & {
   height?: string | number
   margin?: NivoBox
   xScale?: ScaleSpec
@@ -30,8 +31,6 @@ type LineChartProps = {
   pointFormatters?: Partial<Record<'x' | 'y', ValueFormat<AllowedValue>>>
   tickValues?: Partial<Record<'bottom' | 'left' | 'right' | 'top', number | string>>
   chartProps?: Partial<LineSvgProps<LineSeries>>
-  'data-testid'?: string
-  style?: CSSProperties
 }
 
 const DEFAULT_MARGIN = { bottom: 50, left: 60, right: 25, top: 50 }
@@ -70,6 +69,8 @@ export const LineChart = ({
   pointFormatters,
   tickValues,
   chartProps = DEFAULT_CHARTPROPS,
+  className,
+  id,
   style,
   'data-testid': dataTestId,
 }: LineChartProps) => {
@@ -93,7 +94,7 @@ export const LineChart = ({
 
   return (
     <>
-      <div style={{ height, ...style }}>
+      <div className={className} id={id} style={{ height, ...style }}>
         <ResponsiveLine
           axisBottom={{
             format: axisFormatters?.bottom,

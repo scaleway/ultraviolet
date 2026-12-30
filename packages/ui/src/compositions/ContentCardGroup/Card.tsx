@@ -2,12 +2,13 @@
 
 import { OpenInNewIcon } from '@ultraviolet/icons/OpenInNewIcon'
 import { forwardRef } from 'react'
-import type { AnchorHTMLAttributes, CSSProperties, ElementType, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ElementType, ReactNode } from 'react'
 import { Stack } from '../../components/Layout/Stack'
 import { Text } from '../../components/Typography/Text'
+import type { CommonProps } from '../../types'
 import { contentCardGroupStyle } from './styles.css'
 
-type CardProps = {
+type CardProps = CommonProps & {
   title?: string
   titleAs?: ElementType
   subtitle?: string
@@ -16,7 +17,6 @@ type CardProps = {
   children?: ReactNode
   href: string
   target?: AnchorHTMLAttributes<HTMLAnchorElement>['target']
-  style?: CSSProperties
 }
 
 export const Card = forwardRef<HTMLAnchorElement, CardProps>(

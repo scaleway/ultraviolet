@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { CommonProps } from '../../../types'
 import type { SIZES_WIDTH } from './constant'
 
 type SentimentType = 'neutral' | 'primary'
@@ -11,7 +12,7 @@ type LegacyPopoverPlacement = 'auto' | 'auto-top' | 'auto-bottom' | 'auto-left' 
 export type NewPopoverPlacement = 'top' | 'right' | 'bottom' | 'left'
 export type PopoverPlacement = NewPopoverPlacement | LegacyPopoverPlacement
 
-export type PopoverProps = {
+export type PopoverProps = CommonProps & {
   children: ReactNode
   content: ReactNode
   title: string
@@ -19,8 +20,6 @@ export type PopoverProps = {
   visible?: boolean
   size?: keyof typeof SIZES_WIDTH
   onClose?: () => void
-  className?: string
-  'data-testid'?: string
   /**
    * @deprecated the Popover has a fixed width derived from the `size` property.
    * This property is ignored and will be removed in the next major release.
@@ -43,7 +42,6 @@ export type PopoverProps = {
    * This property is ignored and will be removed in the next major release.
    */
   dynamicDomRendering?: boolean
-  style?: CSSProperties
 }
 
 export type ContentWrapperProps = Pick<PopoverProps, 'title' | 'onClose' | 'sentiment' | 'children'> & {

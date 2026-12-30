@@ -21,6 +21,7 @@ export const Chip = ({
   active = false,
   className,
   'data-testid': dataTestId,
+  id,
   onClick,
   onClose,
   closeAccessibleLabel,
@@ -55,6 +56,7 @@ export const Chip = ({
 
   const chipContentProps = (closable: boolean) => ({
     'data-testid': dataTestId,
+    id,
     'aria-pressed': isActive,
     onClick: () => {
       if (!disabled) {

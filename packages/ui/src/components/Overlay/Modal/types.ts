@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactElement, ReactNode, RefObject } from 'react'
+import type { CommonProps } from '../../../types'
 
 export type ModalSize = 'large' | 'medium' | 'small' | 'xsmall' | 'xxsmall'
 
@@ -31,7 +32,7 @@ export type DisclosureProps = {
   ref: RefObject<HTMLDivElement | null>
 }
 
-export type DialogProps = {
+export type DialogProps = CommonProps & {
   /**
    * @deprecated use `accessibleLabel` instead.
    */
@@ -44,17 +45,14 @@ export type DialogProps = {
   id: string
   open: boolean
   size: ModalSize
-  className?: string
   placement: ModalPlacement
   hideOnClickOutside?: boolean
   hideOnEsc?: boolean
   preventBodyScroll?: boolean
   onClose: () => void
-  'data-testid'?: string
   children: ReactNode
   image?: string
   imageAlt?: string
-  style?: CSSProperties
   ref?: RefObject<HTMLDialogElement | null>
   isDrawer?: boolean
 }

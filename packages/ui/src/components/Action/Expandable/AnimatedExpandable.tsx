@@ -13,6 +13,7 @@ export const AnimatedExpandable = ({
   opened,
   minHeight = 0,
   className,
+  id,
   'data-testid': dataTestId,
   style,
   animationDuration = ANIMATION_DURATION,
@@ -94,6 +95,7 @@ export const AnimatedExpandable = ({
       className={cn(className, expandableStyle.expandable)}
       data-is-animated={shouldBeAnimated && !isFirstRender.current}
       data-testid={dataTestId}
+      id={id}
       ref={ref}
       style={{
         ...assignInlineVars({

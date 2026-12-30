@@ -48,6 +48,7 @@ export const EstimateCost = ({
   style,
   onTotalPriceChange,
   backgroundProminence = 'default',
+  id,
 }: EstimateCostProps) => (
   <EstimateCostProvider currency={currency} locales={locales} numberLocales={numberLocales}>
     <EstimateCostContent
@@ -66,6 +67,7 @@ export const EstimateCost = ({
       hideOverlay={hideOverlay}
       hideTimeUnit={hideTimeUnit}
       hideTotal={hideTotal}
+      id={id}
       isBeta={isBeta}
       locales={locales}
       monthlyFees={monthlyFees}
