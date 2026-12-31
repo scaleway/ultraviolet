@@ -65,7 +65,7 @@
     "test:unit:coverage": "pnpm test:unit --coverage",
     "test:browser": "vitest --run --project browser",
     "test:browser:coverage": "pnpm test:browser --coverage",
-    "type:generate": "tsc --declaration -p tsconfig.build.json",
+    "type:generate": "tsc --declaration -p tsconfig.build.json && node ../../utils/scripts/fix-dts-extensions.ts dist",
     "typecheck": "tsc --noEmit",
     "watch": "pnpm run '/^watch:.*/'",
     "watch:build": "vite build  --watch"
