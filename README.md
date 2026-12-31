@@ -66,6 +66,40 @@ pnpm run start
 
 Storybook documentation will then be available on [http://localhost:6006](http://localhost:6006)
 
+### Storybook MCP server
+
+The Storybook knowledge (components, props, docs) is exposed to AI agents through an MCP server at [https://mcp.storybook.ultraviolet.scaleway.com/mcp](https://mcp.storybook.ultraviolet.scaleway.com/mcp).
+
+It is built from the same static Storybook build as the [deployed Storybook](https://storybook.ultraviolet.scaleway.com) and exposes three tools:
+
+| Tool              | Input                                    | Purpose                                                                                                                                                                       |
+| ----------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs-list`       | `withStoryIds` (optional)                | List every documented entry with its ID and description. Call it first to discover what the design system already provides, and to get the IDs the other tools take.          |
+| `docs-show`       | `id`                                     | Documentation of one entry: description, TypeScript prop definitions, and the first stories with code snippets. Call it before using a component to avoid guessing its props. |
+| `docs-show-story` | `storyId` or `componentId` + `storyName` | Documentation of a specific story variant, for more usage examples.                                                                                                           |
+
+Add it to Claude Code:
+
+```sh
+claude mcp add --transport http ultraviolet https://mcp.storybook.ultraviolet.scaleway.com/mcp
+```
+
+Add it to OpenCode (OpenChamber sessions use the same configuration):
+
+```sh
+opencode mcp add ultraviolet --global --url https://mcp.storybook.ultraviolet.scaleway.com/mcp
+```
+
+Any MCP client supporting the streamable HTTP transport can connect to the same URL. Once connected, ask questions like "Which component should I use to submit a form?" or "What are the props of `Button`?" — the agent calls `docs-list` then `docs-show` (e.g. `ui-action-button` for `Button`) and answers from the live Storybook docs instead of guessing.
+
+Every pull request deploys a preview at `https://mcp-<branch>.storybook.ultraviolet.scaleway.com/mcp` (branch slug truncated to 24 chars), torn down when the pull request is closed — point a client at the preview URL to review documentation changes.
+
+To run it locally (after building the storybook once), on [http://localhost:8080/mcp](http://localhost:8080/mcp):
+
+```sh
+pnpm run start:mcp
+```
+
 ### Test
 
 #### Unit

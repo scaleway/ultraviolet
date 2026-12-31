@@ -1,0 +1,20 @@
+# Node image serving the Storybook MCP server (utils/mcp/server.ts) built
+# from the static Storybook build, like the Caddy-based Dockerfile does.
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+
+WORKDIR /app
+
+# npm (not pnpm): this image only needs @storybook/mcp and the pnpm workspace
+# is not available in the Docker build context.
+# shortcut: no lockfile here, transitive deps resolve at build time
+COPY utils/mcp/package.json ./package.json
+RUN npm install --omit=dev
+
+COPY utils/mcp/server.ts ./server.ts
+COPY storybook-static/manifests ./storybook-static/manifests
+COPY storybook-static/services ./storybook-static/services
+
+ENV PORT=8080 STORYBOOK_STATIC_DIR=/app/storybook-static
+USER node
+EXPOSE 8080
+CMD ["node", "server.ts"]

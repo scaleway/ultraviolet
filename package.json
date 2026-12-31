@@ -27,6 +27,7 @@
     "release": "pnpm build && pnpm changeset publish",
     "size": "turbo run size",
     "start": "STORYBOOK_ENVIRONMENT=development storybook dev",
+    "start:mcp": "node ./utils/mcp/server.ts",
     "start:production": "STORYBOOK_ENVIRONMENT=production storybook dev",
     "svg": "svgo --config=./svgo.config.mjs --pretty --multipass",
     "svg:illustrations": "pnpm run svg -r -f 'packages/illustrations/src/assets'",
