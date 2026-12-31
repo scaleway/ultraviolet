@@ -46,5 +46,6 @@ jobs:
           cleanup_max_age_days: ${{ github.event.inputs.max-age-days || '7' }}
           cleanup_date_field: updated_at
           # Only target PR preview containers — main/beta will be excluded
-          cleanup_exclude_names: 'main,beta'
+          # (storybook containers are named after their image tag, mcp- prefixed ones are the MCP server)
+          cleanup_exclude_names: 'main,beta,mcpmain,mcpbeta'
           cleanup_dry_run: ${{ github.event.inputs.dry-run || 'false' }}

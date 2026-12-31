@@ -66,6 +66,24 @@ pnpm run start
 
 Storybook documentation will then be available on [http://localhost:6006](http://localhost:6006)
 
+### Storybook MCP server
+
+The Storybook knowledge (components, props, docs) is exposed to AI agents through an MCP server at [https://mcp.storybook.ultraviolet.scaleway.com/mcp](https://mcp.storybook.ultraviolet.scaleway.com/mcp).
+
+It is built from the same static Storybook build as the [deployed Storybook](https://storybook.ultraviolet.scaleway.com) and serves the `docs-list`, `docs-show` and `docs-show-story` tools.
+
+Add it to Claude Code:
+
+```sh
+claude mcp add --transport http ultraviolet https://mcp.storybook.ultraviolet.scaleway.com/mcp
+```
+
+To run it locally (after building the storybook once):
+
+```sh
+pnpm run start:mcp
+```
+
 ### Test
 
 #### Unit

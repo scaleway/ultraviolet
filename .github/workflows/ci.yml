@@ -239,6 +239,69 @@ jobs:
           deployment_id: ${{ steps.deployment.outputs.deployment_id }}
           env_url: ${{ steps.deploy.outputs.url }}
 
+  deploy_mcp:
+    runs-on: ubuntu-26.04
+    needs: [build_storybook]
+    permissions:
+      contents: read
+    env:
+      IMAGE_NAME: rg.fr-par.scw.cloud/ultraviolet/storybook-mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download Storybook build artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storybook-static
+          path: storybook-static/
+      - name: Inject slug/short variables
+        uses: rlespinasse/github-slug-action@0e3299190dac9a700da92a90de4556116ea965ed # v5.7.1
+      - name: Export custom variables
+        run: |
+          SAFE_GITHUB_HEAD_REF_SLUG_URL=$(echo $GITHUB_HEAD_REF_SLUG_URL-mcp | rev | cut -c-37 | rev | awk '{gsub(/^-/, ""); print}')
+          ([[ $GITHUB_REF == 'refs/heads/main' || $GITHUB_REF == 'refs/heads/beta' ]] && echo "MCP_IMAGE_TAG=mcp-$(basename $GITHUB_REF)" || echo "MCP_IMAGE_TAG=$SAFE_GITHUB_HEAD_REF_SLUG_URL") >> $GITHUB_ENV
+
+      - name: Login to Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: rg.fr-par.scw.cloud/ultraviolet
+          username: nologin
+          password: ${{ secrets.SCW_SECRET_KEY }}
+      # On pull requests the image is only built to validate the Dockerfile,
+      # it is pushed and deployed on main and beta only.
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        env:
+          IMAGE: ${{ env.IMAGE_NAME }}:${{ env.MCP_IMAGE_TAG }}
+          SOURCE_DATE_EPOCH: 0
+        with:
+          context: .
+          push: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta' }}
+          tags: ${{ env.IMAGE }}
+          file: Dockerfile.mcp
+
+      - name: Deploy Serverless Container Scaleway
+        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta' }}
+        uses: scaleway/scw-serverless-container-action@efbea758b5fd4b8d70a4e3faa8f6dbc4c9ac163b # v0.0.11
+        id: deploy
+        with:
+          type: 'deploy'
+          # CNAME mcp.storybook.ultraviolet.scaleway.com in the existing storybook DNS zone (main only)
+          scw_dns: ${{ env.MCP_IMAGE_TAG == 'mcp-main' && 'storybook.ultraviolet.scaleway.com' || '' }}
+          scw_dns_prefix: 'mcp'
+          scw_access_key: ${{ vars.SCW_ACCESS_KEY }}
+          scw_secret_key: ${{ secrets.SCW_SECRET_KEY }}
+          scw_containers_namespace_id: ${{ vars.SCW_CONTAINERS_NAMESPACE_ID }}
+          scw_environment_variables: 'PORT=8080'
+          scw_registry: ${{ env.IMAGE_NAME }}:${{ env.MCP_IMAGE_TAG }}
+          scw_container_port: 8080
+          # min/max scale 1: MCP sessions are in-memory, a single instance keeps them sticky
+          scw_min_scale: 1
+          scw_max_scale: 1
+          scw_max_concurrency: 30
+          scw_cpu_limit: 250
+          scw_memory_limit: 256
+          scw_sandbox: 'v2'
+
   e2e:
     timeout-minutes: 10
     runs-on: ubuntu-26.04
