@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="UI/Navigation/Stepper/A11y" />
+
+# Stepper - Accessibility
+
+## Description
+
+A navigation component that displays linear progress through a multi-step process. Each `Stepper.Step` renders a numbered bullet (or a check icon once completed) with a title. When `interactive`, users can click on already-completed steps to navigate back; steps can be `disabled`, and an `animated` mode renders an infinite loading animation on the current segment.
+
+## Summary
+
+1. ❌ **Perceivable**: step states (done / current / next) are conveyed visually mainly through color and bullet shape; the completed check icon is `aria-hidden` and the current step is not programmatically identified, so assistive technology cannot perceive the state.
+2. ❌ **Operable**: when `interactive`, steps are clickable `<div>`s that are not focusable or keyboard-operable and have no visible focus indicator.
+3. ✅ **Understandable**: activation requires an explicit click and no content changes unexpectedly on focus.
+4. ❌ **Robust**: interactive steps expose no role, name or keyboard contract, the current step is not marked with `aria-current`, and the `disabled` state is never exposed to assistive technology.
+
+## ARIA Pattern
+
+There is no dedicated WAI-ARIA Authoring Practices pattern for a "stepper". The relevant references are:
+
+- [Breadcrumb Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) - demonstrates the use of `aria-current` to identify the current item of a sequence (here `aria-current="step"`).
+- [Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) - interactive steps that navigate must follow this pattern (`role="button"`, `tabIndex`, `Enter`/`Space` handling) or, preferably, be rendered as native `<button>` elements.
+- The steps form an ordered sequence, so native list semantics (`<ol>`/`<li>`) are preferable; explicit `role="list"`/`role="listitem"` can be used when native elements cannot be used.
+
+## Rules
+
+Enforced by the component:
+
+- ❌ [WCAG 1.1.1 - Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - completed steps replace the number with a check icon that is `aria-hidden` by default, so the "done" information conveyed by the icon is lost for screen reader users.
+- ❌ [WCAG 1.3.1 - Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) - the steps are plain `<div>`s with no list semantics, and the current step is not programmatically identified.
+- ❌ [WCAG 1.4.1 - Use of Color (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) - the done / current / next / disabled states are distinguished mainly by color (and bullet shape/text weight), with no dedicated text cue for the state.
+- ⚠️ [WCAG 2.2.2 - Pause, Stop, Hide (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) - the infinite `animated` loading animation starts automatically and runs indefinitely without a pause mechanism or `prefers-reduced-motion` handling.
+- ❌ [WCAG 2.1.1 - Keyboard (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) - when `interactive`, the step is a `<div>` with only an `onClick` handler: no `tabIndex`, no `role`, no `onKeyDown`, so it cannot be operated by keyboard.
+- ❌ [WCAG 2.4.7 - Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) - interactive steps have no focus styling; only `:hover` feedback exists, which never applies to keyboard focus.
+- ❌ [WCAG 4.1.2 - Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) - interactive steps are exposed as plain `div`s with no control role or name, the current step lacks `aria-current="step"`, and the `disabled` state is not exposed.
+
+## Accessibility issues
+
+**Critical:**
+
+- **Interactive steps are not keyboard accessible.** When `interactive` is true, the `Step` renders a `Stack` with an `onClick` handler but no `tabIndex`, `role` or `onKeyDown`. Keyboard-only and screen reader users cannot focus or activate a step, so navigation through completed steps is impossible for them. Fix: render each interactive step as a native `<button>` (or apply the ARIA Button Pattern) and expose the `disabled` state via the native `disabled` attribute or `aria-disabled`.
+
+- **The click contract does not match the intended behavior.** The handler is attached to every `Step` and calls `onClick(index)` for every non-disabled interactive step. Only the internal `setStep(index)` call is restricted to completed steps. As a result, consumers can receive callbacks for future steps even though those steps are not styled or described as navigable. The implementation should make the interactive target and callback behavior agree: either only attach interactive behavior to completed steps or explicitly support activation of future steps.
+
+**High:**
+
+- **Current step is not identified.** No `aria-current="step"` is set on the active step. Screen reader users cannot determine which step is the current one.
+- **Completed state is not exposed.** Done steps replace the number with a `CheckIcon` that is `aria-hidden="true"` by default, so screen reader users only hear the title with no indication the step is completed. Consider a visually hidden text such as "completed".
+- **No visible focus indicator.** Interactive steps only provide `:hover` feedback, which never appears for keyboard focus. Sighted keyboard users cannot tell which step is focused.
+
+**Medium:**
+
+- **No list semantics.** The steps are rendered as a row of `<div>`s inside a `<div>` with no `<ol>`/`<li>` (or `list`/`listitem` roles), so the ordered sequence of steps is not conveyed to assistive technology.
+- **`disabled` is visual-only.** The `disabled` prop only changes colors and guards the `onClick`, but the state is never exposed with `aria-disabled`, and once steps become keyboard-operable the disabled steps must not be focusable.
+
+**Low:**
+
+- **No reduced-motion handling.** The `animated` infinite loading animation does not respond to `prefers-reduced-motion`. Consider disabling or slowing it under the media query.
+- **Step states rely on color/shape.** Done/current/next are distinguished by bullet fill and the check icon vs number; the `current` vs `next` difference in particular relies on color and text weight. A non-color text cue (e.g. "current", "completed") would also help sighted users with color vision deficiency.
