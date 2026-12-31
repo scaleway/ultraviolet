@@ -10,11 +10,10 @@ import type { CSSProperties, DetailsHTMLAttributes, DragEvent, ForwardedRef, Key
 import { Tooltip } from '../../Overlay/Tooltip'
 import { Stack } from '../Stack'
 import { ExpandableCardTitle } from './components/Title'
-import type { EXPANDABLE_CARD_SIZE } from './constants'
+import type { ExpandableCardSize } from './constants'
 import { expandableCardStyle } from './styles.css'
 
 type DraggableListType = { value?: string }
-type ExpandableCardSize = (typeof EXPANDABLE_CARD_SIZE)[number]
 
 type DraggableProps =
   | {
@@ -179,7 +178,7 @@ const BaseExpandableCard = forwardRef(
           </Stack>
         ) : null}
         <details
-          className={cn(className, expandableCardStyle.details)}
+          className={cn(className, expandableCardStyle.details({ disabled }))}
           data-clicking={clicking}
           data-testid={dataTestId}
           key={clicking ? 'closed' : 'open'}
@@ -189,7 +188,7 @@ const BaseExpandableCard = forwardRef(
           tabIndex={disabled ? -1 : undefined}
         >
           <summary
-            className={expandableCardStyle.summary}
+            className={expandableCardStyle.summary({ size })}
             data-disabled={!!disabled}
             data-testid={dataTestId ? `${dataTestId}-summary` : undefined}
             onClick={event => {
@@ -219,7 +218,7 @@ const BaseExpandableCard = forwardRef(
               header
             )}
           </summary>
-          <div className={expandableCardStyle.content}>{children}</div>
+          <div className={cn(expandableCardStyle.content({ size }), expandableCardStyle.contentFocus)}>{children}</div>
         </details>
         {draggable && index === 0 ? (
           <div
