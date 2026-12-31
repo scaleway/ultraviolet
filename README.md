@@ -84,6 +84,12 @@ Add it to Claude Code:
 claude mcp add --transport http ultraviolet https://mcp.storybook.ultraviolet.scaleway.com/mcp
 ```
 
+Add it to OpenCode (OpenChamber sessions use the same configuration):
+
+```sh
+opencode mcp add ultraviolet --global --url https://mcp.storybook.ultraviolet.scaleway.com/mcp
+```
+
 Any MCP client supporting the streamable HTTP transport can connect to the same URL. Once connected, ask questions like "Which component should I use to submit a form?" or "What are the props of `Button`?" — the agent calls `docs-list` then `docs-show` (e.g. `ui-action-button` for `Button`) and answers from the live Storybook docs instead of guessing.
 
 Every pull request deploys a preview at `https://mcp-<branch>.storybook.ultraviolet.scaleway.com/mcp` (branch slug truncated to 24 chars), torn down when the pull request is closed — point a client at the preview URL to review documentation changes.
