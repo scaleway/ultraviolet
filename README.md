@@ -72,6 +72,8 @@ The Storybook knowledge (components, props, docs) is exposed to AI agents throug
 
 It is built from the same static Storybook build as the [deployed Storybook](https://storybook.ultraviolet.scaleway.com) and serves the `docs-list`, `docs-show` and `docs-show-story` tools.
 
+Every pull request deploys a preview at `https://mcp-<branch>.storybook.ultraviolet.scaleway.com/mcp` (branch slug truncated to 24 chars), torn down when the pull request is closed.
+
 Add it to Claude Code:
 
 ```sh

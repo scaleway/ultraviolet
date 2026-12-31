@@ -258,7 +258,9 @@ jobs:
       - name: Export custom variables
         run: |
           SAFE_GITHUB_HEAD_REF_SLUG_URL=$(echo $GITHUB_HEAD_REF_SLUG_URL-mcp | rev | cut -c-37 | rev | awk '{gsub(/^-/, ""); print}')
+          SAFE_MCP_DNS_PREFIX=mcp-$(echo $GITHUB_HEAD_REF_SLUG_URL | rev | cut -c-24 | rev | awk '{gsub(/^-/, ""); print}')
           ([[ $GITHUB_REF == 'refs/heads/main' || $GITHUB_REF == 'refs/heads/beta' ]] && echo "MCP_IMAGE_TAG=mcp-$(basename $GITHUB_REF)" || echo "MCP_IMAGE_TAG=$SAFE_GITHUB_HEAD_REF_SLUG_URL") >> $GITHUB_ENV
+          ([[ $GITHUB_REF == 'refs/heads/main' || $GITHUB_REF == 'refs/heads/beta' ]] && echo "MCP_DNS_PREFIX=mcp" || echo "MCP_DNS_PREFIX=$SAFE_MCP_DNS_PREFIX") >> $GITHUB_ENV
 
       - name: Login to Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -266,8 +268,6 @@ jobs:
           registry: rg.fr-par.scw.cloud/ultraviolet
           username: nologin
           password: ${{ secrets.SCW_SECRET_KEY }}
-      # On pull requests the image is only built to validate the Dockerfile,
-      # it is pushed and deployed on main and beta only.
       - name: Build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         env:
@@ -275,19 +275,22 @@ jobs:
           SOURCE_DATE_EPOCH: 0
         with:
           context: .
-          push: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta' }}
+          push: true
           tags: ${{ env.IMAGE }}
           file: Dockerfile.mcp
 
       - name: Deploy Serverless Container Scaleway
-        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta' }}
         uses: scaleway/scw-serverless-container-action@efbea758b5fd4b8d70a4e3faa8f6dbc4c9ac163b # v0.0.11
         id: deploy
         with:
           type: 'deploy'
-          # CNAME mcp.storybook.ultraviolet.scaleway.com in the existing storybook DNS zone (main only)
-          scw_dns: ${{ env.MCP_IMAGE_TAG == 'mcp-main' && 'storybook.ultraviolet.scaleway.com' || '' }}
-          scw_dns_prefix: 'mcp'
+          # CNAME <prefix>.storybook.ultraviolet.scaleway.com in the existing
+          # storybook DNS zone: mcp on main, mcp-<branch> on pull request
+          # previews. The prefix is capped at 28 chars because the action
+          # rejects container domains longer than 63 chars. Beta keeps the
+          # default container URL.
+          scw_dns: ${{ env.MCP_IMAGE_TAG != 'mcp-beta' && 'storybook.ultraviolet.scaleway.com' || '' }}
+          scw_dns_prefix: ${{ env.MCP_DNS_PREFIX }}
           scw_access_key: ${{ vars.SCW_ACCESS_KEY }}
           scw_secret_key: ${{ secrets.SCW_SECRET_KEY }}
           scw_containers_namespace_id: ${{ vars.SCW_CONTAINERS_NAMESPACE_ID }}

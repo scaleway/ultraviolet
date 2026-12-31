@@ -12,6 +12,7 @@ jobs:
       deployments: write
     env:
       IMAGE_NAME: rg.fr-par.scw.cloud/ultraviolet/storybook
+      MCP_IMAGE_NAME: rg.fr-par.scw.cloud/ultraviolet/storybook-mcp
       STORYBOOK_DEPLOYMENT_NAME: storybook
       SCW_DNS: ${{ github.ref_name == 'main' && 'storybook.ultraviolet.scaleway.com' || '' }}
 
@@ -23,7 +24,11 @@ jobs:
       - name: Export custom variables
         run: |
           SAFE_GITHUB_HEAD_REF_SLUG_URL=$(echo $GITHUB_HEAD_REF_SLUG_URL-$STORYBOOK_DEPLOYMENT_NAME | rev | cut -c-37 | rev | awk '{gsub(/^-/, ""); print}')
+          SAFE_MCP_IMAGE_TAG=$(echo $GITHUB_HEAD_REF_SLUG_URL-mcp | rev | cut -c-37 | rev | awk '{gsub(/^-/, ""); print}')
+          SAFE_MCP_DNS_PREFIX=mcp-$(echo $GITHUB_HEAD_REF_SLUG_URL | rev | cut -c-24 | rev | awk '{gsub(/^-/, ""); print}')
           echo "STORYBOOK_BRANCH_SLUG=$SAFE_GITHUB_HEAD_REF_SLUG_URL" >> $GITHUB_ENV
+          echo "MCP_IMAGE_TAG=$SAFE_MCP_IMAGE_TAG" >> $GITHUB_ENV
+          echo "MCP_DNS_PREFIX=$SAFE_MCP_DNS_PREFIX" >> $GITHUB_ENV
 
       - name: Deploy Serverless Container Scaleway
         uses: scaleway/scw-serverless-container-action@efbea758b5fd4b8d70a4e3faa8f6dbc4c9ac163b # v0.0.11
@@ -35,6 +40,21 @@ jobs:
           scw_secret_key: ${{ secrets.SCW_SECRET_KEY }}
           scw_containers_namespace_id: ${{ vars.SCW_CONTAINERS_NAMESPACE_ID }}
           scw_registry: ${{ env.IMAGE_NAME }}:${{ env.STORYBOOK_BRANCH_SLUG }}
+
+      - name: Teardown MCP preview container
+        # Best effort: pull requests opened before MCP previews existed have
+        # no container to delete, and the daily cleanup workflow catches the
+        # containers this step would miss.
+        continue-on-error: true
+        uses: scaleway/scw-serverless-container-action@efbea758b5fd4b8d70a4e3faa8f6dbc4c9ac163b # v0.0.11
+        with:
+          type: 'teardown'
+          scw_dns: storybook.ultraviolet.scaleway.com
+          scw_dns_prefix: ${{ env.MCP_DNS_PREFIX }}
+          scw_access_key: ${{ vars.SCW_ACCESS_KEY }}
+          scw_secret_key: ${{ secrets.SCW_SECRET_KEY }}
+          scw_containers_namespace_id: ${{ vars.SCW_CONTAINERS_NAMESPACE_ID }}
+          scw_registry: ${{ env.MCP_IMAGE_NAME }}:${{ env.MCP_IMAGE_TAG }}
 
       - name: Remove storybook deployment
         uses: bobheadxi/deployments@648679e8e4915b27893bd7dbc35cb504dc915bc8 # v1.5.0
