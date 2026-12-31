@@ -38,7 +38,7 @@ export const Header: StoryFn<typeof ExpandableCard> = () => (
         </Stack>
       }
     >
-      content
+      Complex content with a button <Button size="small">Button</Button>
     </ExpandableCard>
   </Stack>
 )
