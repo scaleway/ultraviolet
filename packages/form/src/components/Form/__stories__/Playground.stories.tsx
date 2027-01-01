@@ -17,7 +17,7 @@ import {
   ToggleField,
 } from '../..'
 import { useForm } from '../../..'
-import { emailRegex, mockErrors } from '../../../mocks/mockErrors'
+import { DEFAULT_REGEX, mockErrors } from '../../../mocks/mockErrors'
 
 const data = [
   { disabled: false, label: '1', value: '1' },
@@ -120,7 +120,7 @@ export const Playground: StoryFn<typeof Form> = () => {
           label="Email"
           name="email"
           placeholder="john.smith@email.com"
-          regex={[emailRegex]}
+          regex={[DEFAULT_REGEX.emailRegex]}
           required
           type="email"
         />

@@ -38,6 +38,8 @@ export type KeyValuePair = {
   value: string
 }
 
+export type FieldErrors = ({ key?: string; value?: string } | null)[]
+
 export type KeyValueInputProps = {
   name?: string
   keyvalues?: KeyValuePair[]
@@ -53,7 +55,7 @@ export type KeyValueInputProps = {
   disabled?: boolean
   readOnly?: boolean
   error?: boolean | string
-  fieldErrors?: ({ key?: string; value?: string } | null)[]
+  fieldErrors?: FieldErrors
   onChange?: (keyValues: KeyValuePair[], index?: number, operationType?: 'change' | 'add' | 'remove') => void
   onBlur?: (keyValues: KeyValuePair[], index?: number) => void
   onFocus?: (keyValues: KeyValuePair[], index?: number) => void
